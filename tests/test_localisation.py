@@ -31,6 +31,16 @@ class TestDedupAdjacent(unittest.TestCase):
         self.assertEqual(_dedup_adjacent('Consumer Goods Consumer Goods'),
                          'Consumer Goods')
 
+    def test_repeat_across_a_sentence_kept(self):
+        # C.A.R.E. (ancrel.2062.a): "well." and "We'll" are no icon echo
+        self.assertEqual(_dedup_adjacent("Very well. We'll see what we can do."),
+                         "Very well. We'll see what we can do.")
+        self.assertEqual(_dedup_adjacent('This... this is unforgivable.'),
+                         'This... this is unforgivable.')
+
+    def test_label_colon_still_collapses(self):
+        self.assertEqual(_dedup_adjacent('Cost: Cost'), 'Cost')
+
     def test_no_repeat_untouched(self):
         self.assertEqual(_dedup_adjacent('Energy Credits from Jobs'),
                          'Energy Credits from Jobs')

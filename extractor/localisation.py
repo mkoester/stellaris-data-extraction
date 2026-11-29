@@ -110,16 +110,18 @@ def _dedup_adjacent(s: str) -> str:
     ("Official Official Capacity" → "Official Capacity") or multi-word ("Consumer
     Goods Consumer Goods" → "Consumer Goods"). Keeps the *later* copy (the
     proper-cased / plural loc name). Icon names are ≤3 words, so that bounds the
-    repeat length we look for."""
+    repeat length we look for. An icon's name carries no punctuation, so a first copy
+    ending a clause is no echo, and neither is a word that differs by an apostrophe:
+    "Very well. We'll see" stays whole (C.A.R.E., ancrel.2062.a)."""
     toks = s.split()                       # any-whitespace split (drops icon padding)
-    norm = [_wnorm(t) for t in toks]
+    norm = [_wnorm(t) if "'" not in t else t.lower() for t in toks]
     out: list[str] = []
     i, n = 0, len(toks)
     while i < n:
         dropped = False
         for k in range(min(3, (n - i) // 2), 0, -1):
             a, b = norm[i:i + k], norm[i + k:i + 2 * k]
-            if all(a) and a == b:          # phrase repeats immediately → skip first copy
+            if all(a) and a == b and not re.search(r'[.,;!?]$', toks[i + k - 1]):
                 i += k
                 dropped = True
                 break
@@ -127,6 +129,22 @@ def _dedup_adjacent(s: str) -> str:
             out.append(toks[i])
             i += 1
     return ' '.join(out)
+
+_TIER = re.compile(r'^(\w+?)_([23])$')
+
+
+def leveled_loc(key: str, loc: dict[str, str], suffix: str = '') -> str | None:
+    """The raw loc text of `key + suffix`; for a leveled leader trait without its own
+    (`leader_trait_expertise_computing_2`: the game shows the base trait's name with its tier),
+    the base trait's, its name with the tier as a numeral ("Expertise: Computing II")."""
+    if key + suffix in loc:
+        return loc[key + suffix]
+    m = _TIER.match(key)
+    base = loc.get(m.group(1) + suffix) if m else None
+    if base is None:
+        return None
+    return base if suffix else f"{base} {'I' * int(m.group(2))}"
+
 
 def join_texts(texts) -> str | None:
     """Join several cleaned tooltip texts into one, one line each, dropping a line seen
