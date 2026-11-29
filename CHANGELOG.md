@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.29+4.5.4] - 2026-11-29
+
+The code of 0.1.29 for Stellaris 4.5 (branch `maint/4.5`), for the empire dashboard's 4.5 line: its
+dump comes from 4.5.4, Steam's rollback branch, and `release-check` asks for that branch instead of
+`public`. Against 0.1.24 on the same 4.5.4 files it loses nothing; the 4.6 tables (ideologies,
+tenets) stay empty.
+
 ## [0.1.29] - 2026-11-29
 
 ### Added
