@@ -130,7 +130,14 @@ The game's script format has quirks that produce silently wrong trees rather tha
   Observatory's: a pre-FTL planet, or a trade pact with it); a consumer answers them per part and
   modifier (the dashboard's `#lib/waylines.ts` `SOLAR_SYSTEM`). To keep one readable, pass a
   `structured` hook: `traditions.owner_scope` follows `owner`, `situations.progress_blocks` also
-  turns a colony scope holding only building checks into `owns_building` (2026-11-27).
+  turns a colony scope holding only building checks into `owns_building` (2026-11-27). An AI's
+  weighing (`ai_weight`, `ai_acceptance`) goes through `triggers.ai_trigger`, which opens the
+  `federation`/`from`/`ruler` scopes into dotted leaves (2026-11-29).
+- **Run a new extraction path with the user's mods too**, not only on vanilla: the dashboard
+  extracts every campaign with its save's mods, and a mod's file can hold what vanilla never does —
+  `subtract = value:<script value>` (Workshop 3822416286) crashed every modded run on 2026-11-29
+  while the vanilla run and the tests passed. Their paths: `enabled_mods` in the user dir's
+  `dlc_load.json` → each descriptor's `path`, then one `--mod` each into a `$TMPDIR` output.
 
 ## ⚠ After a game update: diff the data, not only the run
 
