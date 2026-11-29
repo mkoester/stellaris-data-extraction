@@ -28,9 +28,10 @@ Effect nodes (`t` is the kind; names resolved from localisation where the game h
                         (branches whose effects are all equal collapse); c: each branch's `limit`
                         as far as it asks something of our empire; d: each `limit` as written,
                         whatever its scope (the planet's, the ship's), for display only
-  event {id, title, delay?, c?, e, o: [{name, cond, c?, d?, e}]}  a visible event:
+  event {id, title, delay?, c?, e, o: [{name, cond, c?, d?, n?, e}]}  a visible event:
                         immediate/after in e; c: the event's own `trigger`, an option's its
-                        conditions; d: an option's conditions as written, any scope
+                        conditions; d: an option's conditions as written, any scope; n: the
+                        file indices of the option blocks it stands for, where alike ones merged
 
 `c` is a condition as `triggers.normalize_trigger` writes it, present only where it asks something
 of our empire: in a country-scope event as written, in a ship or fleet event only what is inside
@@ -78,6 +79,8 @@ EVENT_ROOT_EVENTS = 1
 # Hidden ones stay expanded — ancrel.15055 (57) adds a dig site's artifact deposits.
 SHARED_REFS = 10
 _ID_REF = re.compile(r'\bid\s*=\s*"?([A-Za-z_]\w*\.\d+)')
+# an event call: `country_event = { id = x.1 days = 30 scopes = { from = y } }`
+_EVENT_CALL = re.compile(r'\b[a-z_]*event\s*=\s*\{')
 
 
 # ── Pure helpers ───────────────────────────────────────────────────────────────
@@ -229,6 +232,8 @@ class Outcomes:
         self.events = events
         # species trait → its tags and cost, for `add_random_trait_by_tag`'s candidates
         self.trait_tags = dict(trait_tags or {})
+        # the events fired with a delay anywhere (`load_outcomes`): a save can hold them scheduled
+        self.delayed: frozenset[str] = frozenset()
         self.dlc_triggers = dict(dlc_triggers or {})
         self.scope: str | None = None   # 'country', 'ship' or unknown, where the walk is
         self._kinds: dict[str, str] = {}
@@ -684,6 +689,26 @@ def choice_event(entries: list | None) -> bool:
     return sum(1 for k, _, v in entries if k == 'option' and _is_block(v)) >= 2
 
 
+def delayed_ids(text: str) -> set[str]:
+    """The events a script text fires with a delay (`days` or `random`): the ones a save can hold
+    in a `delayed_event` block before they happen."""
+    out = set()
+    for m in _EVENT_CALL.finditer(text):
+        depth, i, top = 1, m.end(), []
+        while depth and i < len(text):   # the call's own level only: nested blocks left out
+            c = text[i]
+            depth += (c == '{') - (c == '}')
+            if depth == 1 and c != '}':
+                top.append(c)
+            i += 1
+        body = ''.join(top)
+        if i - m.end() < 2000 and re.search(r'\b(days|random)\s*=\s*[\d@]', body):
+            ref = _ID_REF.search(body)
+            if ref:
+                out.add(ref.group(1))
+    return out
+
+
 def _owner_is_us(entries: list[tuple]) -> bool:
     """Whether a `create_fleet` block gives the fleet to the scope's own empire (root, owner,
     prev…) rather than to a country an event made or names by target."""
@@ -700,14 +725,21 @@ def _owner_is_us(entries: list[tuple]) -> bool:
 
 def _distinct_options(options: list[dict]) -> list[dict]:
     """Options alike in name, condition and effect once: variants the game tells apart only by
-    `exclusive_trigger` (distar.3057's ten "Excellent." — one per species trait modified)."""
-    out, seen = [], set()
-    for o in options:
+    `exclusive_trigger` (distar.3057's ten "Excellent." — one per species trait modified). Where
+    any merged, each option gets `n`: the indices of the `option` blocks it stands for, in file
+    order, which a save's choice history names (`open_player_event_selection_history`); elsewhere
+    an option's place is its index."""
+    out, at = [], {}
+    for i, o in enumerate(options):
         s = json.dumps(o, sort_keys=True)
-        if s not in seen:
+        if s in at:
+            at[s].append(i)
+        else:
+            at[s] = [i]
             out.append(o)
-            seen.add(s)
-    return out
+    if len(out) == len(options):
+        return out
+    return [{**o, 'n': at[json.dumps(o, sort_keys=True)]} for o in out]
 
 
 def _dedupe(effects: list[dict]) -> list[dict]:
@@ -751,10 +783,13 @@ def load_outcomes(install_dir: Path, loc: dict[str, str], scripted_vars: dict[st
     events: dict[str, str] = {}
     variables = dict(scripted_vars)
     refs: dict[str, int] = {}
+    delayed: set[str] = set()
     files = sorted((install_dir / 'events').glob('*.txt')) + sorted((install_dir / 'common').glob('*/*.txt'))
     for f in files:
-        for m in _ID_REF.finditer(_read(f)):
+        text = _read(f)
+        for m in _ID_REF.finditer(text):
             refs[m.group(1)] = refs.get(m.group(1), 0) + 1
+        delayed |= delayed_ids(text)
     for f in sorted((install_dir / 'events').glob('*.txt')):
         for k, v in event_index(_read(f)).items():
             if k.startswith('@'):
@@ -768,8 +803,10 @@ def load_outcomes(install_dir: Path, loc: dict[str, str], scripted_vars: dict[st
         effects.update(definition_index(_read(f)))
     shared = frozenset(k for k, n in refs.items() if n >= SHARED_REFS)
     dlc = dlc_trigger_map(_scripted_trigger_index(install_dir))
-    return Outcomes(events, effects, loc, variables, load_inline, shared, dlc,
-                    species_trait_tags(_ordered_definitions(install_dir / 'common' / 'traits'), variables))
+    oc = Outcomes(events, effects, loc, variables, load_inline, shared, dlc,
+                  species_trait_tags(_ordered_definitions(install_dir / 'common' / 'traits'), variables))
+    oc.delayed = frozenset(delayed)
+    return oc
 
 
 def species_trait_tags(traits: dict[str, list], variables: dict[str, float]
@@ -839,11 +876,12 @@ def extract_outcomes(install_dir: Path, oc: Outcomes, w, progress=sys.stderr) ->
                    if isinstance(desc, str) and desc.strip('"') in oc.loc else None, len(chapters)))
         put('dig_site', key, chapters, flags)
 
-    # every choice a player can be shown: the dashboard looks up a save's open event (`player_event`)
+    # every choice a player can be shown, and every event fired with a delay: the dashboard looks up
+    # a save's open event (`player_event`) and its scheduled ones (`delayed_event`)
     for eid in sorted(oc.events):
-        if choice_event(oc.event(eid)):
+        if choice_event(oc.event(eid)) or eid in oc.delayed:
             put('event', eid, *oc.collect(lambda: oc.follow(eid, 0, _Ctx(EVENT_ROOT_EVENTS, visible_only=True))))
 
     print(f"  outcomes: {counts['anomaly']} anomaly categories, {counts['project']} special projects, "
-          f"{counts['dig_site']} dig sites, {counts['event']} choice events", file=progress)
+          f"{counts['dig_site']} dig sites, {counts['event']} choice and delayed events", file=progress)
     w.commit()

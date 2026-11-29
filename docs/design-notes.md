@@ -568,7 +568,12 @@ visible events made the dump 30.6 MB, 3 made it 28.8 MB, the event alone 27.4 MB
 JSON, 2804 rows, 4.6.1 beta); the First Contact chains (`fircon.*`) are the largest, ~60–100 KB
 each at 8. The effects read for these: `modify_species`' traits (`species {add, remove}`),
 `add_random_trait_by_tag` (`trait_tag`, the Growth Splinter's Genetic Entertainment, bio.3220)
-and `add_opinion_modifier` (`opinion`).
+and `add_opinion_modifier` (`opinion`). Since the same day also every event fired with a delay
+(`delayed_ids()`: an event call whose own level has `days` or `random`, nested `scopes = { … }`
+skipped), hidden ones as their effects: the dashboard's cheat panel shows what a save's
+`delayed_event`s will do (4113 rows, 28.9 MB, 4.6.1 beta). Merged options keep the file indices of
+the `option` blocks they stand for (`n`, only on events where any merged), since a save's choice
+history names an option by that index.
 
 ## Contracts (contracts.py)
 

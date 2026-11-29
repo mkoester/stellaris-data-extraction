@@ -3,7 +3,7 @@
 import unittest
 
 from extractor.game_start import parse_ordered
-from extractor.outcomes import Outcomes, _Ctx, choice_event, definition_index, event_index
+from extractor.outcomes import Outcomes, _Ctx, choice_event, definition_index, delayed_ids, event_index
 
 # Shaped like anomaly.2010 and anomaly.2015/.2020 (events/anomaly_events_4.txt, 4.5).
 EVENTS = """
@@ -302,6 +302,27 @@ class TestSpeciesTraitTags(unittest.TestCase):
             'leader_trait_c = { leader_trait = all tags = { humanoid } }'))
         self.assertEqual(species_trait_tags(defs, {'@c': -2.0}),
                          {'trait_a': (frozenset({'humanoid', 'negative'}), -2.0)})
+
+
+class TestDistinctOptions(unittest.TestCase):
+    def test_merged_options_keep_their_file_indices(self):
+        from extractor.outcomes import _distinct_options
+        a, b = {'name': 'Excellent.', 'e': []}, {'name': 'No.', 'e': []}
+        self.assertEqual(_distinct_options([a, b]), [a, b])   # nothing merged: places are indices
+        self.assertEqual(_distinct_options([a, a, b, a]),
+                         [{**a, 'n': [0, 1, 3]}, {**b, 'n': [2]}])
+
+
+class TestDelayedIds(unittest.TestCase):
+    def test_only_events_fired_with_a_delay(self):
+        text = ('immediate = { country_event = { id = a.1 days = 5 } ship_event = { id = "b.2" random = 30 } '
+                'country_event = { id = c.3 } planet_event = { id = d.4 days = { 1 2 } } '
+                'country_event = { id = e.5 scopes = { from = x } days = 1 } }')
+        # e.5: a nested block before its days (action.941, anomaly_events_4.txt); d.4's days are a
+        # block, not a delay we read
+        self.assertEqual(delayed_ids(text), {'a.1', 'b.2', 'e.5'})
+        # an event definition is not a call: its own `days` inside a block do not count
+        self.assertEqual(delayed_ids('country_event = { id = f.6 option = { add_modifier = { days = 30 } } }'), set())
 
 
 class TestFlags(unittest.TestCase):
