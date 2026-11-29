@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - `outcome` rows of kind `event`: every choice event (visible, two or more options) with what each
   option does, keyed by event id — for the event a save has open.
+- `outcome` rows of kind `event` also for every event fired with a delay (`days` or `random`), hidden
+  ones included: what a save's scheduled events (`delayed_event`) will do.
+- An event's options carry `n`, the indices of the `option` blocks they stand for, where alike options
+  were merged: how a save's choice history names an option.
 - Outcome trees name the traits `modify_species` adds and removes, a random trait by tag
   (`add_random_trait_by_tag`: the Growth Splinter's Genetic Entertainment) and opinion changes.
 
