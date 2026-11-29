@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `outcome` rows of kind `event`: every choice event (visible, two or more options) with what each
+  option does, keyed by event id — for the event a save has open.
+- Outcome trees name the traits `modify_species` adds and removes, a random trait by tag
+  (`add_random_trait_by_tag`: the Growth Splinter's Genetic Entertainment) and opinion changes.
+
+### Fixed
+
+- Outcome trees no longer count effects a `tooltip = { … }` only shows (the Alien Box's trait twice,
+  the nanite swarm's modifier twice), and an `else_if` without a `limit` ends its chain as an
+  `else` instead of leaving "otherwise: nothing".
+
 ## [0.1.28] - 2026-11-28
 
 ### Added

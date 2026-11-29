@@ -3,7 +3,7 @@
 import unittest
 
 from extractor.game_start import parse_ordered
-from extractor.outcomes import Outcomes, _Ctx, definition_index, event_index
+from extractor.outcomes import Outcomes, _Ctx, choice_event, definition_index, event_index
 
 # Shaped like anomaly.2010 and anomaly.2015/.2020 (events/anomaly_events_4.txt, 4.5).
 EVENTS = """
@@ -78,6 +78,43 @@ country_event = {
     hide_window = yes
     immediate = { add_resource = { physics_research = 500 } }
 }
+country_event = {
+    id = bio.3220
+    title = bio.3220.name
+    option = {
+        trigger = { has_country_flag = boring_humanoid_choice }
+        name = bio.3220.humanoid
+        hidden_effect = {
+            add_random_trait_by_tag = { SPECIES = event_target:boring_species TAG = humanoid NOTTAG = special }
+            event_target:fallen_empire_hive_growth = {
+                add_opinion_modifier = { who = root modifier = opinion_accepted_fallen_empire_request }
+            }
+        }
+    }
+    option = { name = bio.3220.b }
+}
+country_event = {
+    id = distar.3055
+    title = distar.3055.name
+    option = {
+        name = distar.3055.a
+        hidden_effect = {
+            if = { limit = { has_trait = trait_strong } modify_species = { species = this add_trait = trait_social_pheromones } }
+            else_if = { modify_species = { species = this add_trait = trait_social_pheromones } }
+            country_event = { id = distar.3057 days = 5 }
+        }
+    }
+    option = { name = distar.3055.d }
+}
+country_event = {
+    id = distar.3057
+    title = distar.3057.name
+    option = {
+        name = OK
+        tooltip = { modify_species = { species = this add_trait = trait_social_pheromones } }
+        country_event = { id = later.2 }
+    }
+}
 """
 # Shaped like small_artifact_reward and add_expertise_trait_to_leader_or_research_node_effect.
 EFFECTS = """
@@ -95,14 +132,18 @@ give_trait = { leader = { add_trait = { trait = $TRAIT$ } } }
 LOC = {'anomaly.2010.name': 'Botanical Paradise', 'anomaly.2010.a': 'Explore it.',
        'anomaly.2010.b': 'Abandon it.', 'PROJECT_COMPLETE': 'Special Project Completed',
        'OK': 'OK', 'BOTANICAL_GARDEN_PROJECT': 'Explore The Botanical Paradise',
-       'leader_trait_carefree': 'Carefree', 'story.5.name': 'Contact Report'}
+       'leader_trait_carefree': 'Carefree', 'story.5.name': 'Contact Report',
+       'trait_social_pheromones': 'Social Pheromones', 'trait_nascent_stage': 'Nascent Stage', 'opinion_accepted_fallen_empire_request': 'Accepted Request'}
 
 
 def make(shared=frozenset()):
     idx = event_index(EVENTS)
     variables = {k: float(v) for k, v in idx.items() if k.startswith('@')}
     events = {k: v for k, v in idx.items() if not k.startswith('@')}
-    return Outcomes(events, definition_index(EFFECTS), LOC, variables, shared=shared)
+    traits = {'trait_nascent_stage': (frozenset({'negative', 'humanoid', 'mammalian'}), -2),
+              'trait_familial': (frozenset({'positive', 'humanoid'}), 1),
+              'trait_special_x': (frozenset({'humanoid', 'special'}), 2)}
+    return Outcomes(events, definition_index(EFFECTS), LOC, variables, shared=shared, trait_tags=traits)
 
 
 def block(text):
@@ -216,6 +257,51 @@ class TestOutcomes(unittest.TestCase):
     def test_title_from_title_key(self):
         self.assertEqual(make().title('anomaly.2015'), 'Special Project Completed')
 
+
+class TestChoiceEvents(unittest.TestCase):
+    """Shaped like bio.3220 (the Growth Splinter's demand) and the Alien Box (distar.3055/.3057),
+    events/biogenesis_events.txt and distant_stars_events_2.txt, 4.6."""
+
+    def test_random_trait_by_tag_and_opinion(self):
+        (ev,) = make().root('bio.3220')
+        self.assertEqual(ev['o'][0]['c'], {'leaf': 'has_country_flag', 'value': 'boring_humanoid_choice'})
+        self.assertEqual(ev['o'][0]['e'], [
+            {'t': 'trait_tag', 'tag': 'humanoid', 'not': 'special',
+             'traits': [{'k': 'trait_familial', 'name': None, 'cost': 1},
+                        {'k': 'trait_nascent_stage', 'name': 'Nascent Stage', 'cost': -2}]},
+            {'t': 'opinion', 'k': 'opinion_accepted_fallen_empire_request', 'name': 'Accepted Request'}])
+
+    def test_species_traits_and_a_limitless_else_if(self):
+        (ev,) = make().root('distar.3055')
+        pheromones = {'t': 'species', 'add': [{'k': 'trait_social_pheromones', 'name': 'Social Pheromones'}]}
+        # both branches give the same: an else_if without a limit is an else, so they collapse
+        self.assertEqual(ev['o'][0]['e'][0], pheromones)
+        # the follow-up only shows the trait in a tooltip: it adds nothing
+        follow = ev['o'][0]['e'][1]
+        self.assertEqual(follow['id'], 'distar.3057')
+        self.assertNotIn(pheromones, follow['o'][0]['e'])
+
+    def test_choice_event_row_counts_visible_events_only(self):
+        oc = make()
+        self.assertTrue(choice_event(oc.event('distar.3055')))
+        self.assertFalse(choice_event(oc.event('distar.3057')))   # one option
+        self.assertFalse(choice_event(oc.event('later.2')))       # hidden
+        (ev,) = oc.follow('distar.3055', 0, _Ctx(1, visible_only=True))
+        self.assertEqual(ev['o'][0]['e'][1], {'t': 'ref', 'id': 'distar.3057', 'title': None})
+        # a hidden event past the limit is still followed: options often work through one
+        (ev,) = oc.follow('distar.3057', 0, _Ctx(1, visible_only=True))
+        self.assertEqual(ev['o'][0]['e'], [{'t': 'res', 'r': 'physics_research', 'n': 500}])
+
+
+class TestSpeciesTraitTags(unittest.TestCase):
+    def test_tags_cost_and_no_leader_traits(self):
+        from extractor.outcomes import species_trait_tags
+        defs = dict((k, v) for k, _, v in parse_ordered(
+            'trait_a = { cost = { base = @c } tags = { humanoid negative } } '
+            'trait_b = { cost = 1 } '
+            'leader_trait_c = { leader_trait = all tags = { humanoid } }'))
+        self.assertEqual(species_trait_tags(defs, {'@c': -2.0}),
+                         {'trait_a': (frozenset({'humanoid', 'negative'}), -2.0)})
 
 
 class TestFlags(unittest.TestCase):
