@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from .buildings import _expand_inline_refs, script_loader
 from .clausewitz import parse_file
-from .localisation import _clean_loc, inline_refs
+from .localisation import _clean_loc, inline_refs, leveled_loc
 from .modifiers import _block_modifier_values, _write_modifier_label
 from .traditions import dumps
 from .traits import is_species_trait_file
@@ -77,7 +77,7 @@ def extract_leader_traits(install_dir: Path, loc: dict[str, str], scripted_vars:
         for key, t in data.items():
             if key.startswith('@') or not isinstance(t, dict):
                 continue
-            name, desc = loc.get(key), loc.get(f'{key}_desc')
+            name, desc = leveled_loc(key, loc), leveled_loc(key, loc, '_desc')
             classes = [c for c in _to_list(t.get('leader_class')) if isinstance(c, str)]
             w.execute(
                 """INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)

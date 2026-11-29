@@ -37,6 +37,12 @@ elsewhere (`--out $TMPDIR/beta.sql`). `scripts/release-check` fails on a dump wh
 from `extractor/schema.py` or whose branch is not `public`. `python3 -m extractor.steam <game dir>`
 prints the installed branch.
 
+**`scripts/release-check` sees only the tables' shape** (`dump_check.py`: each `CREATE TABLE`, comments
+dropped, and the Steam branch). A change to which rows or what JSON the code writes passes it with
+the old dump: the outcome trees of 2026-11-29 (choice and delayed events, ~4000 rows) were committed
+on `develop` during the 4.6.1 beta without a regenerated dump. Before a release, regenerate on the
+public game whatever `git log` shows changed since the last dump commit.
+
 **v0.1.5 shipped a stale dump** (4.5.2's, from older code — the Linux machine had the 4.5.3 beta);
 v0.1.6 fixed it. **Compare a regenerated dump table by table with the last one** (rows only in one,
 columns turning NULL — the "After a game update" section's method): v0.1.6's was the first run of
@@ -117,14 +123,21 @@ The game's script format has quirks that produce silently wrong trees rather tha
   block dropped without an error (the keys after it survive). `flags/colors.txt` is read by regex
   for that reason (`flag_colors()` in `empires.py`).
 - **`if` values are `IfBlock`s** whose `.chain` keeps their own `else_if`/`else` — duplicate-key
-  promotion loses that pairing once a block has several `if`s.
+  promotion loses that pairing once a block has several `if`s. **A pass that rebuilds a parsed tree must rebuild an `IfBlock` as one, `.chain` included**: a plain `{…}` copy drops the `else` silently (`zones.inline_param_triggers`: City slot 2's "upgraded capital" vanished, 2026-11-29).
 - **A trigger keeps a scope block opaque** (`triggers.py` `normalize_trigger`, `owner = { … }`
   aside): `solar_system = { … }` becomes `{"leaf": "solar_system", "value": "scope"}`, its content
   gone. One part may hold several such blocks that ask different things (the waystation Research
   Observatory's: a pre-FTL planet, or a trade pact with it); a consumer answers them per part and
   modifier (the dashboard's `#lib/waylines.ts` `SOLAR_SYSTEM`). To keep one readable, pass a
   `structured` hook: `traditions.owner_scope` follows `owner`, `situations.progress_blocks` also
-  turns a colony scope holding only building checks into `owns_building` (2026-11-27).
+  turns a colony scope holding only building checks into `owns_building` (2026-11-27). An AI's
+  weighing (`ai_weight`, `ai_acceptance`) goes through `triggers.ai_trigger`, which opens the
+  `federation`/`from`/`ruler` scopes into dotted leaves (2026-11-29).
+- **Run a new extraction path with the user's mods too**, not only on vanilla: the dashboard
+  extracts every campaign with its save's mods, and a mod's file can hold what vanilla never does —
+  `subtract = value:<script value>` (Workshop 3822416286) crashed every modded run on 2026-11-29
+  while the vanilla run and the tests passed. Their paths: `enabled_mods` in the user dir's
+  `dlc_load.json` → each descriptor's `path`, then one `--mod` each into a `$TMPDIR` output.
 
 ## ⚠ After a game update: diff the data, not only the run
 

@@ -34,22 +34,34 @@ def influence_cost(data: dict, variables: dict[str, float]) -> float | None:
     return None
 
 
-def ai_weight_model(data: dict, variables: dict[str, float], trig) -> dict | None:
+def ai_weight_model(data: dict, variables: dict[str, float], trig, label=None,
+                    key: str = 'ai_weight') -> dict | None:
     """`ai_weight = { base modifier = { factor|add … <trigger> desc } }` → `{base, modifiers:
     [{factor, add, trigger}]}`, each trigger normalized by `trig(block, variables)` (the AI's own
-    scope; `from` is the proposer). None without an ai_weight."""
-    blocks = _as_blocks(data.get('ai_weight'))
+    scope; `from` is the proposer). With `label(desc)`, each modifier also gets `label`: its
+    `desc` loc text (or the key when it has none), what the game's tooltip shows. `subtract = N`
+    is `add = -N` (the federation invite's poor ideology affinity, −1000); a value the extractor
+    cannot resolve (`value:<script value>`, a mod's) is None, as an unresolved `add`. `key` names the
+    block (`ai_acceptance` for a diplomatic action). None without one."""
+    blocks = _as_blocks(data.get(key))
     if not blocks:
         return None
     aw = blocks[0]
     mods = []
     for m in _as_blocks(aw.get('modifier')):
-        cond = {k: v for k, v in m.items() if k not in ('factor', 'add', 'desc')}
-        mods.append({
+        cond = {k: v for k, v in m.items() if k not in ('factor', 'add', 'subtract', 'desc')}
+        sub = _resolve_var(m['subtract'], variables) if m.get('subtract') is not None else None
+        add = (_resolve_var(m['add'], variables) if m.get('add') is not None
+               else -sub if sub is not None else None)
+        mod = {
             'factor': _resolve_var(m['factor'], variables) if m.get('factor') is not None else None,
-            'add': _resolve_var(m['add'], variables) if m.get('add') is not None else None,
+            'add': add,
             'trigger': trig(cond, variables) if cond else None
-        })
+        }
+        if label is not None:
+            desc = m.get('desc') if isinstance(m.get('desc'), str) else None
+            mod['label'] = (label(desc) or desc) if desc else None
+        mods.append(mod)
     base = aw.get('base', aw.get('weight'))
     return {'base': _resolve_var(base, variables) if base is not None else None, 'modifiers': mods}
 

@@ -745,6 +745,10 @@ DROP TABLE IF EXISTS precursor_relic_passive_text;
 DROP TABLE IF EXISTS precursor_relic_modifier;
 DROP TABLE IF EXISTS precursor_relic;
 DROP TABLE IF EXISTS precursor;
+DROP TABLE IF EXISTS relic_passive_text;
+DROP TABLE IF EXISTS relic_modifier;
+DROP TABLE IF EXISTS relic_active_modifier;
+DROP TABLE IF EXISTS relic;
 CREATE TABLE precursor (
     key                TEXT PRIMARY KEY,   -- e.g. "precursor_1", "precursor_baol_1"
     name               TEXT,               -- localised, e.g. "Vultaum"
@@ -822,6 +826,50 @@ CREATE TABLE precursor_relic_resource (
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (relic_key, kind, resource),
     FOREIGN KEY (relic_key) REFERENCES precursor_relic(relic_key)
+);
+
+-- Every relic (common/relics), not only a precursor's: what one an event gives does, for the empire
+-- dashboard. Columns as in precursor_relic; the passive effects in relic_modifier and
+-- relic_passive_text, shaped as precursor_relic_modifier / precursor_relic_passive_text.
+CREATE TABLE relic (
+    key           TEXT PRIMARY KEY,        -- e.g. "r_the_defragmentor"
+    name          TEXT,                    -- "The Defragmentor"
+    description   TEXT,                    -- flavour text (<key>_desc)
+    active_effect TEXT,                    -- localised triumph (active) ability tooltip
+    active_detail TEXT,                    -- how the triumph's modifiers are granted, if it has some
+    triumph_cooldown_days INTEGER,
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE relic_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    condition      TEXT,                   -- NULL = always; else e.g. "is_machine_empire = yes"
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, condition),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+-- What the triumph grants for its duration (the Defragmentor's relic_defragmentor), as
+-- precursor_relic_active_modifier.
+CREATE TABLE relic_active_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    group_label    TEXT,                   -- a 'choice' triumph's option name
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, group_label),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+CREATE TABLE relic_passive_text (
+    relic_key  TEXT NOT NULL,
+    text       TEXT NOT NULL,
+    condition  TEXT,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, text),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
 );
 
 -- The permanent empire modifier granted for completing the chain. Vultaum has
@@ -1294,8 +1342,8 @@ CREATE TABLE special_project (
 -- the effects (extractor/outcomes.py documents the node kinds), for the empire dashboard.
 DROP TABLE IF EXISTS outcome;
 CREATE TABLE outcome (
-    kind      TEXT NOT NULL,               -- anomaly / project / dig_site
-    key       TEXT NOT NULL,               -- anomaly_category.key, special_project.key, dig_site.key
+    kind      TEXT NOT NULL,               -- anomaly / project / dig_site / event (a choice event, by id)
+    key       TEXT NOT NULL,               -- anomaly_category.key, special_project.key, dig_site.key, event id
     tree_json TEXT NOT NULL,               -- [{"t":"event","id":"anomaly.2010","o":[…]}, …]
     flags_json TEXT,                       -- country flags set on the way: [{"k":"found_voyager"}, {"k":…,"ch":2}] (ch: dig-site chapter); NULL: none
     PRIMARY KEY (kind, key)
@@ -1586,10 +1634,64 @@ CREATE TABLE opinion_modifier (
     max          REAL,
     decay        REAL                      -- per month
 );
+-- Zones (district specialisations, 4.x): names for the dashboard, the rest for the planner's
+-- District Specializations page (extractor/zones.py; inline scripts expanded).
+DROP TABLE IF EXISTS zone_modifier;
+DROP TABLE IF EXISTS zone_resource;
+DROP TABLE IF EXISTS district_zone_slot;
+DROP TABLE IF EXISTS zone_slot;
 DROP TABLE IF EXISTS zone;
 CREATE TABLE zone (
     key   TEXT PRIMARY KEY,                -- e.g. "zone_research_unity"
-    name  TEXT                             -- e.g. "Archives"
+    name  TEXT,                            -- e.g. "Archives"
+    description        TEXT,               -- <key>_desc
+    potential_json     TEXT,               -- `potential` as a condition on the empire (planet tests stay leaves); NULL: none
+    unlock_json        TEXT,               -- `unlock` (several AND together), the same way
+    tech               TEXT,               -- show_in_tech: the tech whose card lists it
+    zone_sets_json     TEXT,               -- e.g. ["urban","habitat_urban"]: the slots that take it (zone_slot.zone_sets_json)
+    building_sets_json TEXT,               -- {"include","exclude","buildings","excluded_buildings","triggered":[{"if",…}]}; NULL: none named
+    max_buildings      INTEGER,            -- `max_buildings`; NULL: not set (slots then come from zone_building_slots_add)
+    sort_order         INTEGER NOT NULL DEFAULT 0
+);
+-- A zone's effects, one row per modifier key of each modifier block. Jobs are job_<x>_add rows
+-- (workforce). per_district: multiplied by the district level (triggered_district_planet_modifier).
+CREATE TABLE zone_modifier (
+    zone_key       TEXT NOT NULL,
+    sort_order     INTEGER NOT NULL,
+    scope          TEXT NOT NULL,          -- 'planet' | 'country'
+    per_district   INTEGER NOT NULL,       -- 1: per district level
+    modifier_key   TEXT NOT NULL,          -- e.g. "job_foundry_add", "planet_housing_add"
+    value          REAL NOT NULL,          -- times the block's numeric `mult`s and a script value's default
+    planet         TEXT,                   -- 'planet' | 'habitat' | 'ecumenopolis' | 'ring_world'; NULL: any
+    condition_json TEXT,                   -- the rest of the block's `potential`, on the empire; NULL: always
+    cases_json     TEXT,                   -- [{"if", "value"}]: the value instead when the condition holds (first wins); Void Dwellers' habitat ×1.5
+    mult_text      TEXT,                   -- a `mult` that could not be read (e.g. "modifier:mining_district_housing_add")
+    PRIMARY KEY (zone_key, sort_order)
+);
+-- A zone's cost, the regular empire's (unconditional, else first block); nomads' in resource_variant.
+CREATE TABLE zone_resource (
+    key      TEXT NOT NULL,
+    kind     TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    amount   REAL NOT NULL,
+    PRIMARY KEY (key, kind, resource)
+);
+-- Zone slots (common/zone_slots) and the districts that offer them.
+CREATE TABLE zone_slot (
+    key            TEXT PRIMARY KEY,       -- e.g. "slot_city_02"
+    zone_sets_json TEXT NOT NULL,          -- included_zone_sets
+    include_json   TEXT NOT NULL,          -- zones named directly
+    exclude_json   TEXT NOT NULL,
+    start_zone     TEXT,                   -- placed in a new slot
+    potential_json TEXT,
+    unlock_json    TEXT,                   -- e.g. an upgraded capital, a tech
+    sort_order     INTEGER NOT NULL
+);
+CREATE TABLE district_zone_slot (
+    district_key TEXT NOT NULL,
+    slot_key     TEXT NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    PRIMARY KEY (district_key, slot_key)
 );
 -- The scripts that build a new empire's capital (planner: starting capital), as an ordered
 -- effect list (see extractor/game_start.py). One row per setup effect.
@@ -1866,6 +1968,7 @@ CREATE TABLE federation_type (
     allow_json       TEXT,                 -- who may form it
     unlocked_by_json TEXT,                 -- ["tr_…","ethic_…","civic_…"]
     excluded_by_json TEXT,                 -- ["civic_barbaric_despoilers"]
+    ai_weight_json   TEXT,                 -- how an AI weighs forming/accepting it (as federation_law)
     sort_order       INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE federation_perk (
@@ -1911,9 +2014,29 @@ CREATE TABLE federation_law (
     allow_json     TEXT,
     types_json     TEXT,                   -- ["trade_federation"]: only for these types
     required_centralization INTEGER,
+    unlocks_centralization INTEGER,        -- centralization laws: the level they raise it to
     cohesion_growth REAL,                  -- per month while enacted
+    enact_cohesion REAL,                   -- once, when enacted (on_enact add_cohesion)
+    -- how an AI member weighs it in a vote: {base, modifiers: [{factor, add, trigger, label}]},
+    -- triggers in the voter's scope with federation./from./ruler. scopes opened (dotted leaves)
+    ai_weight_json TEXT,
     sort_order     INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (category_key) REFERENCES federation_law_category(key)
+);
+-- Diplomatic actions, for how an AI answers one: the base acceptance, the vote it needs among the
+-- actor's federation, `possible` and the scripted `ai_acceptance` (as federation_law.ai_weight_json;
+-- the engine adds terms of its own from the defines).
+DROP TABLE IF EXISTS diplomatic_action;
+CREATE TABLE diplomatic_action (
+    key                     TEXT PRIMARY KEY,   -- e.g. "action_invite_to_federation"
+    name                    TEXT,
+    ai_acceptance_base      REAL,               -- AI_acceptance_base_value
+    requires_alliance_vote  INTEGER,            -- 1/0, NULL when not set
+    requires_unanimous_vote INTEGER,
+    requires_actor_federation_leader INTEGER,
+    possible_json           TEXT,
+    ai_acceptance_json      TEXT,
+    sort_order              INTEGER NOT NULL DEFAULT 0
 );
 -- Galactic Community resolutions by category and group (the dashboard names them; a
 -- resolution's effects are the static_modifier of the same key), and the names of subject

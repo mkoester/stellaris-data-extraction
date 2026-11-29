@@ -3,7 +3,7 @@
 import unittest
 
 from extractor.game_start import parse_ordered
-from extractor.outcomes import Outcomes, _Ctx, definition_index, event_index
+from extractor.outcomes import Outcomes, _Ctx, choice_event, definition_index, delayed_ids, event_index
 
 # Shaped like anomaly.2010 and anomaly.2015/.2020 (events/anomaly_events_4.txt, 4.5).
 EVENTS = """
@@ -78,6 +78,49 @@ country_event = {
     hide_window = yes
     immediate = { add_resource = { physics_research = 500 } }
 }
+country_event = {
+    id = bio.3220
+    title = bio.3220.name
+    option = {
+        trigger = { has_country_flag = boring_humanoid_choice }
+        name = bio.3220.humanoid
+        hidden_effect = {
+            add_random_trait_by_tag = { SPECIES = event_target:boring_species TAG = humanoid NOTTAG = special }
+            event_target:fallen_empire_hive_growth = {
+                add_opinion_modifier = { who = root modifier = opinion_accepted_fallen_empire_request }
+            }
+        }
+    }
+    option = { name = bio.3220.b }
+}
+country_event = {
+    id = distar.3055
+    title = distar.3055.name
+    option = {
+        name = distar.3055.a
+        hidden_effect = {
+            if = { limit = { has_trait = trait_strong } modify_species = { species = this add_trait = trait_social_pheromones } }
+            else_if = { modify_species = { species = this add_trait = trait_social_pheromones } }
+            country_event = { id = distar.3057 days = 5 }
+        }
+    }
+    option = { name = distar.3055.d }
+}
+country_event = {
+    id = distar.3057
+    title = distar.3057.name
+    option = {
+        name = OK
+        tooltip = { modify_species = { species = this add_trait = trait_social_pheromones } }
+        country_event = { id = later.2 }
+    }
+}
+country_event = {
+    id = choice.1
+    title = choice.1.name
+    option = { name = choice.1.a country_event = { id = distar.3055 } }
+    option = { name = choice.1.b }
+}
 """
 # Shaped like small_artifact_reward and add_expertise_trait_to_leader_or_research_node_effect.
 EFFECTS = """
@@ -95,14 +138,18 @@ give_trait = { leader = { add_trait = { trait = $TRAIT$ } } }
 LOC = {'anomaly.2010.name': 'Botanical Paradise', 'anomaly.2010.a': 'Explore it.',
        'anomaly.2010.b': 'Abandon it.', 'PROJECT_COMPLETE': 'Special Project Completed',
        'OK': 'OK', 'BOTANICAL_GARDEN_PROJECT': 'Explore The Botanical Paradise',
-       'leader_trait_carefree': 'Carefree', 'story.5.name': 'Contact Report'}
+       'leader_trait_carefree': 'Carefree', 'story.5.name': 'Contact Report',
+       'trait_social_pheromones': 'Social Pheromones', 'trait_nascent_stage': 'Nascent Stage', 'opinion_accepted_fallen_empire_request': 'Accepted Request'}
 
 
 def make(shared=frozenset()):
     idx = event_index(EVENTS)
     variables = {k: float(v) for k, v in idx.items() if k.startswith('@')}
     events = {k: v for k, v in idx.items() if not k.startswith('@')}
-    return Outcomes(events, definition_index(EFFECTS), LOC, variables, shared=shared)
+    traits = {'trait_nascent_stage': (frozenset({'negative', 'humanoid', 'mammalian'}), -2),
+              'trait_familial': (frozenset({'positive', 'humanoid'}), 1),
+              'trait_special_x': (frozenset({'humanoid', 'special'}), 2)}
+    return Outcomes(events, definition_index(EFFECTS), LOC, variables, shared=shared, trait_tags=traits)
 
 
 def block(text):
@@ -216,6 +263,375 @@ class TestOutcomes(unittest.TestCase):
     def test_title_from_title_key(self):
         self.assertEqual(make().title('anomaly.2015'), 'Special Project Completed')
 
+
+class TestChoiceEvents(unittest.TestCase):
+    """Shaped like bio.3220 (the Growth Splinter's demand) and the Alien Box (distar.3055/.3057),
+    events/biogenesis_events.txt and distant_stars_events_2.txt, 4.6."""
+
+    def test_random_trait_by_tag_and_opinion(self):
+        (ev,) = make().root('bio.3220')
+        self.assertEqual(ev['o'][0]['c'], {'leaf': 'has_country_flag', 'value': 'boring_humanoid_choice'})
+        self.assertEqual(ev['o'][0]['e'], [
+            {'t': 'trait_tag', 'tag': 'humanoid', 'not': 'special',
+             'traits': [{'k': 'trait_familial', 'name': None, 'cost': 1},
+                        {'k': 'trait_nascent_stage', 'name': 'Nascent Stage', 'cost': -2}]},
+            {'t': 'opinion', 'k': 'opinion_accepted_fallen_empire_request', 'name': 'Accepted Request'}])
+
+    def test_species_traits_and_a_limitless_else_if(self):
+        (ev,) = make().root('distar.3055')
+        pheromones = {'t': 'species', 'add': [{'k': 'trait_social_pheromones', 'name': 'Social Pheromones'}]}
+        # both branches give the same: an else_if without a limit is an else, so they collapse
+        self.assertEqual(ev['o'][0]['e'][0], pheromones)
+        # the follow-up only shows the trait in a tooltip: it adds nothing
+        follow = ev['o'][0]['e'][1]
+        self.assertEqual(follow['id'], 'distar.3057')
+        self.assertNotIn(pheromones, follow['o'][0]['e'])
+
+    def test_choice_event_row_stops_at_the_next_choice(self):
+        oc = make()
+        self.assertTrue(choice_event(oc.event('distar.3055')))
+        self.assertFalse(choice_event(oc.event('distar.3057')))   # one option
+        self.assertFalse(choice_event(oc.event('later.2')))       # hidden
+        # a window with one option is followed: it often holds the reward
+        (ev,) = oc.follow('distar.3055', 0, _Ctx(choice_rows=True))
+        follow = ev['o'][0]['e'][1]
+        self.assertEqual((follow['t'], follow['id']), ('event', 'distar.3057'))
+        # and the hidden event behind it
+        self.assertEqual(follow['o'][0]['e'], [{'t': 'res', 'r': 'physics_research', 'n': 500}])
+        # a later choice event is a ref: it has a row of its own
+        (ev,) = oc.follow('choice.1', 0, _Ctx(choice_rows=True))
+        self.assertEqual(ev['o'][0]['e'], [{'t': 'ref', 'id': 'distar.3055', 'title': None}])
+
+
+# C.A.R.E. (ancrel.2062–2067), copied from events/ancient_relics_arcsite_events_1.txt, 4.6.1 beta
+CARE = """
+country_event = {
+    id = ancrel.2062
+    title = "ancrel.2062.name"
+    desc = "ancrel.2062.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = "ancrel.2062.a"
+        hidden_effect = { country_event = { id = ancrel.2063 } }
+    }
+
+    option = {
+        name = "ancrel.2062.b"
+        hidden_effect = { country_event = { id = ancrel.2064 } }
+    }
+
+    option = {
+        name = "ancrel.2062.c"
+        trigger = {
+            NOT = {
+                has_civic = civic_machine_terminator
+            }
+        }
+        hidden_effect = { country_event = { id = ancrel.2065 } }
+    }
+
+    option = {
+        name = "ancrel.2056.spiri"
+        trigger = {
+            is_individual_machine = no
+            is_spiritualist = yes
+        }
+        hidden_effect = { country_event = { id = ancrel.2064 } }
+    }
+}
+
+country_event = { #Agreed to help
+    id = ancrel.2063
+    title = "ancrel.2063.name"
+    desc = "ancrel.2063.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = DEAL
+        event_target:mechanocalibrator_planet = {
+            enable_special_project = {
+                name = "FERROPHAGE_CURE"
+                location = this
+                owner = root.owner
+            }
+        }
+    }
+}
+
+country_event = { #Attempt to destroy
+    id = ancrel.2064
+    title = "ancrel.2064.name"
+    desc = "ancrel.2064.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = "ancrel.2064.a"
+        add_resource = { influence = 100 }
+        hidden_effect = { country_event = { id = ancrel.2067 } }
+    }
+}
+
+country_event = { #Deserve your fate
+    id = ancrel.2065
+    title = "ancrel.2065.name"
+    desc = "ancrel.2065.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = GOODBYE
+        add_resource = { influence = 100 }
+    }
+}
+
+country_event = { #Ferrophage Cure
+    id = ancrel.2066
+    title = "ancrel.2066.name"
+    desc = "ancrel.2066.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = "ancrel.2066.a"
+        if = {
+            limit = {
+                NOT = { has_relic = r_the_defragmentor }
+            }
+            add_relic = r_the_defragmentor
+        }
+
+        event_target:mechanocalibrator_planet = {
+            add_modifier = { modifier = pm_planetary_mechanocalibrator }
+        }
+    }
+}
+
+country_event = { #Spawn Mega-Warforms
+    id = ancrel.2067
+    title = "ancrel.2067.name"
+    desc = "ancrel.2067.desc"
+    location = event_target:mechanocalibrator_planet
+
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        portrait = event_target:mechanocalibrator_ai
+        room = personality_hegemonic_imperialists_room
+        planet_background = event_target:mechanocalibrator_planet
+    }
+
+    option = {
+        name = "ancrel.2067.a"
+        event_target:mechanocalibrator_planet = {
+            hidden_effect = {
+                set_owner = event_target:mechanocalibrator_country
+                set_controller = event_target:mechanocalibrator_country
+                create_pop_group = {
+                    species = event_target:mechanocalibrator_species
+                    ethos = {
+                        ethic = ethic_gestalt_consciousness
+                    }
+                    category = complex_drone
+                }
+                set_carrier_flag = care_defensive_protocols_run
+                event_target:mechanocalibrator_planet = {
+                    set_timed_carrier_flag = {
+                        flag = ignore_ai_building_limitations
+                        days = 1
+                    }
+                    add_building = building_machine_capital
+                }
+            }
+            event_target:mechanocalibrator_country = {
+                set_faction_hostility = {
+                    target = root
+                    set_hostile = yes
+                    set_neutral = no
+                    set_friendly = no
+                }
+            }
+            while = {
+                count = 6
+                create_army = {
+                    name = "NAME_care_defensive_protocols"
+                    owner = event_target:mechanocalibrator_country
+                    species = event_target:mechanocalibrator_species
+                    type = "care_defensive_protocols"
+                }
+            }
+        }
+    }
+}
+
+"""
+CARE_LOC = {'ancrel.2060.name': 'The C.A.R.E Interactive Interface',
+            'ancrel.2062.name': '$ancrel.2060.name$', 'ancrel.2063.name': '$ancrel.2060.name$',
+            'ancrel.2062.a': "Very well. We'll see what we can do.",
+            'DEAL': "It's a deal!", 'FERROPHAGE_CURE': 'Develop A Cure For The Ferrophage',
+            'GOODBYE': 'Goodbye.'}
+
+
+class TestCare(unittest.TestCase):
+    """A choice whose rewards sit behind one-option windows: until 2026-11-29 each option of
+    ancrel.2062 showed only "→ The C.A.R.E Interactive Interface"."""
+
+    def setUp(self):
+        self.oc = Outcomes(event_index(CARE), {}, CARE_LOC)
+        self.oc.pop_unit = 100   # POP_BULK_UNIT_SIZE, common/defines/00_defines.txt
+
+    def test_each_option_reaches_its_outcome(self):
+        (ev,) = self.oc.follow('ancrel.2062', 0, _Ctx(choice_rows=True))
+        a, b, c, spiri = (o['e'] for o in ev['o'])
+        # agreed to help: the window, then the special project
+        self.assertEqual(a[0]['id'], 'ancrel.2063')
+        self.assertEqual(a[0]['o'][0]['e'], [{'t': 'project', 'k': 'FERROPHAGE_CURE',
+                                              'name': 'Develop A Cure For The Ferrophage'}])
+        # attempt to destroy: influence, then the planet goes to C.A.R.E. with six armies
+        b_win = b[0]['o'][0]['e']
+        self.assertEqual(b_win[0], {'t': 'res', 'r': 'influence', 'n': 100})
+        hostile = b_win[1]['o'][0]['e']
+        self.assertIn({'t': 'owner', 'to': 'other', 'what': 'planet',
+                       'target': 'event_target:mechanocalibrator_country'}, hostile)
+        # no `size`: the game's default group; C.A.R.E.'s own species
+        self.assertIn({'t': 'pops', 'n': 100, 'species': 'other'}, hostile)
+        self.assertIn({'t': 'army', 'mine': False, 'n': 6}, hostile)
+        self.assertIn({'t': 'hostile'}, hostile)
+        self.assertIn({'t': 'building', 'k': 'building_machine_capital', 'name': None}, hostile)
+        # deserve your fate: influence
+        self.assertEqual(c[0]['o'][0]['e'], [{'t': 'res', 'r': 'influence', 'n': 100}])
+        self.assertEqual(spiri, b)
+
+
+class TestNewEffects(unittest.TestCase):
+    def walk(self, text, loc=None):
+        return Outcomes({}, {}, loc or {}).walk(block(text), 1, _Ctx())
+
+    def test_removed_by_name_not_the_scope_own(self):
+        self.assertEqual(self.walk('x = { remove_modifier = m remove_deposit = yes remove_trait = all_negative }'),
+                         [{'t': 'modifier', 'k': 'm', 'name': None, 'remove': True}])
+
+    def test_government_civics_tradition_ethic(self):
+        self.assertEqual(
+            self.walk('x = { change_government = { authority = auth_imperial cooldown = no } '
+                      'force_add_civic = civic_galactic_sovereign add_tradition = tr_purity_adopt '
+                      'shift_ethic = ethic_fanatic_xenophobe change_government = random }',
+                      {'auth_imperial': 'Imperial'}),
+            [{'t': 'government', 'authority': {'k': 'auth_imperial', 'name': 'Imperial'}},
+             {'t': 'civic', 'k': 'civic_galactic_sovereign', 'name': None},
+             {'t': 'tradition', 'k': 'tr_purity_adopt', 'name': None},
+             {'t': 'ethic', 'k': 'ethic_fanatic_xenophobe', 'name': None},
+             {'t': 'government'}])
+
+    def test_planet_changes_hands(self):
+        self.assertEqual(self.walk('x = { p = { set_owner = root } random_owned_fleet = { set_owner = prev } }'),
+                         [{'t': 'owner', 'to': 'us'},
+                          {'t': 'owner', 'to': '?', 'what': 'ship', 'target': 'prev'}])
+
+    def test_pops_size_and_species(self):
+        self.assertEqual(self.walk('x = { create_pop_group = { species = owner_species size = 400 random = 50 } '
+                                   'create_pop_group = { species = root size = local_pop_amount } }'),
+                         [{'t': 'pops', 'n': 400, 'random': 50, 'species': 'ours'}, {'t': 'pops'}])
+
+    def test_war(self):
+        self.assertEqual(self.walk('x = { declare_war = { target = root } }'), [{'t': 'hostile', 'war': True}])
+
+    def test_a_pre_ftl_world_setup_adds_no_buildings(self):
+        # add_pre_ftl_buildings (common/scripted_effects/pre_ftl_scripted_effects.txt)
+        oc = Outcomes({}, definition_index('add_pre_ftl_buildings = { add_building = building_primitive_farm '
+                                           'add_modifier = { modifier = m } }'), {})
+        self.assertEqual(oc.walk(block('x = { add_pre_ftl_buildings = yes add_building = b }'), 1, _Ctx()),
+                         [{'t': 'modifier', 'k': 'm', 'name': None}, {'t': 'building', 'k': 'b', 'name': None}])
+
+    def test_leveled_and_random_trait_names(self):
+        loc = {'leader_trait_expertise_computing': 'Expertise: Computing'}
+        self.assertEqual(self.walk('x = { add_trait = leader_trait_expertise_computing_2 '
+                                   'add_trait = { trait = random_common } }', loc),
+                         [{'t': 'trait', 'k': 'leader_trait_expertise_computing_2',
+                           'name': 'Expertise: Computing II'},
+                          {'t': 'trait', 'k': 'random_common', 'name': 'a random common trait'}])
+
+
+class TestSpeciesTraitTags(unittest.TestCase):
+    def test_tags_cost_and_no_leader_traits(self):
+        from extractor.outcomes import species_trait_tags
+        defs = dict((k, v) for k, _, v in parse_ordered(
+            'trait_a = { cost = { base = @c } tags = { humanoid negative } } '
+            'trait_b = { cost = 1 } '
+            'leader_trait_c = { leader_trait = all tags = { humanoid } }'))
+        self.assertEqual(species_trait_tags(defs, {'@c': -2.0}),
+                         {'trait_a': (frozenset({'humanoid', 'negative'}), -2.0)})
+
+
+class TestDistinctOptions(unittest.TestCase):
+    def test_merged_options_keep_their_file_indices(self):
+        from extractor.outcomes import _distinct_options
+        a, b = {'name': 'Excellent.', 'e': []}, {'name': 'No.', 'e': []}
+        self.assertEqual(_distinct_options([a, b]), [a, b])   # nothing merged: places are indices
+        self.assertEqual(_distinct_options([a, a, b, a]),
+                         [{**a, 'n': [0, 1, 3]}, {**b, 'n': [2]}])
+
+
+class TestDelayedIds(unittest.TestCase):
+    def test_only_events_fired_with_a_delay(self):
+        text = ('immediate = { country_event = { id = a.1 days = 5 } ship_event = { id = "b.2" random = 30 } '
+                'country_event = { id = c.3 } planet_event = { id = d.4 days = { 1 2 } } '
+                'country_event = { id = e.5 scopes = { from = x } days = 1 } }')
+        # e.5: a nested block before its days (action.941, anomaly_events_4.txt); d.4's days are a
+        # block, not a delay we read
+        self.assertEqual(delayed_ids(text), {'a.1', 'b.2', 'e.5'})
+        # an event definition is not a call: its own `days` inside a block do not count
+        self.assertEqual(delayed_ids('country_event = { id = f.6 option = { add_modifier = { days = 30 } } }'), set())
 
 
 class TestFlags(unittest.TestCase):

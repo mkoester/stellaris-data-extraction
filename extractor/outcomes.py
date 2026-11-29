@@ -1,5 +1,6 @@
 """Extraction: what anomalies, special projects and dig-site chapters actually do, for the empire
-dashboard's situations tab.
+dashboard's situations tab; and what each option of every choice event does (`kind = 'event'`,
+keyed by event id), for the event a save has open (`player_event`).
 
 Each one's events are followed through their options, `random_list`s, `if` chains, scripted
 effects and follow-up events, down to the effects a player gets: resources, months of income, tech
@@ -13,8 +14,26 @@ Effect nodes (`t` is the kind; names resolved from localisation where the game h
   tech {k, name, p}     add_tech_progress (p = share), give_technology (p absent)
   option {k, name}      add_research_option
   deposit {k, name}, clear_deposits, modifier {k, name, days}, trait {k, name}, xp {n},
-  specimen {k, name}, relic {k, name}, pc {k, name}, megastructure {k, name}, leader, pops,
-  species, fleet {mine}, kill_leader, destroy, project {k, name}, note {text}
+  specimen {k, name}, relic {k, name}, pc {k, name}, megastructure {k, name},
+  species {add?: [{k, name}], remove?: [{k, name}]}  modify_species, the traits it names
+  trait_tag {tag, not?, traits: [{k, name, cost?}]}  add_random_trait_by_tag: a random species
+                        trait carrying `tag`, not `not`; `traits` every such trait (the game
+                        leaves out what the species cannot take: opposites, ones it has)
+  opinion {k, name}     add_opinion_modifier, whoever's opinion of whom
+  fleet {mine}, kill_leader, destroy, project {k, name}, note {text}, leader
+  building, district, zone, tradition, ethic (shift_ethic), civic {k, name, remove?}
+                        what the effect adds by name; civic: force_add_civic / force_remove_civic
+  modifier, deposit, trait {k, name, remove: true}  remove_modifier, remove_deposit, remove_trait
+                        (not `remove_deposit = yes`, the scope's own deposit)
+  government {authority?: {k, name}}  change_government; no authority: a random one
+  owner {to: us|other|?, what?: planet|ship, target?}  set_owner outside country scope: a planet
+                        or ship (`what`, by its scope's name) changes hands; target as written
+  pops {n?, random?, species?: ours|other}  create_pop_group: n its size, else the game's default
+                        (POP_BULK_UNIT_SIZE); none where a variable sets it
+  army {mine, n}        create_army, n from an enclosing `while = { count = n }`
+  country, hostile {war?}, contact, kill_pops  create_country; set_faction_hostility (set_hostile:
+                        a faction-type country attacks you), declare_war (war: true); establish_communications; kill_pop_group / kill_all_pop
+  planet_size {n}, trust {n}
   random {b: [{w, cond, w_if?, c?, d?, e}]}  a random_list (locked too), a weighted anomaly
                         outcome, `random = { chance }`; w_if: a conditional branch's weight when
                         its modifiers' `add`s hold; d: their conditions as written, any scope
@@ -22,9 +41,10 @@ Effect nodes (`t` is the kind; names resolved from localisation where the game h
                         (branches whose effects are all equal collapse); c: each branch's `limit`
                         as far as it asks something of our empire; d: each `limit` as written,
                         whatever its scope (the planet's, the ship's), for display only
-  event {id, title, delay?, c?, e, o: [{name, cond, c?, d?, e}]}  a visible event:
+  event {id, title, delay?, c?, e, o: [{name, cond, c?, d?, n?, e}]}  a visible event:
                         immediate/after in e; c: the event's own `trigger`, an option's its
-                        conditions; d: an option's conditions as written, any scope
+                        conditions; d: an option's conditions as written, any scope; n: the
+                        file indices of the option blocks it stands for, where alike ones merged
 
 `c` is a condition as `triggers.normalize_trigger` writes it, present only where it asks something
 of our empire: in a country-scope event as written, in a ship or fleet event only what is inside
@@ -40,7 +60,7 @@ import re
 import sys
 from .clausewitz import Cmp, IfBlock
 from .game_start import parse_ordered
-from .localisation import _clean_loc
+from .localisation import _clean_loc, leveled_loc
 from .mods import top_level_spans
 from .triggers import COMPLEX, _and, _scripted_trigger_index, dlc_trigger_map, normalize_trigger
 
@@ -55,7 +75,8 @@ _EVENT_KEYS = frozenset({
 _TRIGGERS = frozenset({
     'limit', 'trigger', 'allow', 'potential', 'ai_chance', 'ai_weight', 'weight', 'modifier',
     'desc', 'title', 'picture', 'mean_time_to_happen', 'abort_trigger', 'exclusive_trigger',
-    'response_text', 'is_triggered_only', 'location', 'show_sound', 'trackable'})
+    'response_text', 'is_triggered_only', 'location', 'show_sound', 'trackable',
+    'tooltip'})   # `tooltip = { … }` shows effects without running them
 _OPTION_CONDITIONS = ('trigger', 'allow', 'exclusive_trigger', 'potential')
 # the scope an event's body runs in, as far as conditions on our empire go
 _EVENT_SCOPES = {'country_event': 'country', 'ship_event': 'ship', 'fleet_event': 'ship'}
@@ -63,11 +84,30 @@ _SKIPPED = re.compile(r'^tutorial\.')   # the tutorial's popups: a side event, u
 _LATER_DAYS = 360
 MAX_DEPTH = 10
 MAX_EVENTS = 60   # events followed per root; the rest become refs
+# A choice event's own row stops at the next choice: that one is a ref, it has a row of its own.
+# Everything else after it is followed — hidden events, where options often do their work, and
+# visible windows with one option, which often hold the reward (C.A.R.E.'s ancrel.2062 → .2063:
+# the special project; until 2026-11-29 every visible follow-up was a ref, 1078 options showed
+# nothing but one).
 # A visible event fired from this many places is a shared side event (story.5, the first-contact
 # catalogue, 175 references in 4.5) rather than this outcome's own: a ref, marked `shared`.
 # Hidden ones stay expanded — ancrel.15055 (57) adds a dig site's artifact deposits.
 SHARED_REFS = 10
 _ID_REF = re.compile(r'\bid\s*=\s*"?([A-Za-z_]\w*\.\d+)')
+# keys the game draws one for (`add_trait = { trait = random_common }`, `add_deposit = random_blocker`)
+_RANDOM_KEYS = {'random_common': 'a random common trait', 'random_blocker': 'a random blocker',
+                'random': 'a random one'}
+# what an effect adds, by name: `add_building = building_x` or `add_district = { district_type = x }`
+_BUILT = {'add_building': ('building', 'building'), 'add_district': ('district', 'district_type'),
+          'add_zone': ('zone', 'zone'), 'add_tradition': ('tradition', 'tradition'),
+          'shift_ethic': ('ethic', 'ethic')}
+# scripted effects that furnish a pre-FTL world: their buildings and districts are the primitives',
+# hundreds per tree (EXTRACT_MISSING_SCIENTIST: 1120), not the player's
+_SETUP = re.compile(r'pre_ftl|primitive')
+# what an effect takes away, by name, as the node kind it removes
+_REMOVED = {'remove_modifier': 'modifier', 'remove_deposit': 'deposit', 'remove_trait': 'trait'}
+# an event call: `country_event = { id = x.1 days = 30 scopes = { from = y } }`
+_EVENT_CALL = re.compile(r'\b[a-z_]*event\s*=\s*\{')
 
 
 # ── Pure helpers ───────────────────────────────────────────────────────────────
@@ -214,10 +254,18 @@ class Outcomes:
 
     def __init__(self, events: dict[str, str], effects: dict[str, str], loc: dict[str, str],
                  variables: dict[str, float] | None = None, load_inline=None,
-                 shared: frozenset[str] = frozenset(), dlc_triggers: dict[str, str] | None = None):
+                 shared: frozenset[str] = frozenset(), dlc_triggers: dict[str, str] | None = None,
+                 trait_tags: dict[str, tuple[frozenset[str], float | None]] | None = None):
         self.events = events
+        # species trait → its tags and cost, for `add_random_trait_by_tag`'s candidates
+        self.trait_tags = dict(trait_tags or {})
+        # the events fired with a delay anywhere (`load_outcomes`): a save can hold them scheduled
+        self.delayed: frozenset[str] = frozenset()
         self.dlc_triggers = dict(dlc_triggers or {})
         self.scope: str | None = None   # 'country', 'ship' or unknown, where the walk is
+        self.setup = False   # inside a pre-FTL world's setup (`_SETUP`)
+        self.place: str | None = None   # the scope block the walk is in, as written (`_what`)
+        self.pop_unit: float | None = None   # POP_BULK_UNIT_SIZE: a pop group's default size
         self._kinds: dict[str, str] = {}
         self.shared = shared
         self.effects = effects
@@ -256,7 +304,10 @@ class Outcomes:
 
     def _named(self, t: str, key: str) -> dict:
         key = key.strip('"')
-        return {'t': t, 'k': key, 'name': self.text(key)}
+        if key in _RANDOM_KEYS:
+            return {'t': t, 'k': key, 'name': _RANDOM_KEYS[key]}
+        raw = leveled_loc(key, self.loc) if t == 'trait' else self.loc.get(key)
+        return {'t': t, 'k': key, 'name': _clean_loc(raw, self.loc) if raw else None}
 
     def title(self, eid: str) -> str | None:
         """An event's title as the player sees it: its `title` key's text (a block's first
@@ -383,7 +434,9 @@ class Outcomes:
                 chain = [value]
                 has_else = False
                 while i < len(entries) and entries[i][0] in ('else_if', 'else'):
-                    has_else = has_else or entries[i][0] == 'else'
+                    # an `else_if` without a `limit` always runs: the game's `else`
+                    has_else = has_else or entries[i][0] == 'else' or (
+                        _is_block(entries[i][2]) and _get(entries[i][2], 'limit') is None)
                     chain.append(entries[i][2])
                     i += 1
                 out += self._if(chain, has_else, depth, ctx, sdepth)
@@ -546,12 +599,81 @@ class Outcomes:
         if key == 'enable_special_project' and _is_block(value):
             k = _get(value, 'name')
             return [self._named('project', k)] if isinstance(k, str) else []
+        if key in _BUILT:
+            kind, field = _BUILT[key]
+            if self.setup and kind in ('building', 'district', 'zone'):
+                return []
+            k = _get(value, field) if _is_block(value) else value
+            return [self._named(kind, k)] if _plain_key(k) else []
+        if key in _REMOVED:
+            # `remove_deposit = yes` is the scope's own deposit (the dig site, the debris), and
+            # `remove_trait = all_negative` no trait: neither names anything
+            if _plain_key(value) and value not in ('yes', 'all_negative', 'random_negative'):
+                return [{**self._named(_REMOVED[key], value), 'remove': True}]
+            return []
+        if key in ('force_add_civic', 'force_remove_civic') and _plain_key(value):
+            e = self._named('civic', value)
+            return [{**e, 'remove': True} if key == 'force_remove_civic' else e]
+        if key == 'change_government':
+            auth = _get(value, 'authority') if _is_block(value) else value
+            e: dict = {'t': 'government'}
+            if _plain_key(auth) and auth != 'random':
+                e['authority'] = {'k': auth, 'name': self.text(auth)}
+            return [e]
+        if key == 'set_owner' and isinstance(value, str) and self.scope != 'country':
+            e = {'t': 'owner', 'to': _new_owner(value)}
+            what = _what(self.place) or ('ship' if self.scope == 'ship' else None)
+            if what:
+                e['what'] = what
+            if e['to'] != 'us':
+                e['target'] = value   # as written: `event_target:mechanocalibrator_country`
+            return [e]
+        if key == 'create_army' and _is_block(value):
+            return [{'t': 'army', 'mine': _owner_is_us(value), 'n': 1}]
+        if key == 'while' and _is_block(value):
+            n = self.value(_get(value, 'count'))
+            body = self.walk([x for x in value if x[0] != 'count'], depth, ctx, sdepth)
+            # armies are counted; anything else repeated is shown once
+            return [{**x, 'n': x['n'] * int(n)} if x['t'] == 'army' and n else x for x in body]
+        if key == 'create_country':
+            return [{'t': 'country'}]
+        if key == 'declare_war':
+            return [{'t': 'hostile', 'war': True}]
+        if key == 'set_faction_hostility' and _is_block(value) and _get(value, 'set_hostile') == 'yes':
+            return [{'t': 'hostile'}]
+        if key == 'change_planet_size':
+            v = self.value(value)
+            return [{'t': 'planet_size', 'n': _int_or_float(v)}] if v else []
+        if key == 'add_trust' and _is_block(value):
+            v = self.value(_get(value, 'amount'))
+            return [{'t': 'trust', 'n': _int_or_float(v)}] if v else []
+        if key in ('kill_pop_group', 'kill_all_pop', 'kill_pop'):
+            return [{'t': 'kill_pops'}]
+        if key in ('establish_communications', 'establish_communications_no_message'):
+            return [{'t': 'contact'}]
         if key == 'create_leader':
             return [{'t': 'leader'}]
         if key in ('create_pop_group', 'create_pop'):
-            return [{'t': 'pops'}]
+            return [self._pops(value)]
         if key == 'modify_species':
-            return [{'t': 'species'}]
+            return [self._species(value)]
+        if key == 'add_random_trait_by_tag' and _is_block(value):
+            tag = _get(value, 'TAG')
+            if not isinstance(tag, str):
+                return []
+            e = {'t': 'trait_tag', 'tag': tag.strip('"')}
+            no = _get(value, 'NOTTAG')
+            if isinstance(no, str):
+                e['not'] = no.strip('"')
+            # the traits it draws from; the game then leaves out what the species cannot take
+            e['traits'] = [{'k': k, 'name': self.text(k),
+                            **({'cost': _int_or_float(c)} if c is not None else {})}
+                           for k, (tags, c) in sorted(self.trait_tags.items())
+                           if e['tag'] in tags and e.get('not') not in tags]
+            return [e]
+        if key == 'add_opinion_modifier' and _is_block(value):
+            m = _get(value, 'modifier')
+            return [self._named('opinion', m)] if isinstance(m, str) else []
         if key == 'kill_leader':
             return [{'t': 'kill_leader'}]
         if key in ('destroy_ship', 'destroy_fleet'):
@@ -564,13 +686,57 @@ class Outcomes:
             params = {k: v for k, _, v in value if isinstance(v, str)} if _is_block(value) else {}
             if _is_block(value) or value == 'yes':
                 body = self.scripted(key, params)
-                return self.walk(body, depth, ctx, sdepth + 1) if body else []
+                if not body:
+                    return []
+                prev, self.setup = self.setup, self.setup or bool(_SETUP.search(key))
+                try:
+                    return self.walk(body, depth, ctx, sdepth + 1)
+                finally:
+                    self.setup = prev
             return []
         if _is_block(value):   # a scope: owner = {…}, from = {…}, random_owned_planet = {…}
             # our empire: a ship's owner, or a country's own (owner of a country is itself)
             inner = 'country' if key == 'owner' and self.scope in ('ship', 'country') else None
-            return self._in(inner, lambda: self.walk(value, depth, ctx, sdepth))
+            prev, self.place = self.place, key
+            try:
+                return self._in(inner, lambda: self.walk(value, depth, ctx, sdepth))
+            finally:
+                self.place = prev
         return []
+
+    def _pops(self, value) -> dict:
+        """`create_pop_group`: how many (`size`, else the game's POP_BULK_UNIT_SIZE; none where
+        it is a variable set at run time), ± `random`, and whose species where it says."""
+        e: dict = {'t': 'pops'}
+        if not _is_block(value):
+            return e
+        size = _get(value, 'size')
+        n = self.value(size) if size is not None else self.pop_unit
+        if n is not None:
+            e['n'] = _int_or_float(n)
+        r = self.value(_get(value, 'random'))
+        if r:
+            e['random'] = _int_or_float(r)
+        sp = _get(value, 'species')
+        if isinstance(sp, str):
+            low = sp.lower()
+            if re.fullmatch(r'(root\.|owner\.|root\.owner\.)?(owner_)?species|root\.owner_species|owner_main_species', low):
+                e['species'] = 'ours'
+            elif low.startswith('event_target:'):
+                e['species'] = 'other'
+        return e
+
+    def _species(self, value) -> dict:
+        """`modify_species`: the traits it adds and removes, where written as plain keys."""
+        e: dict = {'t': 'species'}
+        if not _is_block(value):
+            return e
+        for k, field in (('add_trait', 'add'), ('remove_trait', 'remove')):
+            traits = [self._named('trait', v) for key, _, v in value
+                      if key == k and isinstance(v, str) and '$' not in v]
+            if traits:
+                e[field] = [{'k': t['k'], 'name': t['name']} for t in traits]
+        return e
 
     def follow(self, eid: str, depth: int, ctx: '_Ctx', sdepth: int = 0, delay: int = 0) -> list[dict]:
         eid = eid.strip('"')
@@ -580,10 +746,13 @@ class Outcomes:
         hidden = _get(entries, 'hide_window') == 'yes'
         if not hidden and eid in self.shared and depth > 0:
             return [{'t': 'ref', 'id': eid, 'title': self.title(eid), 'shared': True}]
-        if eid in ctx.path or depth >= MAX_DEPTH or ctx.count >= MAX_EVENTS:
+        if ctx.choice_rows and depth > 0 and choice_event(entries):
+            return [{'t': 'ref', 'id': eid, 'title': self.title(eid)}]
+        counted = not (hidden and ctx.choice_rows)
+        if eid in ctx.path or depth >= MAX_DEPTH or (counted and ctx.count >= ctx.limit):
             return [] if hidden else [{'t': 'ref', 'id': eid, 'title': self.title(eid)}]
         ctx.path.append(eid)
-        ctx.count += 1
+        ctx.count += counted
         prev_scope, self.scope = self.scope, _EVENT_SCOPES.get(self._kinds.get(eid, ''))
         try:
             when = self.cond(_get(entries, 'trigger'))
@@ -597,6 +766,8 @@ class Outcomes:
                 if k != 'option' or not _is_block(v):
                     continue
                 name = _get(v, 'name')
+                if _is_block(name):   # `name = { text = x trigger = {…} }`: the first variant's
+                    name = _get(name, 'text')
                 o = {'name': self.text(name) if isinstance(name, str) else None,
                      'cond': any(_get(v, k) is not None for k in _OPTION_CONDITIONS)}
                 c = _and([self.cond(_get(v, k)) for k in _OPTION_CONDITIONS])
@@ -625,9 +796,69 @@ class Outcomes:
 
 
 class _Ctx:
-    def __init__(self):
+    def __init__(self, limit: int = MAX_EVENTS, choice_rows: bool = False):
         self.path: list[str] = []
         self.count = 0
+        self.limit = limit
+        # an event row: a later choice event is a ref (its own row), hidden events do not count
+        # towards the limit
+        self.choice_rows = choice_rows
+
+
+def choice_event(entries: list | None) -> bool:
+    """A visible event with at least two options: a choice the player makes."""
+    if not entries or _get(entries, 'hide_window') == 'yes':
+        return False
+    return sum(1 for k, _, v in entries if k == 'option' and _is_block(v)) >= 2
+
+
+def delayed_ids(text: str) -> set[str]:
+    """The events a script text fires with a delay (`days` or `random`): the ones a save can hold
+    in a `delayed_event` block before they happen."""
+    out = set()
+    for m in _EVENT_CALL.finditer(text):
+        depth, i, top = 1, m.end(), []
+        while depth and i < len(text):   # the call's own level only: nested blocks left out
+            c = text[i]
+            depth += (c == '{') - (c == '}')
+            if depth == 1 and c != '}':
+                top.append(c)
+            i += 1
+        body = ''.join(top)
+        if i - m.end() < 2000 and re.search(r'\b(days|random)\s*=\s*[\d@]', body):
+            ref = _ID_REF.search(body)
+            if ref:
+                out.add(ref.group(1))
+    return out
+
+
+def _plain_key(v) -> bool:
+    """A definition's key written out, not a block, a parameter or a scope."""
+    return isinstance(v, str) and not any(c in v for c in '$@:.') and v not in ('random', 'this')
+
+
+def _what(place: str | None) -> str | None:
+    """What a scope block is, by its name as written: `event_target:mechanocalibrator_planet`, `from`
+    in a planet's event are guessed only where the name says so."""
+    if not place:
+        return None
+    if re.search(r'planet|capital|colony', place, re.I):
+        return 'planet'
+    if re.search(r'fleet|ship', place, re.I):
+        return 'ship'
+    return None
+
+
+def _new_owner(target: str) -> str:
+    """Who `set_owner = <target>` gives a planet or ship to: `us` (root, its owner), `other` (a
+    country an event made or names: `event_target:graygoo_country`), else `?` (prev, from: it
+    depends on the chain of scopes)."""
+    t = target.lower()
+    if t in ('root', 'root.owner', 'owner'):
+        return 'us'
+    if t.startswith('event_target:') or 'country' in t:
+        return 'other'
+    return '?'
 
 
 def _owner_is_us(entries: list[tuple]) -> bool:
@@ -646,14 +877,21 @@ def _owner_is_us(entries: list[tuple]) -> bool:
 
 def _distinct_options(options: list[dict]) -> list[dict]:
     """Options alike in name, condition and effect once: variants the game tells apart only by
-    `exclusive_trigger` (distar.3057's ten "Excellent." — one per species trait modified)."""
-    out, seen = [], set()
-    for o in options:
+    `exclusive_trigger` (distar.3057's ten "Excellent." — one per species trait modified). Where
+    any merged, each option gets `n`: the indices of the `option` blocks it stands for, in file
+    order, which a save's choice history names (`open_player_event_selection_history`); elsewhere
+    an option's place is its index."""
+    out, at = [], {}
+    for i, o in enumerate(options):
         s = json.dumps(o, sort_keys=True)
-        if s not in seen:
+        if s in at:
+            at[s].append(i)
+        else:
+            at[s] = [i]
             out.append(o)
-            seen.add(s)
-    return out
+    if len(out) == len(options):
+        return out
+    return [{**o, 'n': at[json.dumps(o, sort_keys=True)]} for o in out]
 
 
 def _dedupe(effects: list[dict]) -> list[dict]:
@@ -697,10 +935,13 @@ def load_outcomes(install_dir: Path, loc: dict[str, str], scripted_vars: dict[st
     events: dict[str, str] = {}
     variables = dict(scripted_vars)
     refs: dict[str, int] = {}
+    delayed: set[str] = set()
     files = sorted((install_dir / 'events').glob('*.txt')) + sorted((install_dir / 'common').glob('*/*.txt'))
     for f in files:
-        for m in _ID_REF.finditer(_read(f)):
+        text = _read(f)
+        for m in _ID_REF.finditer(text):
             refs[m.group(1)] = refs.get(m.group(1), 0) + 1
+        delayed |= delayed_ids(text)
     for f in sorted((install_dir / 'events').glob('*.txt')):
         for k, v in event_index(_read(f)).items():
             if k.startswith('@'):
@@ -714,14 +955,45 @@ def load_outcomes(install_dir: Path, loc: dict[str, str], scripted_vars: dict[st
         effects.update(definition_index(_read(f)))
     shared = frozenset(k for k, n in refs.items() if n >= SHARED_REFS)
     dlc = dlc_trigger_map(_scripted_trigger_index(install_dir))
-    return Outcomes(events, effects, loc, variables, load_inline, shared, dlc)
+    oc = Outcomes(events, effects, loc, variables, load_inline, shared, dlc,
+                  species_trait_tags(_ordered_definitions(install_dir / 'common' / 'traits'), variables))
+    oc.delayed = frozenset(delayed)
+    oc.pop_unit = pop_unit_size(install_dir)
+    return oc
+
+
+def pop_unit_size(install_dir: Path) -> float | None:
+    """NGameplay's POP_BULK_UNIT_SIZE: the pops a `create_pop_group` without `size` makes (100, 4.6)."""
+    for f in sorted((install_dir / 'common' / 'defines').glob('*.txt'), reverse=True):
+        m = re.search(r'\bPOP_BULK_UNIT_SIZE\s*=\s*([\d.]+)', _read(f))
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def species_trait_tags(traits: dict[str, list], variables: dict[str, float]
+                       ) -> dict[str, tuple[frozenset[str], float | None]]:
+    """Every species trait (not a leader's) with tags → its tags and cost (`cost = { base = … }`
+    read as its base)."""
+    out = {}
+    for key, entries in traits.items():
+        tags = _get(entries, 'tags')
+        if key.startswith('@') or _get(entries, 'leader_trait') is not None or not _is_block(tags):
+            continue
+        cost = _get(entries, 'cost')
+        if _is_block(cost):
+            cost = _get(cost, 'base')
+        if isinstance(cost, str) and cost.startswith('@'):
+            cost = variables.get(cost, cost)
+        out[key] = (frozenset(k for k, _, _ in tags), _num(cost))
+    return out
 
 
 def extract_outcomes(install_dir: Path, oc: Outcomes, w, progress=sys.stderr) -> None:
     """`outcome` rows for every anomaly category, special project and dig site; `dig_site` rows
     with each site type's name and chapters."""
     common = install_dir / 'common'
-    counts = {'anomaly': 0, 'project': 0, 'dig_site': 0}
+    counts = {'anomaly': 0, 'project': 0, 'dig_site': 0, 'event': 0}
 
     def put(kind, key, tree, flags):
         j = tree_json(tree)
@@ -766,6 +1038,12 @@ def extract_outcomes(install_dir: Path, oc: Outcomes, w, progress=sys.stderr) ->
                    if isinstance(desc, str) and desc.strip('"') in oc.loc else None, len(chapters)))
         put('dig_site', key, chapters, flags)
 
+    # every choice a player can be shown, and every event fired with a delay: the dashboard looks up
+    # a save's open event (`player_event`) and its scheduled ones (`delayed_event`)
+    for eid in sorted(oc.events):
+        if choice_event(oc.event(eid)) or eid in oc.delayed:
+            put('event', eid, *oc.collect(lambda: oc.follow(eid, 0, _Ctx(choice_rows=True))))
+
     print(f"  outcomes: {counts['anomaly']} anomaly categories, {counts['project']} special projects, "
-          f"{counts['dig_site']} dig sites", file=progress)
+          f"{counts['dig_site']} dig sites, {counts['event']} choice and delayed events", file=progress)
     w.commit()

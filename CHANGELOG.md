@@ -4,6 +4,55 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.29] - 2026-11-29
+
+### Added
+
+- How an AI weighs federations, for the empire dashboard's federation tab: `federation_law` gains
+  `ai_weight_json` (each modifier with its tooltip `label`), `enact_cohesion` (the one-off cohesion
+  cost) and `unlocks_centralization`; `federation_type` gains `ai_weight_json`; the new
+  `diplomatic_action` table holds every action's base acceptance, vote rules, `possible` and
+  scripted `ai_acceptance`. The federation vote and acceptance defines (`FEDERATION_LAW_*`,
+  `FEDERATION_ACCEPTANCE_*`, `RELATIVE_POWER_*`, `FEDERATION_COHESION_TO_XP`, `FEDERATION_ENVOY_BASE_EFFECT`, …) go into
+  `game_define`.
+- `ai_weight_json` (resolutions too) reads a modifier's `subtract = N` as `add = -N`; it was
+  taken for a condition before (none of the resolutions has one).
+- Zones (district specialisations) in full, for the planner's District Specializations page: `zone`
+  gains description, potential, unlock, tech, zone sets, building sets and building cap;
+  `zone_modifier` holds their jobs and other effects per planet kind and empire kind (Void Dwellers'
+  habitat ×1.5 as a case), `zone_resource` their cost, `zone_slot` and `district_zone_slot` which
+  district takes which zones.
+- `outcome` rows of kind `event`: every choice event (visible, two or more options) with what each
+  option does, keyed by event id — for the event a save has open.
+- `outcome` rows of kind `event` also for every event fired with a delay (`days` or `random`), hidden
+  ones included: what a save's scheduled events (`delayed_event`) will do.
+- An event's options carry `n`, the indices of the `option` blocks they stand for, where alike options
+  were merged: how a save's choice history names an option.
+- Outcome trees name the traits `modify_species` adds and removes, a random trait by tag
+  (`add_random_trait_by_tag`: the Growth Splinter's Genetic Entertainment) and opinion changes.
+- Outcome trees name what changes in the world: buildings, districts, zones, traditions, ethics,
+  civics and government, removed modifiers, deposits and traits, a planet or ship changing hands,
+  armies, a new empire, hostility, trust, planet size, killed pops, contact. A pre-FTL world's setup
+  adds no buildings to the tree. New pops carry their number (`size`, else the game's
+  `POP_BULK_UNIT_SIZE`) and whose species they are; a change of owner says whether a planet or ship
+  changes hands and to whom, as written.
+- `relic`, `relic_modifier`, `relic_active_modifier`, `relic_passive_text`: every relic, not only a
+  precursor's, with its passive and triumph effects.
+
+### Fixed
+
+- A choice event's row follows its one-option follow-up windows instead of naming them: C.A.R.E.'s
+  options showed only "→ The C.A.R.E Interactive Interface", not the special project, influence or
+  hostile planet behind it. A further choice event stays a reference to its own row.
+- Text cleanup no longer drops a word repeated across a sentence ("Very well. We'll see…" read
+  "Very We'll see…", "This... this is unforgivable." lost "This..."): 286 texts.
+- Leveled leader traits (`leader_trait_expertise_computing_2`) have names: the base trait's with
+  its tier ("Expertise: Computing II"), in `leader_trait` and in outcome trees; option names
+  written as `name = { text = … }` are read; `random_common` reads "a random common trait".
+- Outcome trees no longer count effects a `tooltip = { … }` only shows (the Alien Box's trait twice,
+  the nanite swarm's modifier twice), and an `else_if` without a `limit` ends its chain as an
+  `else` instead of leaving "otherwise: nothing".
+
 ## [0.1.28] - 2026-11-28
 
 ### Added

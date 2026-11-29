@@ -468,11 +468,11 @@ def _district_color(install_dir: Path, key: str, ddef: dict) -> str | None:
     return hex_color(dds_pixel(path.read_bytes(), 0, 0)) if path.exists() else None
 
 
-def extract_district_zone_names(install_dir: Path, districts: dict, zones: dict, loc: dict[str, str],
-                                w: Writer, verbose: bool) -> None:
-    """Display names of districts and zones (district specialisations), for the empire
-    dashboard's colony view: `district_city` → "City District", `zone_research_unity` →
-    "Archives". Keys without localisation keep a NULL name. Districts also get their colour."""
+def extract_district_names(install_dir: Path, districts: dict, loc: dict[str, str],
+                           w: Writer, verbose: bool) -> None:
+    """Display names of districts, for the empire dashboard's colony view: `district_city` →
+    "City District" (zones: `zones.extract_zones`). Keys without localisation keep a NULL name.
+    Districts also get their colour."""
     blocks = lambda data: sorted((k, v) for k, v in data.items() if isinstance(v, dict) and not k.startswith('@'))
     for key, ddef in blocks(districts):
         name = _clean_loc(loc[key], loc) if key in loc else None
@@ -480,11 +480,6 @@ def extract_district_zone_names(install_dir: Path, districts: dict, zones: dict,
         w.execute("INSERT OR REPLACE INTO district (key, name, color) VALUES (?, ?, ?)", (key, name, color))
         if verbose:
             print(f"  district: {key} = {name} {color}")
-    for key, _ in blocks(zones):
-        name = _clean_loc(loc[key], loc) if key in loc else None
-        w.execute("INSERT OR REPLACE INTO zone (key, name) VALUES (?, ?)", (key, name))
-        if verbose:
-            print(f"  zone: {key} = {name}")
     w.commit()
 
 
