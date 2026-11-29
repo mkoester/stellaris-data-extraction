@@ -745,6 +745,10 @@ DROP TABLE IF EXISTS precursor_relic_passive_text;
 DROP TABLE IF EXISTS precursor_relic_modifier;
 DROP TABLE IF EXISTS precursor_relic;
 DROP TABLE IF EXISTS precursor;
+DROP TABLE IF EXISTS relic_passive_text;
+DROP TABLE IF EXISTS relic_modifier;
+DROP TABLE IF EXISTS relic_active_modifier;
+DROP TABLE IF EXISTS relic;
 CREATE TABLE precursor (
     key                TEXT PRIMARY KEY,   -- e.g. "precursor_1", "precursor_baol_1"
     name               TEXT,               -- localised, e.g. "Vultaum"
@@ -822,6 +826,50 @@ CREATE TABLE precursor_relic_resource (
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (relic_key, kind, resource),
     FOREIGN KEY (relic_key) REFERENCES precursor_relic(relic_key)
+);
+
+-- Every relic (common/relics), not only a precursor's: what one an event gives does, for the empire
+-- dashboard. Columns as in precursor_relic; the passive effects in relic_modifier and
+-- relic_passive_text, shaped as precursor_relic_modifier / precursor_relic_passive_text.
+CREATE TABLE relic (
+    key           TEXT PRIMARY KEY,        -- e.g. "r_the_defragmentor"
+    name          TEXT,                    -- "The Defragmentor"
+    description   TEXT,                    -- flavour text (<key>_desc)
+    active_effect TEXT,                    -- localised triumph (active) ability tooltip
+    active_detail TEXT,                    -- how the triumph's modifiers are granted, if it has some
+    triumph_cooldown_days INTEGER,
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE relic_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    condition      TEXT,                   -- NULL = always; else e.g. "is_machine_empire = yes"
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, condition),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+-- What the triumph grants for its duration (the Defragmentor's relic_defragmentor), as
+-- precursor_relic_active_modifier.
+CREATE TABLE relic_active_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    group_label    TEXT,                   -- a 'choice' triumph's option name
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, group_label),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+CREATE TABLE relic_passive_text (
+    relic_key  TEXT NOT NULL,
+    text       TEXT NOT NULL,
+    condition  TEXT,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, text),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
 );
 
 -- The permanent empire modifier granted for completing the chain. Vultaum has

@@ -21,6 +21,16 @@ Effect nodes (`t` is the kind; names resolved from localisation where the game h
                         leaves out what the species cannot take: opposites, ones it has)
   opinion {k, name}     add_opinion_modifier, whoever's opinion of whom
   fleet {mine}, kill_leader, destroy, project {k, name}, note {text}
+  building, district, zone, tradition, ethic (shift_ethic), civic {k, name, remove?}
+                        what the effect adds by name; civic: force_add_civic / force_remove_civic
+  modifier, deposit, trait {k, name, remove: true}  remove_modifier, remove_deposit, remove_trait
+                        (not `remove_deposit = yes`, the scope's own deposit)
+  government {authority?: {k, name}}  change_government; no authority: a random one
+  owner {to: us|other|?}  set_owner outside country scope: a planet or ship changes hands
+  army {mine, n}        create_army, n from an enclosing `while = { count = n }`
+  country, hostile, contact, kill_pops  create_country; declare_war or set_faction_hostility
+                        (set_hostile); establish_communications; kill_pop_group / kill_all_pop
+  planet_size {n}, trust {n}
   random {b: [{w, cond, w_if?, c?, d?, e}]}  a random_list (locked too), a weighted anomaly
                         outcome, `random = { chance }`; w_if: a conditional branch's weight when
                         its modifiers' `add`s hold; d: their conditions as written, any scope
@@ -47,7 +57,7 @@ import re
 import sys
 from .clausewitz import Cmp, IfBlock
 from .game_start import parse_ordered
-from .localisation import _clean_loc
+from .localisation import _clean_loc, leveled_loc
 from .mods import top_level_spans
 from .triggers import COMPLEX, _and, _scripted_trigger_index, dlc_trigger_map, normalize_trigger
 
@@ -71,14 +81,28 @@ _SKIPPED = re.compile(r'^tutorial\.')   # the tutorial's popups: a side event, u
 _LATER_DAYS = 360
 MAX_DEPTH = 10
 MAX_EVENTS = 60   # events followed per root; the rest become refs
-# a choice event's own row: the event alone, the visible events after it as refs (their own rows
-# if they are choices); hidden ones are followed, they are where options often do their work
-EVENT_ROOT_EVENTS = 1
+# A choice event's own row stops at the next choice: that one is a ref, it has a row of its own.
+# Everything else after it is followed — hidden events, where options often do their work, and
+# visible windows with one option, which often hold the reward (C.A.R.E.'s ancrel.2062 → .2063:
+# the special project; until 2026-11-29 every visible follow-up was a ref, 1078 options showed
+# nothing but one).
 # A visible event fired from this many places is a shared side event (story.5, the first-contact
 # catalogue, 175 references in 4.5) rather than this outcome's own: a ref, marked `shared`.
 # Hidden ones stay expanded — ancrel.15055 (57) adds a dig site's artifact deposits.
 SHARED_REFS = 10
 _ID_REF = re.compile(r'\bid\s*=\s*"?([A-Za-z_]\w*\.\d+)')
+# keys the game draws one for (`add_trait = { trait = random_common }`, `add_deposit = random_blocker`)
+_RANDOM_KEYS = {'random_common': 'a random common trait', 'random_blocker': 'a random blocker',
+                'random': 'a random one'}
+# what an effect adds, by name: `add_building = building_x` or `add_district = { district_type = x }`
+_BUILT = {'add_building': ('building', 'building'), 'add_district': ('district', 'district_type'),
+          'add_zone': ('zone', 'zone'), 'add_tradition': ('tradition', 'tradition'),
+          'shift_ethic': ('ethic', 'ethic')}
+# scripted effects that furnish a pre-FTL world: their buildings and districts are the primitives',
+# hundreds per tree (EXTRACT_MISSING_SCIENTIST: 1120), not the player's
+_SETUP = re.compile(r'pre_ftl|primitive')
+# what an effect takes away, by name, as the node kind it removes
+_REMOVED = {'remove_modifier': 'modifier', 'remove_deposit': 'deposit', 'remove_trait': 'trait'}
 # an event call: `country_event = { id = x.1 days = 30 scopes = { from = y } }`
 _EVENT_CALL = re.compile(r'\b[a-z_]*event\s*=\s*\{')
 
@@ -236,6 +260,7 @@ class Outcomes:
         self.delayed: frozenset[str] = frozenset()
         self.dlc_triggers = dict(dlc_triggers or {})
         self.scope: str | None = None   # 'country', 'ship' or unknown, where the walk is
+        self.setup = False   # inside a pre-FTL world's setup (`_SETUP`)
         self._kinds: dict[str, str] = {}
         self.shared = shared
         self.effects = effects
@@ -274,7 +299,10 @@ class Outcomes:
 
     def _named(self, t: str, key: str) -> dict:
         key = key.strip('"')
-        return {'t': t, 'k': key, 'name': self.text(key)}
+        if key in _RANDOM_KEYS:
+            return {'t': t, 'k': key, 'name': _RANDOM_KEYS[key]}
+        raw = leveled_loc(key, self.loc) if t == 'trait' else self.loc.get(key)
+        return {'t': t, 'k': key, 'name': _clean_loc(raw, self.loc) if raw else None}
 
     def title(self, eid: str) -> str | None:
         """An event's title as the player sees it: its `title` key's text (a block's first
@@ -566,6 +594,51 @@ class Outcomes:
         if key == 'enable_special_project' and _is_block(value):
             k = _get(value, 'name')
             return [self._named('project', k)] if isinstance(k, str) else []
+        if key in _BUILT:
+            kind, field = _BUILT[key]
+            if self.setup and kind in ('building', 'district', 'zone'):
+                return []
+            k = _get(value, field) if _is_block(value) else value
+            return [self._named(kind, k)] if _plain_key(k) else []
+        if key in _REMOVED:
+            # `remove_deposit = yes` is the scope's own deposit (the dig site, the debris), and
+            # `remove_trait = all_negative` no trait: neither names anything
+            if _plain_key(value) and value not in ('yes', 'all_negative', 'random_negative'):
+                return [{**self._named(_REMOVED[key], value), 'remove': True}]
+            return []
+        if key in ('force_add_civic', 'force_remove_civic') and _plain_key(value):
+            e = self._named('civic', value)
+            return [{**e, 'remove': True} if key == 'force_remove_civic' else e]
+        if key == 'change_government':
+            auth = _get(value, 'authority') if _is_block(value) else value
+            e: dict = {'t': 'government'}
+            if _plain_key(auth) and auth != 'random':
+                e['authority'] = {'k': auth, 'name': self.text(auth)}
+            return [e]
+        if key == 'set_owner' and isinstance(value, str) and self.scope != 'country':
+            return [{'t': 'owner', 'to': _new_owner(value)}]
+        if key == 'create_army' and _is_block(value):
+            return [{'t': 'army', 'mine': _owner_is_us(value), 'n': 1}]
+        if key == 'while' and _is_block(value):
+            n = self.value(_get(value, 'count'))
+            body = self.walk([x for x in value if x[0] != 'count'], depth, ctx, sdepth)
+            # armies are counted; anything else repeated is shown once
+            return [{**x, 'n': x['n'] * int(n)} if x['t'] == 'army' and n else x for x in body]
+        if key == 'create_country':
+            return [{'t': 'country'}]
+        if key == 'declare_war' or (key == 'set_faction_hostility' and _is_block(value)
+                                    and _get(value, 'set_hostile') == 'yes'):
+            return [{'t': 'hostile'}]
+        if key == 'change_planet_size':
+            v = self.value(value)
+            return [{'t': 'planet_size', 'n': _int_or_float(v)}] if v else []
+        if key == 'add_trust' and _is_block(value):
+            v = self.value(_get(value, 'amount'))
+            return [{'t': 'trust', 'n': _int_or_float(v)}] if v else []
+        if key in ('kill_pop_group', 'kill_all_pop', 'kill_pop'):
+            return [{'t': 'kill_pops'}]
+        if key in ('establish_communications', 'establish_communications_no_message'):
+            return [{'t': 'contact'}]
         if key == 'create_leader':
             return [{'t': 'leader'}]
         if key in ('create_pop_group', 'create_pop'):
@@ -601,7 +674,13 @@ class Outcomes:
             params = {k: v for k, _, v in value if isinstance(v, str)} if _is_block(value) else {}
             if _is_block(value) or value == 'yes':
                 body = self.scripted(key, params)
-                return self.walk(body, depth, ctx, sdepth + 1) if body else []
+                if not body:
+                    return []
+                prev, self.setup = self.setup, self.setup or bool(_SETUP.search(key))
+                try:
+                    return self.walk(body, depth, ctx, sdepth + 1)
+                finally:
+                    self.setup = prev
             return []
         if _is_block(value):   # a scope: owner = {…}, from = {…}, random_owned_planet = {…}
             # our empire: a ship's owner, or a country's own (owner of a country is itself)
@@ -629,7 +708,9 @@ class Outcomes:
         hidden = _get(entries, 'hide_window') == 'yes'
         if not hidden and eid in self.shared and depth > 0:
             return [{'t': 'ref', 'id': eid, 'title': self.title(eid), 'shared': True}]
-        counted = not (hidden and ctx.visible_only)
+        if ctx.choice_rows and depth > 0 and choice_event(entries):
+            return [{'t': 'ref', 'id': eid, 'title': self.title(eid)}]
+        counted = not (hidden and ctx.choice_rows)
         if eid in ctx.path or depth >= MAX_DEPTH or (counted and ctx.count >= ctx.limit):
             return [] if hidden else [{'t': 'ref', 'id': eid, 'title': self.title(eid)}]
         ctx.path.append(eid)
@@ -647,6 +728,8 @@ class Outcomes:
                 if k != 'option' or not _is_block(v):
                     continue
                 name = _get(v, 'name')
+                if _is_block(name):   # `name = { text = x trigger = {…} }`: the first variant's
+                    name = _get(name, 'text')
                 o = {'name': self.text(name) if isinstance(name, str) else None,
                      'cond': any(_get(v, k) is not None for k in _OPTION_CONDITIONS)}
                 c = _and([self.cond(_get(v, k)) for k in _OPTION_CONDITIONS])
@@ -675,11 +758,13 @@ class Outcomes:
 
 
 class _Ctx:
-    def __init__(self, limit: int = MAX_EVENTS, visible_only: bool = False):
+    def __init__(self, limit: int = MAX_EVENTS, choice_rows: bool = False):
         self.path: list[str] = []
         self.count = 0
         self.limit = limit
-        self.visible_only = visible_only   # hidden events do not count towards the limit
+        # an event row: a later choice event is a ref (its own row), hidden events do not count
+        # towards the limit
+        self.choice_rows = choice_rows
 
 
 def choice_event(entries: list | None) -> bool:
@@ -707,6 +792,23 @@ def delayed_ids(text: str) -> set[str]:
             if ref:
                 out.add(ref.group(1))
     return out
+
+
+def _plain_key(v) -> bool:
+    """A definition's key written out, not a block, a parameter or a scope."""
+    return isinstance(v, str) and not any(c in v for c in '$@:.') and v not in ('random', 'this')
+
+
+def _new_owner(target: str) -> str:
+    """Who `set_owner = <target>` gives a planet or ship to: `us` (root, its owner), `other` (a
+    country an event made or names: `event_target:graygoo_country`), else `?` (prev, from: it
+    depends on the chain of scopes)."""
+    t = target.lower()
+    if t in ('root', 'root.owner', 'owner'):
+        return 'us'
+    if t.startswith('event_target:') or 'country' in t:
+        return 'other'
+    return '?'
 
 
 def _owner_is_us(entries: list[tuple]) -> bool:
@@ -880,7 +982,7 @@ def extract_outcomes(install_dir: Path, oc: Outcomes, w, progress=sys.stderr) ->
     # a save's open event (`player_event`) and its scheduled ones (`delayed_event`)
     for eid in sorted(oc.events):
         if choice_event(oc.event(eid)) or eid in oc.delayed:
-            put('event', eid, *oc.collect(lambda: oc.follow(eid, 0, _Ctx(EVENT_ROOT_EVENTS, visible_only=True))))
+            put('event', eid, *oc.collect(lambda: oc.follow(eid, 0, _Ctx(choice_rows=True))))
 
     print(f"  outcomes: {counts['anomaly']} anomaly categories, {counts['project']} special projects, "
           f"{counts['dig_site']} dig sites, {counts['event']} choice and delayed events", file=progress)
