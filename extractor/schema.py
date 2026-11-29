@@ -1586,10 +1586,64 @@ CREATE TABLE opinion_modifier (
     max          REAL,
     decay        REAL                      -- per month
 );
+-- Zones (district specialisations, 4.x): names for the dashboard, the rest for the planner's
+-- District Specializations page (extractor/zones.py; inline scripts expanded).
+DROP TABLE IF EXISTS zone_modifier;
+DROP TABLE IF EXISTS zone_resource;
+DROP TABLE IF EXISTS district_zone_slot;
+DROP TABLE IF EXISTS zone_slot;
 DROP TABLE IF EXISTS zone;
 CREATE TABLE zone (
     key   TEXT PRIMARY KEY,                -- e.g. "zone_research_unity"
-    name  TEXT                             -- e.g. "Archives"
+    name  TEXT,                            -- e.g. "Archives"
+    description        TEXT,               -- <key>_desc
+    potential_json     TEXT,               -- `potential` as a condition on the empire (planet tests stay leaves); NULL: none
+    unlock_json        TEXT,               -- `unlock` (several AND together), the same way
+    tech               TEXT,               -- show_in_tech: the tech whose card lists it
+    zone_sets_json     TEXT,               -- e.g. ["urban","habitat_urban"]: the slots that take it (zone_slot.zone_sets_json)
+    building_sets_json TEXT,               -- {"include","exclude","buildings","excluded_buildings","triggered":[{"if",…}]}; NULL: none named
+    max_buildings      INTEGER,            -- `max_buildings`; NULL: not set (slots then come from zone_building_slots_add)
+    sort_order         INTEGER NOT NULL DEFAULT 0
+);
+-- A zone's effects, one row per modifier key of each modifier block. Jobs are job_<x>_add rows
+-- (workforce). per_district: multiplied by the district level (triggered_district_planet_modifier).
+CREATE TABLE zone_modifier (
+    zone_key       TEXT NOT NULL,
+    sort_order     INTEGER NOT NULL,
+    scope          TEXT NOT NULL,          -- 'planet' | 'country'
+    per_district   INTEGER NOT NULL,       -- 1: per district level
+    modifier_key   TEXT NOT NULL,          -- e.g. "job_foundry_add", "planet_housing_add"
+    value          REAL NOT NULL,          -- times the block's numeric `mult`s and a script value's default
+    planet         TEXT,                   -- 'planet' | 'habitat' | 'ecumenopolis' | 'ring_world'; NULL: any
+    condition_json TEXT,                   -- the rest of the block's `potential`, on the empire; NULL: always
+    cases_json     TEXT,                   -- [{"if", "value"}]: the value instead when the condition holds (first wins); Void Dwellers' habitat ×1.5
+    mult_text      TEXT,                   -- a `mult` that could not be read (e.g. "modifier:mining_district_housing_add")
+    PRIMARY KEY (zone_key, sort_order)
+);
+-- A zone's cost, the regular empire's (unconditional, else first block); nomads' in resource_variant.
+CREATE TABLE zone_resource (
+    key      TEXT NOT NULL,
+    kind     TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    amount   REAL NOT NULL,
+    PRIMARY KEY (key, kind, resource)
+);
+-- Zone slots (common/zone_slots) and the districts that offer them.
+CREATE TABLE zone_slot (
+    key            TEXT PRIMARY KEY,       -- e.g. "slot_city_02"
+    zone_sets_json TEXT NOT NULL,          -- included_zone_sets
+    include_json   TEXT NOT NULL,          -- zones named directly
+    exclude_json   TEXT NOT NULL,
+    start_zone     TEXT,                   -- placed in a new slot
+    potential_json TEXT,
+    unlock_json    TEXT,                   -- e.g. an upgraded capital, a tech
+    sort_order     INTEGER NOT NULL
+);
+CREATE TABLE district_zone_slot (
+    district_key TEXT NOT NULL,
+    slot_key     TEXT NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    PRIMARY KEY (district_key, slot_key)
 );
 -- The scripts that build a new empire's capital (planner: starting capital), as an ordered
 -- effect list (see extractor/game_start.py). One row per setup effect.

@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Zones (district specialisations) in full, for the planner's District Specializations page: `zone`
+  gains description, potential, unlock, tech, zone sets, building sets and building cap;
+  `zone_modifier` holds their jobs and other effects per planet kind and empire kind (Void Dwellers'
+  habitat ×1.5 as a case), `zone_resource` their cost, `zone_slot` and `district_zone_slot` which
+  district takes which zones.
 - `outcome` rows of kind `event`: every choice event (visible, two or more options) with what each
   option does, keyed by event id — for the event a save has open.
 - `outcome` rows of kind `event` also for every event fired with a delay (`days` or `random`), hidden
