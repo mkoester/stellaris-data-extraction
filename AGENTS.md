@@ -123,7 +123,7 @@ The game's script format has quirks that produce silently wrong trees rather tha
   block dropped without an error (the keys after it survive). `flags/colors.txt` is read by regex
   for that reason (`flag_colors()` in `empires.py`).
 - **`if` values are `IfBlock`s** whose `.chain` keeps their own `else_if`/`else` — duplicate-key
-  promotion loses that pairing once a block has several `if`s.
+  promotion loses that pairing once a block has several `if`s. **A pass that rebuilds a parsed tree must rebuild an `IfBlock` as one, `.chain` included**: a plain `{…}` copy drops the `else` silently (`zones.inline_param_triggers`: City slot 2's "upgraded capital" vanished, 2026-11-29).
 - **A trigger keeps a scope block opaque** (`triggers.py` `normalize_trigger`, `owner = { … }`
   aside): `solar_system = { … }` becomes `{"leaf": "solar_system", "value": "scope"}`, its content
   gone. One part may hold several such blocks that ask different things (the waystation Research
