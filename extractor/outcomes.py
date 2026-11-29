@@ -14,22 +14,25 @@ Effect nodes (`t` is the kind; names resolved from localisation where the game h
   tech {k, name, p}     add_tech_progress (p = share), give_technology (p absent)
   option {k, name}      add_research_option
   deposit {k, name}, clear_deposits, modifier {k, name, days}, trait {k, name}, xp {n},
-  specimen {k, name}, relic {k, name}, pc {k, name}, megastructure {k, name}, leader, pops,
+  specimen {k, name}, relic {k, name}, pc {k, name}, megastructure {k, name},
   species {add?: [{k, name}], remove?: [{k, name}]}  modify_species, the traits it names
   trait_tag {tag, not?, traits: [{k, name, cost?}]}  add_random_trait_by_tag: a random species
                         trait carrying `tag`, not `not`; `traits` every such trait (the game
                         leaves out what the species cannot take: opposites, ones it has)
   opinion {k, name}     add_opinion_modifier, whoever's opinion of whom
-  fleet {mine}, kill_leader, destroy, project {k, name}, note {text}
+  fleet {mine}, kill_leader, destroy, project {k, name}, note {text}, leader
   building, district, zone, tradition, ethic (shift_ethic), civic {k, name, remove?}
                         what the effect adds by name; civic: force_add_civic / force_remove_civic
   modifier, deposit, trait {k, name, remove: true}  remove_modifier, remove_deposit, remove_trait
                         (not `remove_deposit = yes`, the scope's own deposit)
   government {authority?: {k, name}}  change_government; no authority: a random one
-  owner {to: us|other|?}  set_owner outside country scope: a planet or ship changes hands
+  owner {to: us|other|?, what?: planet|ship, target?}  set_owner outside country scope: a planet
+                        or ship (`what`, by its scope's name) changes hands; target as written
+  pops {n?, random?, species?: ours|other}  create_pop_group: n its size, else the game's default
+                        (POP_BULK_UNIT_SIZE); none where a variable sets it
   army {mine, n}        create_army, n from an enclosing `while = { count = n }`
-  country, hostile, contact, kill_pops  create_country; declare_war or set_faction_hostility
-                        (set_hostile); establish_communications; kill_pop_group / kill_all_pop
+  country, hostile {war?}, contact, kill_pops  create_country; set_faction_hostility (set_hostile:
+                        a faction-type country attacks you), declare_war (war: true); establish_communications; kill_pop_group / kill_all_pop
   planet_size {n}, trust {n}
   random {b: [{w, cond, w_if?, c?, d?, e}]}  a random_list (locked too), a weighted anomaly
                         outcome, `random = { chance }`; w_if: a conditional branch's weight when
@@ -261,6 +264,8 @@ class Outcomes:
         self.dlc_triggers = dict(dlc_triggers or {})
         self.scope: str | None = None   # 'country', 'ship' or unknown, where the walk is
         self.setup = False   # inside a pre-FTL world's setup (`_SETUP`)
+        self.place: str | None = None   # the scope block the walk is in, as written (`_what`)
+        self.pop_unit: float | None = None   # POP_BULK_UNIT_SIZE: a pop group's default size
         self._kinds: dict[str, str] = {}
         self.shared = shared
         self.effects = effects
@@ -616,7 +621,13 @@ class Outcomes:
                 e['authority'] = {'k': auth, 'name': self.text(auth)}
             return [e]
         if key == 'set_owner' and isinstance(value, str) and self.scope != 'country':
-            return [{'t': 'owner', 'to': _new_owner(value)}]
+            e = {'t': 'owner', 'to': _new_owner(value)}
+            what = _what(self.place) or ('ship' if self.scope == 'ship' else None)
+            if what:
+                e['what'] = what
+            if e['to'] != 'us':
+                e['target'] = value   # as written: `event_target:mechanocalibrator_country`
+            return [e]
         if key == 'create_army' and _is_block(value):
             return [{'t': 'army', 'mine': _owner_is_us(value), 'n': 1}]
         if key == 'while' and _is_block(value):
@@ -626,8 +637,9 @@ class Outcomes:
             return [{**x, 'n': x['n'] * int(n)} if x['t'] == 'army' and n else x for x in body]
         if key == 'create_country':
             return [{'t': 'country'}]
-        if key == 'declare_war' or (key == 'set_faction_hostility' and _is_block(value)
-                                    and _get(value, 'set_hostile') == 'yes'):
+        if key == 'declare_war':
+            return [{'t': 'hostile', 'war': True}]
+        if key == 'set_faction_hostility' and _is_block(value) and _get(value, 'set_hostile') == 'yes':
             return [{'t': 'hostile'}]
         if key == 'change_planet_size':
             v = self.value(value)
@@ -642,7 +654,7 @@ class Outcomes:
         if key == 'create_leader':
             return [{'t': 'leader'}]
         if key in ('create_pop_group', 'create_pop'):
-            return [{'t': 'pops'}]
+            return [self._pops(value)]
         if key == 'modify_species':
             return [self._species(value)]
         if key == 'add_random_trait_by_tag' and _is_block(value):
@@ -685,8 +697,34 @@ class Outcomes:
         if _is_block(value):   # a scope: owner = {…}, from = {…}, random_owned_planet = {…}
             # our empire: a ship's owner, or a country's own (owner of a country is itself)
             inner = 'country' if key == 'owner' and self.scope in ('ship', 'country') else None
-            return self._in(inner, lambda: self.walk(value, depth, ctx, sdepth))
+            prev, self.place = self.place, key
+            try:
+                return self._in(inner, lambda: self.walk(value, depth, ctx, sdepth))
+            finally:
+                self.place = prev
         return []
+
+    def _pops(self, value) -> dict:
+        """`create_pop_group`: how many (`size`, else the game's POP_BULK_UNIT_SIZE; none where
+        it is a variable set at run time), ± `random`, and whose species where it says."""
+        e: dict = {'t': 'pops'}
+        if not _is_block(value):
+            return e
+        size = _get(value, 'size')
+        n = self.value(size) if size is not None else self.pop_unit
+        if n is not None:
+            e['n'] = _int_or_float(n)
+        r = self.value(_get(value, 'random'))
+        if r:
+            e['random'] = _int_or_float(r)
+        sp = _get(value, 'species')
+        if isinstance(sp, str):
+            low = sp.lower()
+            if re.fullmatch(r'(root\.|owner\.|root\.owner\.)?(owner_)?species|root\.owner_species|owner_main_species', low):
+                e['species'] = 'ours'
+            elif low.startswith('event_target:'):
+                e['species'] = 'other'
+        return e
 
     def _species(self, value) -> dict:
         """`modify_species`: the traits it adds and removes, where written as plain keys."""
@@ -799,6 +837,18 @@ def _plain_key(v) -> bool:
     return isinstance(v, str) and not any(c in v for c in '$@:.') and v not in ('random', 'this')
 
 
+def _what(place: str | None) -> str | None:
+    """What a scope block is, by its name as written: `event_target:mechanocalibrator_planet`, `from`
+    in a planet's event are guessed only where the name says so."""
+    if not place:
+        return None
+    if re.search(r'planet|capital|colony', place, re.I):
+        return 'planet'
+    if re.search(r'fleet|ship', place, re.I):
+        return 'ship'
+    return None
+
+
 def _new_owner(target: str) -> str:
     """Who `set_owner = <target>` gives a planet or ship to: `us` (root, its owner), `other` (a
     country an event made or names: `event_target:graygoo_country`), else `?` (prev, from: it
@@ -908,7 +958,17 @@ def load_outcomes(install_dir: Path, loc: dict[str, str], scripted_vars: dict[st
     oc = Outcomes(events, effects, loc, variables, load_inline, shared, dlc,
                   species_trait_tags(_ordered_definitions(install_dir / 'common' / 'traits'), variables))
     oc.delayed = frozenset(delayed)
+    oc.pop_unit = pop_unit_size(install_dir)
     return oc
+
+
+def pop_unit_size(install_dir: Path) -> float | None:
+    """NGameplay's POP_BULK_UNIT_SIZE: the pops a `create_pop_group` without `size` makes (100, 4.6)."""
+    for f in sorted((install_dir / 'common' / 'defines').glob('*.txt'), reverse=True):
+        m = re.search(r'\bPOP_BULK_UNIT_SIZE\s*=\s*([\d.]+)', _read(f))
+        if m:
+            return float(m.group(1))
+    return None
 
 
 def species_trait_tags(traits: dict[str, list], variables: dict[str, float]

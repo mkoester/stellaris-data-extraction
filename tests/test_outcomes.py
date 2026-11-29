@@ -528,6 +528,7 @@ class TestCare(unittest.TestCase):
 
     def setUp(self):
         self.oc = Outcomes(event_index(CARE), {}, CARE_LOC)
+        self.oc.pop_unit = 100   # POP_BULK_UNIT_SIZE, common/defines/00_defines.txt
 
     def test_each_option_reaches_its_outcome(self):
         (ev,) = self.oc.follow('ancrel.2062', 0, _Ctx(choice_rows=True))
@@ -540,7 +541,10 @@ class TestCare(unittest.TestCase):
         b_win = b[0]['o'][0]['e']
         self.assertEqual(b_win[0], {'t': 'res', 'r': 'influence', 'n': 100})
         hostile = b_win[1]['o'][0]['e']
-        self.assertIn({'t': 'owner', 'to': 'other'}, hostile)
+        self.assertIn({'t': 'owner', 'to': 'other', 'what': 'planet',
+                       'target': 'event_target:mechanocalibrator_country'}, hostile)
+        # no `size`: the game's default group; C.A.R.E.'s own species
+        self.assertIn({'t': 'pops', 'n': 100, 'species': 'other'}, hostile)
         self.assertIn({'t': 'army', 'mine': False, 'n': 6}, hostile)
         self.assertIn({'t': 'hostile'}, hostile)
         self.assertIn({'t': 'building', 'k': 'building_machine_capital', 'name': None}, hostile)
@@ -570,8 +574,17 @@ class TestNewEffects(unittest.TestCase):
              {'t': 'government'}])
 
     def test_planet_changes_hands(self):
-        self.assertEqual(self.walk('x = { p = { set_owner = root } q = { set_owner = prev } }'),
-                         [{'t': 'owner', 'to': 'us'}, {'t': 'owner', 'to': '?'}])
+        self.assertEqual(self.walk('x = { p = { set_owner = root } random_owned_fleet = { set_owner = prev } }'),
+                         [{'t': 'owner', 'to': 'us'},
+                          {'t': 'owner', 'to': '?', 'what': 'ship', 'target': 'prev'}])
+
+    def test_pops_size_and_species(self):
+        self.assertEqual(self.walk('x = { create_pop_group = { species = owner_species size = 400 random = 50 } '
+                                   'create_pop_group = { species = root size = local_pop_amount } }'),
+                         [{'t': 'pops', 'n': 400, 'random': 50, 'species': 'ours'}, {'t': 'pops'}])
+
+    def test_war(self):
+        self.assertEqual(self.walk('x = { declare_war = { target = root } }'), [{'t': 'hostile', 'war': True}])
 
     def test_a_pre_ftl_world_setup_adds_no_buildings(self):
         # add_pre_ftl_buildings (common/scripted_effects/pre_ftl_scripted_effects.txt)

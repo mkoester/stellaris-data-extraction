@@ -561,7 +561,11 @@ readable, each from a case:
   (`owner {to}`), armies (counted through `while = { count }`), a new country, hostility, trust,
   planet size, killed pops, contact. Inside the pre-FTL setup effects (`_SETUP`: `pre_ftl`,
   `primitive`) buildings, districts and zones are left out: they furnish a primitive world, 1120
-  primitive buildings in EXTRACT_MISSING_SCIENTIST's tree alone.
+  primitive buildings in EXTRACT_MISSING_SCIENTIST's tree alone. `pops` carries `n` (`size`, else NGameplay's
+  `POP_BULK_UNIT_SIZE` from `common/defines`: C.A.R.E.'s 100 drones; none where a run-time variable
+  sets it, 6 of 703) and `species` (`ours`/`other`, where `species =` says); `owner` its `what` from
+  the enclosing scope's name (`event_target:mechanocalibrator_planet` → planet; 209 of 507) and the
+  `target` as written.
 - `tooltip = { … }` shows effects without running them and is skipped (distar.3057 showed the
   Alien Box's trait a second time; the nanite swarm's modifier appeared twice). An `else_if`
   without a `limit` always runs: it ends the chain as an `else` (the Alien Box's red solution).

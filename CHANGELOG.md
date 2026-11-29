@@ -24,7 +24,9 @@ All notable changes to this project are documented here. The format follows
 - Outcome trees name what changes in the world: buildings, districts, zones, traditions, ethics,
   civics and government, removed modifiers, deposits and traits, a planet or ship changing hands,
   armies, a new empire, hostility, trust, planet size, killed pops, contact. A pre-FTL world's setup
-  adds no buildings to the tree.
+  adds no buildings to the tree. New pops carry their number (`size`, else the game's
+  `POP_BULK_UNIT_SIZE`) and whose species they are; a change of owner says whether a planet or ship
+  changes hands and to whom, as written.
 - `relic`, `relic_modifier`, `relic_active_modifier`, `relic_passive_text`: every relic, not only a
   precursor's, with its passive and triumph effects.
 
