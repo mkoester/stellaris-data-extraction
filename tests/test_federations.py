@@ -3,10 +3,11 @@
 import unittest
 
 from extractor.clausewitz import Parser, tokenize
-from extractor.federations import (FEDERATION_LEAVES, law_types, level_perks, never_available,
-                                   perk_effect_keys)
+from extractor.diplomacy import ai_weight_model
+from extractor.federations import (FEDERATION_LEAVES, enact_cohesion, flag, law_types, level_perks,
+                                   never_available, perk_effect_keys)
 from extractor.traditions import unlock_keys
-from extractor.triggers import normalize_trigger
+from extractor.triggers import ai_trigger, normalize_trigger
 
 
 def block(text: str):
@@ -73,3 +74,54 @@ class TestPerkEffectKeys(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestAiTrigger(unittest.TestCase):
+    def test_federation_scope_opened(self):
+        t = ai_trigger(block('is_federation_leader = no federation = { federation_cohesion < 90 '
+                             'has_federation_law = centralization_minimal }'))
+        self.assertEqual(t, {'op': 'and', 'args': [
+            {'leaf': 'is_federation_leader', 'value': 'no'},
+            {'op': 'and', 'args': [
+                {'leaf': 'federation.federation_cohesion', 'cmp': '<', 'value': '90'},
+                {'leaf': 'federation.has_federation_law', 'value': 'centralization_minimal'}]}]})
+
+    def test_relative_power_structured(self):
+        self.assertEqual(ai_trigger(block('relative_power = { who = from value >= superior }')),
+                         {'leaf': 'relative_power', 'which': 'from', 'cmp': '>=',
+                          'value': 'superior'})
+
+    def test_nested_and_other_scopes(self):
+        t = ai_trigger(block('from = { has_ai_personality = x } any_owned_species = { a = b }'))
+        self.assertEqual(t['args'], [{'leaf': 'from.has_ai_personality', 'value': 'x'},
+                                     {'leaf': 'any_owned_species', 'value': 'scope'}])
+
+
+class TestLawHelpers(unittest.TestCase):
+    def test_enact_cohesion(self):
+        self.assertEqual(enact_cohesion(block('on_enact = { if = { limit = { a = b } } '
+                                              'add_cohesion = -10 }'), {}), -10)
+        self.assertIsNone(enact_cohesion(block('on_enact = { a = b }'), {}))
+
+    def test_flag(self):
+        self.assertEqual([flag('yes'), flag('no'), flag(None)], [1, 0, None])
+
+    def test_weight_labels(self):
+        b = block('ai_weight = { base = 0 modifier = { desc = d_pos add = 26 } '
+                  'modifier = { add = 10 is_authoritarian = yes } }')
+        m = ai_weight_model(b, {}, ai_trigger, {'d_pos': 'Generally positive'}.get)
+        self.assertEqual(m['modifiers'], [
+            {'factor': None, 'add': 26.0, 'trigger': None, 'label': 'Generally positive'},
+            {'factor': None, 'add': 10.0, 'label': None,
+             'trigger': {'leaf': 'is_authoritarian', 'value': 'yes'}}])
+
+    def test_acceptance_block(self):
+        b = block('ai_acceptance = { modifier = { add = 50 desc = k } }')
+        m = ai_weight_model(b, {}, ai_trigger, lambda k: None, 'ai_acceptance')
+        self.assertEqual(m['modifiers'][0]['label'], 'k')
+
+    def test_subtract_is_negative_add(self):
+        b = block('ai_acceptance = { modifier = { subtract = 1000 is_x = yes } }')
+        m = ai_weight_model(b, {}, ai_trigger, None, 'ai_acceptance')
+        self.assertEqual(m['modifiers'], [{'factor': None, 'add': -1000.0,
+                                           'trigger': {'leaf': 'is_x', 'value': 'yes'}}])

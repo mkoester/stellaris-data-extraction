@@ -1968,6 +1968,7 @@ CREATE TABLE federation_type (
     allow_json       TEXT,                 -- who may form it
     unlocked_by_json TEXT,                 -- ["tr_…","ethic_…","civic_…"]
     excluded_by_json TEXT,                 -- ["civic_barbaric_despoilers"]
+    ai_weight_json   TEXT,                 -- how an AI weighs forming/accepting it (as federation_law)
     sort_order       INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE federation_perk (
@@ -2013,9 +2014,29 @@ CREATE TABLE federation_law (
     allow_json     TEXT,
     types_json     TEXT,                   -- ["trade_federation"]: only for these types
     required_centralization INTEGER,
+    unlocks_centralization INTEGER,        -- centralization laws: the level they raise it to
     cohesion_growth REAL,                  -- per month while enacted
+    enact_cohesion REAL,                   -- once, when enacted (on_enact add_cohesion)
+    -- how an AI member weighs it in a vote: {base, modifiers: [{factor, add, trigger, label}]},
+    -- triggers in the voter's scope with federation./from./ruler. scopes opened (dotted leaves)
+    ai_weight_json TEXT,
     sort_order     INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (category_key) REFERENCES federation_law_category(key)
+);
+-- Diplomatic actions, for how an AI answers one: the base acceptance, the vote it needs among the
+-- actor's federation, `possible` and the scripted `ai_acceptance` (as federation_law.ai_weight_json;
+-- the engine adds terms of its own from the defines).
+DROP TABLE IF EXISTS diplomatic_action;
+CREATE TABLE diplomatic_action (
+    key                     TEXT PRIMARY KEY,   -- e.g. "action_invite_to_federation"
+    name                    TEXT,
+    ai_acceptance_base      REAL,               -- AI_acceptance_base_value
+    requires_alliance_vote  INTEGER,            -- 1/0, NULL when not set
+    requires_unanimous_vote INTEGER,
+    requires_actor_federation_leader INTEGER,
+    possible_json           TEXT,
+    ai_acceptance_json      TEXT,
+    sort_order              INTEGER NOT NULL DEFAULT 0
 );
 -- Galactic Community resolutions by category and group (the dashboard names them; a
 -- resolution's effects are the static_modifier of the same key), and the names of subject
