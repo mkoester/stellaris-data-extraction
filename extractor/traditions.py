@@ -59,6 +59,7 @@ DEFINE_KEYS = ('TRADITION_COST_AMOUNTS', 'TRADITION_COST_TRADITION', 'TRADITION_
                # … what ethics cost a federation's cohesion
                'FEDERATION_BASE_ETHICS', 'FEDERATION_ETHICS_PENALTY',
                'FEDERATION_OPPOSING_ETHICS_PENALTY', 'FEDERATION_COHESION_RANGE',
+               'FEDERATION_COHESION_TO_XP',
                # … how an AI member votes on a federation law, and answers a federation offer
                'FEDERATION_LAW_SUPPORT_THRESHOLD', 'FEDERATION_ACCEPTANCE_SUPPORT',
                'FEDERATION_WEIGHT_COHESION_FACTOR', 'FEDERATION_VOTE_RESUBMIT_DELAY',

@@ -13,7 +13,8 @@ All notable changes to this project are documented here. The format follows
   cost) and `unlocks_centralization`; `federation_type` gains `ai_weight_json`; the new
   `diplomatic_action` table holds every action's base acceptance, vote rules, `possible` and
   scripted `ai_acceptance`. The federation vote and acceptance defines (`FEDERATION_LAW_*`,
-  `FEDERATION_ACCEPTANCE_*`, `RELATIVE_POWER_*`, …) go into `game_define`.
+  `FEDERATION_ACCEPTANCE_*`, `RELATIVE_POWER_*`, `FEDERATION_COHESION_TO_XP`, …) go into
+  `game_define`.
 - `ai_weight_json` (resolutions too) reads a modifier's `subtract = N` as `add = -N`; it was
   taken for a condition before (none of the resolutions has one).
 - Zones (district specialisations) in full, for the planner's District Specializations page: `zone`
