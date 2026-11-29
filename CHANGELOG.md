@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.29] - 2026-11-29
 
 ### Added
 
@@ -13,7 +13,7 @@ All notable changes to this project are documented here. The format follows
   cost) and `unlocks_centralization`; `federation_type` gains `ai_weight_json`; the new
   `diplomatic_action` table holds every action's base acceptance, vote rules, `possible` and
   scripted `ai_acceptance`. The federation vote and acceptance defines (`FEDERATION_LAW_*`,
-  `FEDERATION_ACCEPTANCE_*`, `RELATIVE_POWER_*`, `FEDERATION_COHESION_TO_XP`, …) go into
+  `FEDERATION_ACCEPTANCE_*`, `RELATIVE_POWER_*`, `FEDERATION_COHESION_TO_XP`, `FEDERATION_ENVOY_BASE_EFFECT`, …) go into
   `game_define`.
 - `ai_weight_json` (resolutions too) reads a modifier's `subtract = N` as `add = -N`; it was
   taken for a condition before (none of the resolutions has one).
@@ -49,7 +49,6 @@ All notable changes to this project are documented here. The format follows
 - Leveled leader traits (`leader_trait_expertise_computing_2`) have names: the base trait's with
   its tier ("Expertise: Computing II"), in `leader_trait` and in outcome trees; option names
   written as `name = { text = … }` are read; `random_common` reads "a random common trait".
-
 - Outcome trees no longer count effects a `tooltip = { … }` only shows (the Alien Box's trait twice,
   the nanite swarm's modifier twice), and an `else_if` without a `limit` ends its chain as an
   `else` instead of leaving "otherwise: nothing".
