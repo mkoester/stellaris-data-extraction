@@ -125,3 +125,9 @@ class TestLawHelpers(unittest.TestCase):
         m = ai_weight_model(b, {}, ai_trigger, None, 'ai_acceptance')
         self.assertEqual(m['modifiers'], [{'factor': None, 'add': -1000.0,
                                            'trigger': {'leaf': 'is_x', 'value': 'yes'}}])
+
+    def test_unresolved_subtract_is_unknown(self):
+        # a mod's `subtract = value:num_defensive_pacts_times_25` (Workshop 3822416286)
+        b = block('ai_acceptance = { modifier = { subtract = value:x is_x = yes } }')
+        m = ai_weight_model(b, {}, ai_trigger, None, 'ai_acceptance')
+        self.assertIsNone(m['modifiers'][0]['add'])
