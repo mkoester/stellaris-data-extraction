@@ -554,7 +554,21 @@ readable, each from a case:
   the dashboard looks up their own trees.
 - Not modelled: what a trigger tests (a condition is only `cond`/`if`), `modifier`'s `factor`,
   and whether a fleet is hostile beyond its `set_owner` naming root/owner/prev/this/from.
+- `tooltip = { … }` shows effects without running them and is skipped (distar.3057 showed the
+  Alien Box's trait a second time; the nanite swarm's modifier appeared twice). An `else_if`
+  without a `limit` always runs: it ends the chain as an `else` (the Alien Box's red solution).
 On 4.5.4: 327 anomaly categories, 578 projects, 123 dig sites, 1.6 MB of JSON.
+
+**Choice events (kind `event`, 2026-11-29)**: every visible event with two or more options, keyed
+by its id, so the dashboard can show what each option of the event a save has open
+(`player_event`) does. Only the event itself is expanded: a visible follow-up is a `ref` (it has
+its own row if it is a choice), while hidden follow-ups are still followed, since an option often
+does its work through one (`_Ctx(visible_only=True)`, `EVENT_ROOT_EVENTS`). Following up to 8
+visible events made the dump 30.6 MB, 3 made it 28.8 MB, the event alone 27.4 MB (+5.2 MB of
+JSON, 2804 rows, 4.6.1 beta); the First Contact chains (`fircon.*`) are the largest, ~60–100 KB
+each at 8. The effects read for these: `modify_species`' traits (`species {add, remove}`),
+`add_random_trait_by_tag` (`trait_tag`, the Growth Splinter's Genetic Entertainment, bio.3220)
+and `add_opinion_modifier` (`opinion`).
 
 ## Contracts (contracts.py)
 

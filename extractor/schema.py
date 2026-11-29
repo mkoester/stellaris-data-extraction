@@ -1294,8 +1294,8 @@ CREATE TABLE special_project (
 -- the effects (extractor/outcomes.py documents the node kinds), for the empire dashboard.
 DROP TABLE IF EXISTS outcome;
 CREATE TABLE outcome (
-    kind      TEXT NOT NULL,               -- anomaly / project / dig_site
-    key       TEXT NOT NULL,               -- anomaly_category.key, special_project.key, dig_site.key
+    kind      TEXT NOT NULL,               -- anomaly / project / dig_site / event (a choice event, by id)
+    key       TEXT NOT NULL,               -- anomaly_category.key, special_project.key, dig_site.key, event id
     tree_json TEXT NOT NULL,               -- [{"t":"event","id":"anomaly.2010","o":[…]}, …]
     flags_json TEXT,                       -- country flags set on the way: [{"k":"found_voyager"}, {"k":…,"ch":2}] (ch: dig-site chapter); NULL: none
     PRIMARY KEY (kind, key)
