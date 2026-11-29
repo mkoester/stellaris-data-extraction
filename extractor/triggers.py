@@ -301,6 +301,38 @@ def empire_trigger(trigger, dlc: dict[str, str] | None = None,
     return norm(trigger) if isinstance(trigger, dict) else None
 
 
+# The scopes an AI's weighing of a federation law, type or diplomatic action looks through: the
+# voter's federation, its president, the proposer (`from`), the ruler, the overlord. Opened, their
+# tests named after them (`federation = { federation_cohesion < 0 }` → `federation.federation_cohesion`).
+AI_SCOPES = ('federation', 'federation_leader', 'from', 'ruler', 'overlord')
+
+
+def ai_trigger(block, dlc: dict[str, str] | None = None,
+               variables: dict[str, float] | None = None) -> dict | None:
+    """A condition in an AI's `ai_weight` / `ai_acceptance` modifier, normalised: the scopes of
+    `AI_SCOPES` opened into dotted leaves, `relative_power = { who = from value >= superior }` →
+    `{leaf: relative_power, which: from, cmp: >=, value: superior}`. Other scopes stay opaque. Pure."""
+    from .clausewitz import Cmp
+
+    def rename(t, prefix):
+        if t is None or 'leaf' not in t:
+            return t and {**t, 'args': [rename(a, prefix) for a in t['args']]}
+        return {**t, 'leaf': f'{prefix}.{t["leaf"]}'}
+
+    def hook(k: str, v):
+        if not isinstance(v, dict):
+            return None
+        if k == 'relative_power':
+            c = v.get('value')
+            cmp, val = (c.op, c.value) if isinstance(c, Cmp) else ('=', c)
+            return {'leaf': k, 'which': str(v.get('who')), 'cmp': cmp, 'value': str(val)}
+        if k in AI_SCOPES:
+            inner = normalize_trigger(v, dlc, variables, hook)
+            return rename(inner, k) if inner else {'leaf': k, 'value': 'scope'}
+        return None
+    return normalize_trigger(block, dlc, variables, hook) if isinstance(block, dict) else None
+
+
 def _to_list_blocks(v) -> list[dict]:
     if isinstance(v, dict):
         return [v]

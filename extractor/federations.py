@@ -5,7 +5,8 @@ import json
 import sys
 from .modifiers import _block_modifier_values, _write_modifier_label
 from .traditions import UNLOCK_LEAVES, _Ctx, _load, dumps, unlock_keys
-from .triggers import _scripted_trigger_index, dlc_trigger_map
+from .diplomacy import ai_weight_model
+from .triggers import _scripted_trigger_index, ai_trigger, dlc_trigger_map
 from .values import _as_blocks, _resolve_var, _to_list
 from .writer import Writer
 
@@ -64,6 +65,19 @@ def perk_effect_keys(data: dict) -> list[str]:
     return list(dict.fromkeys(keys))
 
 
+def enact_cohesion(data: dict, variables: dict[str, float]) -> float | None:
+    """The cohesion a law costs once when enacted: its `on_enact`'s top-level `add_cohesion`."""
+    for b in _as_blocks(data.get('on_enact')):
+        if b.get('add_cohesion') is not None:
+            return _resolve_var(b['add_cohesion'], variables)
+    return None
+
+
+def flag(v) -> int | None:
+    """A diplomatic action's `yes`/`no` setting → 1/0, absent → None."""
+    return None if v is None else (1 if str(v) == 'yes' else 0)
+
+
 # ── Extraction ────────────────────────────────────────────────────────────────
 
 def extract_federations(install_dir: Path, loc: dict[str, str], scripted_vars: dict[str, float],
@@ -74,6 +88,12 @@ def extract_federations(install_dir: Path, loc: dict[str, str], scripted_vars: d
 
     def keys_json(keys: list[str]) -> str | None:
         return json.dumps(keys) if keys else None
+
+    def ai_trig(block, variables):
+        return ai_trigger(block, ctx.dlc, variables)
+
+    def weights(data, variables, key='ai_weight'):
+        return dumps(ai_weight_model(data, variables, ai_trig, ctx.text, key))
 
     # --- types + their level perks ---
     types = _load(common / 'federation_types', scripted_vars)
@@ -91,12 +111,13 @@ def extract_federations(install_dir: Path, loc: dict[str, str], scripted_vars: d
             intel = None
         w.execute(
             """INSERT INTO federation_type (key, name, description, base_intel, potential_json,
-               allow_json, unlocked_by_json, excluded_by_json, sort_order)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+               allow_json, unlocked_by_json, excluded_by_json, ai_weight_json, sort_order)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (key, ctx.text(key), ctx.text(f'{key}_desc', True, tvars), intel, dumps(potential),
              dumps(ctx.trig(allow, tvars)),
              keys_json(unlock_keys(allow, idx, FEDERATION_LEAVES)),
-             keys_json(unlock_keys(allow, idx, FEDERATION_LEAVES, negated=True)), order))
+             keys_json(unlock_keys(allow, idx, FEDERATION_LEAVES, negated=True)),
+             weights(data, tvars), order))
         n = 0
         for level, xp, perks in level_perks(data.get('levels'), tvars):
             for perk in perks:
@@ -154,16 +175,35 @@ def extract_federations(install_dir: Path, loc: dict[str, str], scripted_vars: d
                 centr = _resolve_var(b.get('base'), lvars)
             cohesion = (_resolve_var(data.get('cohesion_growth'), lvars)
                         if data.get('cohesion_growth') is not None else None)
+            unlocks = (_resolve_var(data.get('unlocks_centralization'), lvars)
+                       if data.get('unlocks_centralization') is not None else None)
             w.execute(
                 """INSERT INTO federation_law (key, category_key, name, description, potential_json,
-                   allow_json, types_json, required_centralization, cohesion_growth, sort_order)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   allow_json, types_json, required_centralization, unlocks_centralization,
+                   cohesion_growth, enact_cohesion, ai_weight_json, sort_order)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (lkey, ckey, ctx.text(lkey), ctx.text(f'{lkey}_desc', True, lvars),
                  dumps(ctx.trig(data.get('potential'), lvars)),
                  dumps(ctx.trig(data.get('allow'), lvars)), keys_json(only),
-                 int(centr) if centr is not None else None, cohesion, n_laws))
+                 int(centr) if centr is not None else None,
+                 int(unlocks) if unlocks is not None else None, cohesion,
+                 enact_cohesion(data, lvars), weights(data, lvars), n_laws))
             n_laws += 1
 
+    # --- diplomatic actions: how an AI weighs them (base, scripted acceptance, vote rules) ---
+    actions = _load(common / 'diplomatic_actions', scripted_vars)
+    for order, (akey, (data, avars, _)) in enumerate(actions.items()):
+        base = data.get('AI_acceptance_base_value')
+        w.execute(
+            """INSERT INTO diplomatic_action (key, name, ai_acceptance_base, requires_alliance_vote,
+               requires_unanimous_vote, requires_actor_federation_leader, possible_json,
+               ai_acceptance_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (akey, ctx.text(akey), _resolve_var(base, avars) if base is not None else None,
+             flag(data.get('requires_alliance_vote')), flag(data.get('requires_unanimous_vote')),
+             flag(data.get('requires_actor_federation_leader')),
+             dumps(ai_trig(data.get('possible'), avars)),
+             weights(data, avars, 'ai_acceptance'), order))
+
     print(f"  {n_types} federation types, {len(used_perks)} perks, {len(cats)} law categories, "
-          f"{n_laws} laws", file=progress)
+          f"{n_laws} laws, {len(actions)} diplomatic actions", file=progress)
     w.commit()
