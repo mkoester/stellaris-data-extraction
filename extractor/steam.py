@@ -7,6 +7,9 @@ APP_ID = 281990
 REPO = Path(__file__).resolve().parent.parent
 # The outputs a regular release ships: the dump the planner's deployment builds from, and its DB.
 RELEASE_OUTPUTS = (REPO / 'sql' / 'stellaris.sql', REPO / 'sqlite' / 'stellaris.sqlite')
+# The branch those outputs come from. On maint/4.5 it is Steam's rollback to the game version the
+# line serves (its BetaKey is the version); `develop` and `main` keep 'public'.
+RELEASE_BRANCH = '4.5.4'
 
 
 def manifest_path(install_dir: Path) -> Path:
@@ -33,13 +36,13 @@ def release_output_refusal(targets, branch: str | None) -> str | None:
     guarded, and only off the public branch (or when the branch is unknown): a player's dashboard
     extracts its beta install to a file of its own, and that must keep working."""
     hits = [t for t in targets if t and Path(t).resolve() in RELEASE_OUTPUTS]
-    if not hits or branch == 'public':
+    if not hits or branch == RELEASE_BRANCH:
         return None
-    why = (f"the game is on Steam's beta branch '{branch}'" if branch
+    why = (f"the game is on Steam's branch '{branch}', not '{RELEASE_BRANCH}'" if branch
            else 'there is no Steam manifest to tell which branch the game is on')
     return (f"refusing to write {', '.join(map(str, hits))}: {why}. These are the release's "
-            f"outputs and must hold the public game's data. Switch the game to the public branch "
-            f"in Steam (Properties → Betas → None), or write elsewhere for a beta's data.")
+            f"outputs and must hold the data of branch '{RELEASE_BRANCH}'. Switch the game to it "
+            f"in Steam (Properties → Betas), or write elsewhere for other data.")
 
 
 if __name__ == '__main__':

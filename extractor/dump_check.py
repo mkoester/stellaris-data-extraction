@@ -9,7 +9,7 @@ import re
 import sys
 
 from .schema import SCHEMA
-from .steam import RELEASE_OUTPUTS
+from .steam import RELEASE_BRANCH, RELEASE_OUTPUTS
 
 _TABLE = re.compile(r'CREATE TABLE (\w+) \((.*?)\n\);', re.S)
 _META = re.compile(r"INSERT OR REPLACE INTO meta \(key, value\) VALUES \('(\w+)', '([^']*)'\);")
@@ -30,9 +30,9 @@ def problems(dump: str, schema: str = SCHEMA) -> list[str]:
     if stale:
         out.append(f"the dump is older than the code — tables differing from extractor/schema.py: "
                    f"{', '.join(stale)}. Regenerate it (AGENTS.md).")
-    if branch != 'public':
+    if branch != RELEASE_BRANCH:
         out.append(f"the dump's game is on Steam branch {branch!r} ({meta.get('game_version')}), "
-                   f"not 'public'. Regenerate it from the public game.")
+                   f"not {RELEASE_BRANCH!r}. Regenerate it from that branch's game.")
     return out
 
 
@@ -41,7 +41,7 @@ def main() -> int:
     for p in found:
         print(f"release-check: {p}", file=sys.stderr)
     if not found:
-        print("release-check: sql/stellaris.sql is this code's output from the public game")
+        print(f"release-check: sql/stellaris.sql is this code's output from the game on {RELEASE_BRANCH!r}")
     return 1 if found else 0
 
 
