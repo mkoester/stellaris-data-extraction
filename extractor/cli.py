@@ -7,7 +7,7 @@ import sqlite3
 import sys
 import tempfile
 from . import __version__
-from .buildings import (extract_anomaly_levels, script_loader, extract_buildings_ref, extract_district_zone_names,
+from .buildings import (extract_anomaly_levels, script_loader, extract_buildings_ref, extract_district_names,
                         extract_resources)
 from .clausewitz import parse_file, prune_cache, use_cache
 from .colony_types import extract_colony_types
@@ -49,6 +49,7 @@ from .tech import (extract_fallen_empire_techs, extract_repeatable_techs, extrac
 from .traditions import extract_edicts_agendas, extract_traditions
 from .traits import TRAIT_CATEGORIES, extract_trait_categories, extract_trait_modifiers, extract_traits, is_species_trait_file
 from .triggers import _scripted_trigger_index, _signals, dlc_trigger_map, extract_scripted_triggers
+from .zones import extract_zones
 from .values import _as_blocks, _resolve_modifier_float
 from .writer import Writer
 
@@ -487,9 +488,13 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     print(f"\n[buildings-ref] {install_dir / 'common' / 'buildings'}", file=progress)
     extract_buildings_ref(install_dir, loc, scripted_vars, inline_scripts_dir, w, args.verbose)
     print(f"\n[district-zone-names] {install_dir / 'common' / 'districts'}, zones", file=progress)
-    extract_district_zone_names(install_dir, _merge_dir(install_dir / 'common' / 'districts', progress),
-                                _merge_dir(install_dir / 'common' / 'zones', progress),
-                                loc, w, args.verbose)
+    districts = _merge_dir(install_dir / 'common' / 'districts', progress)
+    zones = _merge_dir(install_dir / 'common' / 'zones', progress)
+    extract_district_names(install_dir, districts, loc, w, args.verbose)
+    print(f"\n[zones] {install_dir / 'common' / 'zones'}, zone_slots", file=progress)
+    extract_zones(install_dir, zones, _merge_dir(install_dir / 'common' / 'zone_slots', progress),
+                  districts, loc, scripted_vars, inline_scripts_dir,
+                  dlc_trigger_map(_scripted_trigger_index(install_dir)), w, args.verbose)
     extract_resources(install_dir / 'common' / 'districts', 'district_resource', scripted_vars,
                       inline_scripts_dir, w, args.verbose, jobs_table='district_job')
     print(f"\n[game-start] {install_dir / 'common' / 'inline_scripts' / 'game_start'}", file=progress)
