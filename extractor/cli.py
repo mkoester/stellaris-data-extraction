@@ -35,7 +35,7 @@ from .misc import (extract_dlc, extract_prescripted_names, host_checks, param_na
                    extract_named_colors, extract_planet_classes, extract_graphical_cultures)
 from .modifiers import _load_scaling_values, _load_scripted_modifier_meta, _load_scripted_variables
 from .politics import extract_politics
-from .precursors import _default_overclocks, extract_deposits, extract_precursor_systems, extract_precursors, extract_static_modifiers
+from .precursors import _default_overclocks, extract_deposits, extract_precursor_systems, extract_precursors, extract_relics, extract_static_modifiers
 from .rights import extract_species_rights
 from .situations import extract_event_chains, extract_situations
 from .outcomes import extract_outcomes, load_outcomes
@@ -382,6 +382,8 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
           f"{len(events_index)} events loaded", file=progress)
     extract_precursors(precursor_civ, relics, static_mods, events_index, buildings,
                        technologies, inline_scripts_dir, scripted_vars, loc, w, args.verbose)
+    print(f"  {extract_relics(relics, static_mods, events_index, scripted_vars, loc, w)} relics",
+          file=progress)
 
     # --- deposits (dictionary for home-system planet deposits) ---
     dep_files = sorted(deposits_dir.glob('*.txt')) if deposits_dir.exists() else []

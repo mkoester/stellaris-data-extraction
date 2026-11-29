@@ -21,8 +21,23 @@ All notable changes to this project are documented here. The format follows
   were merged: how a save's choice history names an option.
 - Outcome trees name the traits `modify_species` adds and removes, a random trait by tag
   (`add_random_trait_by_tag`: the Growth Splinter's Genetic Entertainment) and opinion changes.
+- Outcome trees name what changes in the world: buildings, districts, zones, traditions, ethics,
+  civics and government, removed modifiers, deposits and traits, a planet or ship changing hands,
+  armies, a new empire, hostility, trust, planet size, killed pops, contact. A pre-FTL world's setup
+  adds no buildings to the tree.
+- `relic`, `relic_modifier`, `relic_active_modifier`, `relic_passive_text`: every relic, not only a
+  precursor's, with its passive and triumph effects.
 
 ### Fixed
+
+- A choice event's row follows its one-option follow-up windows instead of naming them: C.A.R.E.'s
+  options showed only "→ The C.A.R.E Interactive Interface", not the special project, influence or
+  hostile planet behind it. A further choice event stays a reference to its own row.
+- Text cleanup no longer drops a word repeated across a sentence ("Very well. We'll see…" read
+  "Very We'll see…", "This... this is unforgivable." lost "This..."): 286 texts.
+- Leveled leader traits (`leader_trait_expertise_computing_2`) have names: the base trait's with
+  its tier ("Expertise: Computing II"), in `leader_trait` and in outcome trees; option names
+  written as `name = { text = … }` are read; `random_common` reads "a random common trait".
 
 - Outcome trees no longer count effects a `tooltip = { … }` only shows (the Alien Box's trait twice,
   the nanite swarm's modifier twice), and an `else_if` without a `limit` ends its chain as an
