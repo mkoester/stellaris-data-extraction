@@ -37,6 +37,12 @@ elsewhere (`--out $TMPDIR/beta.sql`). `scripts/release-check` fails on a dump wh
 from `extractor/schema.py` or whose branch is not `public`. `python3 -m extractor.steam <game dir>`
 prints the installed branch.
 
+**`scripts/release-check` sees only the tables' shape** (`dump_check.py`: each `CREATE TABLE`, comments
+dropped, and the Steam branch). A change to which rows or what JSON the code writes passes it with
+the old dump: the outcome trees of 2026-11-29 (choice and delayed events, ~4000 rows) were committed
+on `develop` during the 4.6.1 beta without a regenerated dump. Before a release, regenerate on the
+public game whatever `git log` shows changed since the last dump commit.
+
 **v0.1.5 shipped a stale dump** (4.5.2's, from older code — the Linux machine had the 4.5.3 beta);
 v0.1.6 fixed it. **Compare a regenerated dump table by table with the last one** (rows only in one,
 columns turning NULL — the "After a game update" section's method): v0.1.6's was the first run of
