@@ -20,6 +20,25 @@ Two things depend on a release here: the planner's deployment builds its DB from
 3. `git checkout develop`, bump the patch of `__version__`, commit `chore: version bump (vX.Y.Z+1)`.
 4. Publish (by hand): `git push origin main develop --tags`.
 
+## Maintenance line (an older game version)
+
+The empire dashboard's line for an older game (`maint/<game X.Y>` there) bundles an extractor tag
+whose dump is that game's. Branch **`maint/<game X.Y>`** here, cut from a release tag: `maint/4.5`
+from v0.1.29 (2026-11-29). On it `RELEASE_BRANCH` in `extractor/steam.py` names Steam's rollback
+branch, whose key is the game version (`4.5.4`), so the dump and `release-check` take that branch
+instead of `public`; `__version__` is the release's plus the game, `0.1.29+4.5.4`, tagged
+`v0.1.29+4.5.4`. Nothing flows back; newer code comes over by `git merge` of a release tag, keeping
+the line's `steam.py`, `__version__` and `CHANGELOG.md` heading.
+
+1. Roll the game back in Steam (Properties → Betas → `4.5.4`); `python3 -m extractor.steam <game
+dir>` prints the branch.
+2. Extract that game into `$TMPDIR` with this code and with the line's previous tag, and compare
+   the SQLite files table by table (tables, columns, rows, non-empty values per column): a change
+   must be a gain. 0.1.29 against 0.1.24 on 4.5.4: 24 tables more, none fewer, the 4.6 ones empty.
+3. Regenerate `sql/stellaris.sql` (`AGENTS.md`), `scripts/release-check`, changelog heading
+   `## [X.Y.Z+<game>]`, then `git tag vX.Y.Z+<game>` and push the branch and the tag by hand.
+4. Switch the game back to public (Betas → None).
+
 ## Beta build (a game's open beta)
 
 Work specifically for a running open beta lives on the branch **`open-beta`** (cut from `develop`,
