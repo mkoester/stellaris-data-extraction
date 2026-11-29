@@ -40,7 +40,8 @@ def ai_weight_model(data: dict, variables: dict[str, float], trig, label=None,
     [{factor, add, trigger}]}`, each trigger normalized by `trig(block, variables)` (the AI's own
     scope; `from` is the proposer). With `label(desc)`, each modifier also gets `label`: its
     `desc` loc text (or the key when it has none), what the game's tooltip shows. `subtract = N`
-    is `add = -N` (the federation invite's poor ideology affinity, −1000). `key` names the
+    is `add = -N` (the federation invite's poor ideology affinity, −1000); a value the extractor
+    cannot resolve (`value:<script value>`, a mod's) is None, as an unresolved `add`. `key` names the
     block (`ai_acceptance` for a diplomatic action). None without one."""
     blocks = _as_blocks(data.get(key))
     if not blocks:
@@ -49,9 +50,9 @@ def ai_weight_model(data: dict, variables: dict[str, float], trig, label=None,
     mods = []
     for m in _as_blocks(aw.get('modifier')):
         cond = {k: v for k, v in m.items() if k not in ('factor', 'add', 'subtract', 'desc')}
+        sub = _resolve_var(m['subtract'], variables) if m.get('subtract') is not None else None
         add = (_resolve_var(m['add'], variables) if m.get('add') is not None
-               else -_resolve_var(m['subtract'], variables) if m.get('subtract') is not None
-               else None)
+               else -sub if sub is not None else None)
         mod = {
             'factor': _resolve_var(m['factor'], variables) if m.get('factor') is not None else None,
             'add': add,
