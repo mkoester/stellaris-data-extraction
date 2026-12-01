@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.30] - 2026-12-01
+
 ### Changed
 
 - Game data for 4.6.1 "Corona Borealis" (the dump's `game_version` is `v4.6.1 (25d2)`): Deep Sleep
