@@ -30,14 +30,17 @@ instead of `public`; `__version__` is the release's plus the game, `0.1.29+4.5.4
 `v0.1.29+4.5.4`. Nothing flows back; newer code comes over by `git merge` of a release tag, keeping
 the line's `steam.py`, `__version__` and `CHANGELOG.md` heading.
 
-1. Roll the game back in Steam (Properties → Betas → `4.5.4`); `python3 -m extractor.steam <game
-dir>` prints the branch.
+1. Take the game from `../stellaris-upstream` instead of rolling Steam back:
+   `../stellaris-upstream/snapshot.py export game-v4.5.4 "$TMPDIR/g454"`, then use
+   `$TMPDIR/g454/steamapps/common/Stellaris` as the game dir below (its manifest says `4.5.4`;
+   `python3 -m extractor.steam <game dir>` prints it). A tag without `steamapps/` predates this
+   and needs one rollback (Properties → Betas → `4.5.4`) and `snapshot.py game`.
 2. Extract that game into `$TMPDIR` with this code and with the line's previous tag, and compare
    the SQLite files table by table (tables, columns, rows, non-empty values per column): a change
    must be a gain. 0.1.29 against 0.1.24 on 4.5.4: 24 tables more, none fewer, the 4.6 ones empty.
 3. Regenerate `sql/stellaris.sql` (`AGENTS.md`), `scripts/release-check`, changelog heading
    `## [X.Y.Z+<game>]`, then `git tag vX.Y.Z+<game>` and push the branch and the tag by hand.
-4. Switch the game back to public (Betas → None).
+4. Only after a rollback: switch the game back to public (Betas → None).
 
 ## Beta build (a game's open beta)
 

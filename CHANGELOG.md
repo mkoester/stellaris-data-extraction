@@ -25,6 +25,10 @@ All notable changes to this project are documented here. The format follows
   followed, as is the short form `inline_script = …/custodian`. Each ethic faction gains its 7
   shared demands, Traditionalists their 4 Consecration ones; Manifesti, the Cybernetic Creeds and
   the Fire Cult gain their Custodian ones (the Creeds and the Cult also Consecration).
+- `pop_faction_type` had never held the 21 secret societies (The Curtain, The Grand Dance, The
+  Masquerade, one type per ethic, e.g. `the_curtain_xenophobe`): `00_secret_societies.txt` defines
+  them through top-level inline scripts, which are now expanded. Their name and description come
+  from `swappable_data`'s default. 413 demands with them.
 
 ## [0.1.29] - 2026-11-29
 

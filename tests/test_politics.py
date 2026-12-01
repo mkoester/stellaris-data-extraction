@@ -5,7 +5,7 @@ import unittest
 from extractor.clausewitz import Parser, tokenize
 from extractor.politics import (attraction_base, attraction_rules, attraction_structured,
                                 council_value, demand_condition, expand_inline,
-                                owner_scope, _demands)
+                                owner_scope, _demands, _faction_text_keys)
 from extractor.triggers import normalize_trigger
 
 # Shaped like common/inline_scripts/pop_faction_types/demand_faction_pleased.txt.
@@ -73,6 +73,18 @@ class TestDemands(unittest.TestCase):
             self.titles("""demand = { title = OWN }
                            inline_script = pop_faction_types/demands/custodian"""),
             ['OWN', 'CUSTODIAN'])
+
+
+class TestFactionTextKeys(unittest.TestCase):
+    def test_a_plain_faction_uses_its_key(self):
+        self.assertEqual(_faction_text_keys('xenoist', {}), ('pft_xenoist', 'pft_xenoist_desc'))
+
+    def test_a_secret_society_uses_its_swappable_default(self):
+        # Shaped like inline_scripts/pop_faction_types/the_curtain.txt, called with ETHIC = xenophobe
+        data = Parser(tokenize("""swappable_data = { default = {
+            name = pft_the_curtain desc = pft_the_curtain_desc } }""")).parse()
+        self.assertEqual(_faction_text_keys('the_curtain_xenophobe', data),
+                         ('pft_the_curtain', 'pft_the_curtain_desc'))
 
 
 class TestDemandCondition(unittest.TestCase):

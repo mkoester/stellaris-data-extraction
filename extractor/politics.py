@@ -239,6 +239,31 @@ def _demands(data: dict, load, depth: int = 0) -> list[dict]:
     return out
 
 
+def _expanded_factions(directory: Path, load) -> list[tuple[str, dict]]:
+    """Factions a pop_faction_types file defines through a top-level inline script, one per call
+    (the secret societies: `pop_faction_types/the_curtain` with `ETHIC = xenophobe` defines
+    `the_curtain_xenophobe`), in file order."""
+    out = []
+    for f in sorted(directory.glob('*.txt')):
+        for script, params in _inline_refs(parse_file(f).get('inline_script')):
+            text = load(script)
+            if text is None:
+                print(f"  WARNING: inline script {script} not found", file=sys.stderr)
+                continue
+            out += [(k, v) for k, v in expand_inline(text, params).items() if isinstance(v, dict)]
+    return out
+
+
+def _faction_text_keys(key: str, data: dict) -> tuple[str, str]:
+    """A faction's name and description keys: `pft_<key>`, or for one whose name is swappable
+    (the secret societies, one type per ethic) those of its default."""
+    default = ((data.get('swappable_data') or {}).get('default') or {})
+    if not isinstance(default, dict):
+        default = {}
+    return (_unquote(default.get('name')) or f'pft_{key}',
+            _unquote(default.get('desc')) or f'pft_{key}_desc')
+
+
 def _script_loader(inline_dir: Path):
     def load(script: str) -> str | None:
         path = inline_dir / f'{script}.txt'
@@ -277,15 +302,20 @@ def extract_politics(install_dir: Path, loc: dict[str, str], scripted_vars: dict
             ctx.modifiers(name, opt, pvars)
             n_options += 1
 
-    factions = _load(common / 'pop_faction_types', scripted_vars)
+    load = _script_loader(common / 'inline_scripts')
+    factions = {k: (data, fvars) for k, (data, fvars, _) in
+                _load(common / 'pop_faction_types', scripted_vars).items()}
+    for k, data in _expanded_factions(common / 'pop_faction_types', load):
+        factions.setdefault(k, (data, dict(scripted_vars)))
     n_demands = 0
-    for order, (key, (data, fvars, _)) in enumerate(factions.items()):
+    for order, (key, (data, fvars)) in enumerate(factions.items()):
+        name_key, desc_key = _faction_text_keys(key, data)
         w.execute(
             """INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES (?, ?, ?, ?, ?)""",
-            (key, ctx.text(f'pft_{key}'), ctx.text(f'pft_{key}_desc', True, fvars),
+            (key, ctx.text(name_key), ctx.text(desc_key, True, fvars),
              data.get('guiding_ethic'), order))
-        for d_order, d in enumerate(_demands(data, _script_loader(common / 'inline_scripts'))):
+        for d_order, d in enumerate(_demands(data, load)):
             title = _unquote(d.get('title'))
             unfulfilled = _unquote(d.get('unfulfilled_title'))
             w.execute(
