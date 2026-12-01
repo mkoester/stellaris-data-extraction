@@ -146,12 +146,23 @@ rewrote ethic attraction (`add` for `factor`), moved Fallen Empire automation in
 script, and nothing failed. Extract to a temp file and compare it table by table with the
 committed `sql/stellaris.sql` (load both into SQLite; per table, rows only in one); a table that
 shrinks, or a column that turns NULL, is a format change to read, not a game change.
+**Read the beta's diff first**: `../docs/stellaris-<version>-open-beta-impact.md` records what the
+beta's extraction changed and which of it is the game, not the code. 4.6.1's bio
+`technology_unlock` rows, already judged there a game change, were taken for an extractor bug and
+"fixed" with a patch that changed nothing (2026-12-01).
 **Load both dumps into fresh databases** — never compare against `sqlite/stellaris.sqlite`: a run
 drops and recreates only the tables `schema.py` names, so the local file keeps tables since removed
 (2026-11-01: a `tech_tier` no dump has had, which read as a new table). **The SQL string an
 `INSERT` is written with goes into the dump as is**: a triple-quoted multi-line statement makes
 every row of that table multi-line in `sql/stellaris.sql` — keep a new statement on one line
 unless its table already uses the multi-line form.
+
+**Inline scripts nest, and have a short form.** 4.6 moved each ethic faction's demands into
+`pop_faction_types/demands/<faction>`, which itself calls `demands/global`, `outraged` and `pleased`;
+`inline_script = <path>` (no block) calls one too, and a file's top-level `inline_script` can define
+whole entries (the secret-society factions). A reader expanding one level, block form only, lost 125
+demands and 21 faction types without a warning (2026-12-01, `_inline_refs`/`_demands` in
+`politics.py`). Count a table's rows against the script files after such a change.
 
 **A new table needs its `DROP TABLE IF EXISTS` in `schema.py`'s list** (children before parents): the
 first run passes, the next stops on "table … already exists" (2026-11-05, `situation_stage_modifier`).
