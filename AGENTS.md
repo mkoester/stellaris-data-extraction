@@ -157,6 +157,13 @@ drops and recreates only the tables `schema.py` names, so the local file keeps t
 every row of that table multi-line in `sql/stellaris.sql` — keep a new statement on one line
 unless its table already uses the multi-line form.
 
+**Inline scripts nest, and have a short form.** 4.6 moved each ethic faction's demands into
+`pop_faction_types/demands/<faction>`, which itself calls `demands/global`, `outraged` and `pleased`;
+`inline_script = <path>` (no block) calls one too, and a file's top-level `inline_script` can define
+whole entries (the secret-society factions). A reader expanding one level, block form only, lost 125
+demands and 21 faction types without a warning (2026-12-01, `_inline_refs`/`_demands` in
+`politics.py`). Count a table's rows against the script files after such a change.
+
 **A new table needs its `DROP TABLE IF EXISTS` in `schema.py`'s list** (children before parents): the
 first run passes, the next stops on "table … already exists" (2026-11-05, `situation_stage_modifier`).
 **`policy_option` is keyed by the option name alone**: `research_policy_no_focus` (General Studies) is
