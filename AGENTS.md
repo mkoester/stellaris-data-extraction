@@ -146,6 +146,10 @@ rewrote ethic attraction (`add` for `factor`), moved Fallen Empire automation in
 script, and nothing failed. Extract to a temp file and compare it table by table with the
 committed `sql/stellaris.sql` (load both into SQLite; per table, rows only in one); a table that
 shrinks, or a column that turns NULL, is a format change to read, not a game change.
+**Read the beta's diff first**: `../docs/stellaris-<version>-open-beta-impact.md` records what the
+beta's extraction changed and which of it is the game, not the code. 4.6.1's bio
+`technology_unlock` rows, already judged there a game change, were taken for an extractor bug and
+"fixed" with a patch that changed nothing (2026-12-01).
 **Load both dumps into fresh databases** — never compare against `sqlite/stellaris.sqlite`: a run
 drops and recreates only the tables `schema.py` names, so the local file keeps tables since removed
 (2026-11-01: a `tech_tier` no dump has had, which read as a new table). **The SQL string an
