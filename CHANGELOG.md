@@ -17,6 +17,15 @@ All notable changes to this project are documented here. The format follows
   the bio sensors are left out, their "Sensors" being part of the tech's own "Gravitic Sensors"
   line. Whether the game's research card shows them this way is not checked yet.
 
+### Fixed
+
+- `faction_demand` had lost demands since 4.6.0. The nine ethic factions now take theirs from
+  `pop_faction_types/demands/<faction>`, which pulls in the shared ruler, council and Stately
+  Acclaim demands and the Galactic Community outraged/pleased ones. Those nested scripts are now
+  followed, as is the short form `inline_script = …/custodian`. Each ethic faction gains its 7
+  shared demands, Traditionalists their 4 Consecration ones; Manifesti, the Cybernetic Creeds and
+  the Fire Cult gain their Custodian ones (the Creeds and the Cult also Consecration).
+
 ## [0.1.29] - 2026-11-29
 
 ### Added

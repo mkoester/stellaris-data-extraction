@@ -5,7 +5,7 @@ import unittest
 from extractor.clausewitz import Parser, tokenize
 from extractor.politics import (attraction_base, attraction_rules, attraction_structured,
                                 council_value, demand_condition, expand_inline,
-                                owner_scope)
+                                owner_scope, _demands)
 from extractor.triggers import normalize_trigger
 
 # Shaped like common/inline_scripts/pop_faction_types/demand_faction_pleased.txt.
@@ -42,6 +42,37 @@ class TestPolitics(unittest.TestCase):
     def test_owner_scope_keeps_other_triggers(self):
         block = {'owner': {'is_at_war': 'yes'}, 'num_pops': '5'}
         self.assertIs(owner_scope(block), block)
+
+
+class TestDemands(unittest.TestCase):
+    # Shaped like 4.6's pop_faction_types/demands/*: a faction's demand script pulls in shared
+    # ones in turn, and manifesti names `custodian` in the short form.
+    SCRIPTS = {
+        'pop_faction_types/demands/xenoist': """
+            inline_script = { script = pop_faction_types/demands/global ETHIC = ethic_xenophile }
+            inline_script = { script = pop_faction_types/demands/pleased FLAG = pro_xenoist }
+            demand = { title = XENOIST_PASSIVE_STUDY }""",
+        'pop_faction_types/demands/global': 'demand = { title = RULER_$ETHIC$ }',
+        'pop_faction_types/demands/pleased': PLEASED,
+        'pop_faction_types/demands/custodian': 'demand = { title = CUSTODIAN }',
+        'pop_faction_types/actions/advocate_faction': 'demand = { title = NOT_A_DEMAND_SCRIPT }',
+    }
+
+    def titles(self, faction: str) -> list:
+        data = Parser(tokenize(faction)).parse()
+        return [d['title'] for d in _demands(data, self.SCRIPTS.get)]
+
+    def test_nested_demand_scripts_are_followed_with_their_params(self):
+        self.assertEqual(
+            self.titles("""inline_script = { script = pop_faction_types/demands/xenoist }
+                           inline_script = { script = pop_faction_types/actions/advocate_faction }"""),
+            ['XENOIST_PASSIVE_STUDY', 'RULER_ethic_xenophile', 'FACTION_PLEASED_GC'])
+
+    def test_the_short_form_is_followed(self):
+        self.assertEqual(
+            self.titles("""demand = { title = OWN }
+                           inline_script = pop_faction_types/demands/custodian"""),
+            ['OWN', 'CUSTODIAN'])
 
 
 class TestDemandCondition(unittest.TestCase):

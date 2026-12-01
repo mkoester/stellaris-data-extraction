@@ -207,21 +207,43 @@ def attraction_base(data: dict) -> float | None:
 
 # ── Extraction ────────────────────────────────────────────────────────────────
 
-def _demands(data: dict, inline_dir: Path) -> list[dict]:
-    """A faction's demands: its own `demand` blocks, then those its `pop_faction_types/demand_*`
-    inline scripts add (GalCom pleased/outraged, the shared Cybernetic Creed ones)."""
+def _inline_refs(v) -> list[tuple[str, dict[str, str]]]:
+    """`inline_script` values as (script, params): the block form `{ script = x PARAM = y }` and
+    the short form `inline_script = x` (4.6: `pop_faction_types/demands/custodian`)."""
+    out = []
+    for ref in v if isinstance(v, list) else [v]:
+        if isinstance(ref, dict):
+            if script := _unquote(ref.get('script')):
+                out.append((script, {k: str(x).strip('"') for k, x in ref.items() if k != 'script'}))
+        elif isinstance(ref, str):
+            out.append((_unquote(ref), {}))
+    return out
+
+
+def _demands(data: dict, load, depth: int = 0) -> list[dict]:
+    """A block's demands: its own `demand` blocks, then those its `pop_faction_types/demand*`
+    inline scripts add, recursively (4.6: `demands/xenoist` pulls in `demands/global`,
+    `outraged` and `pleased`). `load(script)` gives a script's text or None."""
     out = list(_as_blocks(data.get('demand')))
-    for ref in _as_blocks(data.get('inline_script')):
-        script = _unquote(ref.get('script'))
-        if not script or not script.startswith('pop_faction_types/demand'):
+    if depth > 10:
+        print("  WARNING: faction demand inline scripts nested too deep", file=sys.stderr)
+        return out
+    for script, params in _inline_refs(data.get('inline_script')):
+        if not script.startswith('pop_faction_types/demand'):
             continue
-        path = inline_dir / f'{script}.txt'
-        if not path.exists():
+        text = load(script)
+        if text is None:
             print(f"  WARNING: inline script {script} not found", file=sys.stderr)
             continue
-        params = {k: str(v).strip('"') for k, v in ref.items() if k != 'script'}
-        out += _as_blocks(expand_inline(path.read_text(encoding='utf-8-sig'), params).get('demand'))
+        out += _demands(expand_inline(text, params), load, depth + 1)
     return out
+
+
+def _script_loader(inline_dir: Path):
+    def load(script: str) -> str | None:
+        path = inline_dir / f'{script}.txt'
+        return path.read_text(encoding='utf-8-sig') if path.exists() else None
+    return load
 
 
 def extract_politics(install_dir: Path, loc: dict[str, str], scripted_vars: dict[str, float],
@@ -263,7 +285,7 @@ def extract_politics(install_dir: Path, loc: dict[str, str], scripted_vars: dict
                VALUES (?, ?, ?, ?, ?)""",
             (key, ctx.text(f'pft_{key}'), ctx.text(f'pft_{key}_desc', True, fvars),
              data.get('guiding_ethic'), order))
-        for d_order, d in enumerate(_demands(data, common / 'inline_scripts')):
+        for d_order, d in enumerate(_demands(data, _script_loader(common / 'inline_scripts'))):
             title = _unquote(d.get('title'))
             unfulfilled = _unquote(d.get('unfulfilled_title'))
             w.execute(

@@ -113261,6 +113261,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('imperialist', 19, 'Embrace Our Machine Identity', 'Repressed Machine Identity', 'Refining and updating the cybernetics gifted to us by the Machine will reinvigorate our fearsome legacy, and so will please the .', '5.0', '-10.0', '{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"any_situation","value":"scope"}]}', '{"leaf":"any_situation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 20, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 21, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 22, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 23, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 24, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 25, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_imperialist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_imperialist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('imperialist', 26, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_imperialist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_imperialist"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('interlink', 'The Interlink', 'Consciousness interfaces allow real-time sharing of sensory data, emotional responses, and thought patterns between full cyborgs. As a safeguard against the sensitivity of intense extra-body responses, emotional firewalls filter out unwanted responses to shared emotive data packets.', 'ethic_gestalt_consciousness', 1);
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
@@ -113311,6 +113333,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('isolationist', 13, 'No Atrocities Against Nomads', 'No Atrocities Against Nomads', 'Putting the crews of disabled Arkships to the sword serves no defensive purpose and will displease the .', '0.001', '-25.0', '{"op":"and","args":[{"leaf":"is_nomadic","value":"no"},{"leaf":"any_country","value":"scope"}]}', '{"op":"not","args":[{"leaf":"has_policy_flag","value":"arkship_raid_purge_pops"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 14, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 15, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 16, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 17, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 18, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 19, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_isolationist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_isolationist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('isolationist', 20, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_isolationist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_isolationist"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_labor', 'The Commune of Toil', 'The Commune of Toil diligently oversees every humble worker and their augmentations, and profound belief in the divinity of hard work propels their actions. Only those who tend to the roots can understand the divine.
 Spiritualist Ethos', 'ethic_spiritualist', 3);
@@ -113361,20 +113405,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_labor', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_labor', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_labor', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_labor', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_labor', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_labor', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_war', 'The Templars of Steel', 'The Templars of Steel safeguard our sacred bodies, cybernetics, and souls. Augmentations enhance their rigorous training and combat prowess.
 Spiritualist Ethos', 'ethic_spiritualist', 4);
@@ -113425,20 +113496,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_war', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_war', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_war', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_war', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_war', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_war', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_construction', 'The Fellowship of the Hammer', 'The Fellowship of the Hammer produces the highest quality materials. Their augmentations enhance the crafters of our empire.
 Spiritualist Ethos', 'ethic_spiritualist', 5);
@@ -113489,20 +113587,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_construction', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_construction', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_construction', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_construction', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_construction', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_construction', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_research', 'The Choir of the Mind', 'The Choir of the Mind is a quasi-hive collective of researchers and engineers. Their meditative traces serve as a means to instantly share information with their creed members.
 Spiritualist Ethos', 'ethic_spiritualist', 6);
@@ -113553,20 +113678,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_research', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_research', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_research', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_research', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_research', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_research', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_general', 'The United Creeds', 'The United Creeds, guided by a coalition of Holy Technophants, has purged any extreme beliefs. Nevertheless, their dedication to the holy fusion remains unwavering, free from the dogmatic past that sought to constrain its glory.
 Spiritualist Ethos', 'ethic_spiritualist', 7);
@@ -113602,20 +113754,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_general', 9, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_general', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_general', 10, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_general', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_general', 11, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_general', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_general', 12, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 13, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 14, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 15, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 16, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_general', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_general', 17, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_general', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_general', 18, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 19, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 20, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 21, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 22, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 23, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_labor_2', 'The Commune of Toil', 'The Commune of Toil diligently oversees every humble worker and their augmentations, and profound belief in the divinity of hard work propels their actions. Only those who tend to the roots can understand the divine.
 Spiritualist Ethos', 'ethic_spiritualist', 8);
@@ -113666,20 +113845,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_labor_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor_2', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_labor_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor_2', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_labor_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor_2', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_labor_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor_2', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_labor_2', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_labor_2', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_labor_2', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_war_2', 'The Templars of Steel', 'The Templars of Steel safeguard our sacred bodies, cybernetics, and souls. Augmentations enhance their rigorous training and combat prowess.
 Spiritualist Ethos', 'ethic_spiritualist', 9);
@@ -113730,20 +113936,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_war_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war_2', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_war_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war_2', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_war_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war_2', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_war_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war_2', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_war_2', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_war_2', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_war_2', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_construction_2', 'The Fellowship of the Hammer', 'The Fellowship of the Hammer produces the highest quality materials. Their augmentations enhance the crafters of our empire.
 Spiritualist Ethos', 'ethic_spiritualist', 10);
@@ -113794,20 +114027,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_construction_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction_2', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_construction_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction_2', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_construction_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction_2', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_construction_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction_2', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_construction_2', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_construction_2', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_construction_2', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_research_2', 'The Choir of the Mind', 'The Choir of the Mind is a quasi-hive collective of researchers and engineers. Their meditative traces serve as a means to instantly share information with their creed members.
 Spiritualist Ethos', 'ethic_spiritualist', 11);
@@ -113858,20 +114118,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('cyber_creed_research_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research_2', 15, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('cyber_creed_research_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research_2', 16, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('cyber_creed_research_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research_2', 17, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('cyber_creed_research_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research_2', 18, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('cyber_creed_research_2', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('cyber_creed_research_2', 19, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('cyber_creed_research_2', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 24, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 25, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 26, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 27, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 28, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('manifesti', 'Manifesti Faction', 'Manifesti Factions hold to unusual and diverse goals, desiring freedom of expression and non-discrimination within reformed social structures.
 Egalitarian Ethos', 'ethic_egalitarian', 12);
@@ -113892,20 +114179,35 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('manifesti', 4, 'Silent Partner', 'Silent Partner', 'It will please the to wield political or diplomatic power and refuse to deploy it, engaging in staring contests instead of sending envoys.', '5.0', '-5.0', '{"op":"or","args":[{"leaf":"has_federation","value":"yes"},{"leaf":"is_galactic_community_member","value":"yes"}]}', '{"op":"and","args":[{"op":"or","args":[{"op":"and","args":[{"op":"and","args":[{"leaf":"has_federation","value":"yes"},{"leaf":"is_federation_leader","value":"yes"}]},{"op":"not","args":[{"leaf":"any_owned_leader","value":"scope"}]}]},{"op":"not","args":[{"op":"and","args":[{"leaf":"has_federation","value":"yes"},{"leaf":"is_federation_leader","value":"yes"}]}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"is_galactic_community_member","value":"yes"},{"op":"not","args":[{"op":"and","args":[{"leaf":"any_owned_leader","value":"scope"},{"leaf":"is_proposing_resolution","value":"any"}]}]}]},{"op":"not","args":[{"leaf":"is_galactic_community_member","value":"yes"}]}]}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('manifesti', 5, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('manifesti', 5, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('manifesti', 6, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('manifesti', 6, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('manifesti', 7, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('manifesti', 7, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('manifesti', 8, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('manifesti', 9, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('manifesti', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('manifesti', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('manifesti', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('manifesti', 8, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('manifesti', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('manifesti', 9, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('manifesti', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('progressive', 'Progressive Faction', 'Progressive Factions campaign for equity within existing social structures. They oppose non-representative forms of government, and value equal collaboration with other Empires.
 Egalitarian Ethos', 'ethic_egalitarian', 13);
@@ -113939,6 +114241,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('progressive', 9, 'No Forced Labor of Nomads', 'No Forced Labor of Nomads', 'Conscripting or executing the crews of disabled Arkships is a betrayal of the freedoms the hold sacred.', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"is_nomadic","value":"no"},{"leaf":"any_country","value":"scope"}]}', '{"op":"not","args":[{"op":"or","args":[{"leaf":"has_policy_flag","value":"arkship_raid_relocate_pops"},{"leaf":"has_policy_flag","value":"arkship_raid_purge_pops"}]}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 15, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_progressive"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_progressive"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('progressive', 16, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_progressive"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_progressive"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('prosperity', 'Prosperity Faction', 'Prosperity Factions desire economic growth and the acquisition of resources. They campaign for the free flow of trade, and they dislike the kinds of armed conflicts that disrupt internal development.
 Pacifist & Xenophile Ethos', 'ethic_pacifist', 14);
@@ -113972,6 +114296,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('prosperity', 9, 'Deny Our Machine Identity', 'Deny Our Machine Identity', 'Rejecting the cybernetics inflicted upon us by the Machine will give other empires less cause to fear us, and so will please the .', '5.0', '-10.0', '{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"any_situation","value":"scope"}]}', '{"leaf":"any_situation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 15, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_prosperity"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_prosperity"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('prosperity', 16, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_prosperity"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_prosperity"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('fire_cult', 'Scourge of the Volcano', 'The only way to attain divine unity is to survive the hardest of crucibles.
 Spiritualist Ethos', 'ethic_spiritualist', 15);
@@ -114007,20 +114353,47 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    VALUES ('fire_cult', 9, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('fire_cult', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+                   VALUES ('fire_cult', 10, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('fire_cult', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+                   VALUES ('fire_cult', 11, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('fire_cult', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+                   VALUES ('fire_cult', 12, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 13, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 14, 'Peace with Authority', 'Peace with Authority', 'Being at Peace with ''s will please the .', '0.001', '-5.0', '{"leaf":"ideology","value":"scope"}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_peace_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 15, 'Open Borders', 'Open Borders', 'Having Open Borders with ''s will please the .', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_borders_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 16, 'Migration', 'Migration', 'Having a Migration Pact with ''s will please the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_migration_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 17, 'Faction''s', 'Faction''s', 'Adopting will please the .', '0.001', '-30.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_unlocked"}]}', '{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_adopt_fulfilled"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 18, 'Federation', 'Federation', 'Joining , the Federation of ''s , will please the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"ideology","value":"scope"},{"leaf":"has_pop_faction_flag","value":"fanatic_faction_demand_federation_unlocked"}]}', '{"leaf":"ideology.owner","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 19, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 20, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 21, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
 A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('fire_cult', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+                   VALUES ('fire_cult', 22, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
-                   VALUES ('fire_cult', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+                   VALUES ('fire_cult', 23, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('supremacist', 'Supremacist Faction', 'Supremacist Factions wish for their Empire''s founding species to dominate. They push for policies that benefit their own species and disadvantage others.
 Xenophobe & Militarist Ethos', 'ethic_xenophobe', 16);
@@ -114087,6 +114460,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('supremacist', 20, 'Cull the Drifters', 'Cull the Drifters', 'Putting the crews of disabled Arkships to death will please the , who see all xenos as a threat.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_nomadic","value":"no"},{"leaf":"any_country","value":"scope"}]}', '{"leaf":"has_policy_flag","value":"arkship_raid_purge_pops"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 21, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 22, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 23, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 24, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 25, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 26, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_supremacist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_supremacist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('supremacist', 27, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_supremacist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_supremacist"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('technologist', 'Technologist Faction', 'Technologist Factions desire an Empire-wide embrace of scientific progress and the fruits of technological advancement. They dislike politically-motivated bans on certain avenues of research, as well as being outpaced by other Empires.
 Materialist Ethos', 'ethic_materialist', 17);
@@ -114126,6 +114521,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('technologist', 11, 'Cooperative Diplomacy', 'Cooperative Diplomacy', 'Having a Cooperative Diplomatic Stance pleases the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_homicidal","value":"no"},{"leaf":"is_country_type","value":"default"},{"leaf":"has_policy_flag","value":"diplo_stance_cooperative"}]}', '{"leaf":"has_policy_flag","value":"diplo_stance_cooperative"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 12, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 13, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 14, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 15, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 16, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 17, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_technologist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_technologist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('technologist', 18, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_technologist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_technologist"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('totalitarian', 'Totalitarian Faction', 'Totalitarian Factions dream of a strictly stratified society led by an single authority figure or cabal.
 Authoritarian Ethos', 'ethic_authoritarian', 18);
@@ -114159,6 +114576,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('totalitarian', 9, 'Embodied Identity', 'Embodied Identity', 'Giving up our elite military augments or yielding to a collective mind-state will displease the .', '0.001', '-20.0', '{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"any_situation","value":"scope"}]}', '{"leaf":"any_situation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 10, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 11, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 12, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 13, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 14, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 15, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_totalitarian"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_totalitarian"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('totalitarian', 16, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_totalitarian"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_totalitarian"}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('traditionalist', 'Traditionalist Faction', 'Traditionalist Factions desire a return to traditional values that may or may not have existed before the Empire took to the stars. They preach for pious austerity, and scorn the kinds of societal change brought about by radical technology and non-spiritualist values.
 Spiritualist Ethos', 'ethic_spiritualist', 19);
@@ -114216,6 +114655,40 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('traditionalist', 17, 'Automatas Astray', 'Automatas Astray', 'Having too many Materialist machines will displease the', '0.001', '-5.0', '{"op":"and","args":[{"leaf":"is_individual_machine","value":"yes"},{"leaf":"any_pop_faction","value":"scope"}]}', '{"leaf":"pop_ethic_amount","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 18, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 19, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 20, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 21, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 22, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 23, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_traditionalist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_traditionalist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 24, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 25, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 26, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 27, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 28, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('xenoist', 'Xenoist Faction', 'Xenoist Factions champion alien life and culture. They enjoy diverse populations and interactions with other species. They oppose species-wide Slavery and Purges.
 Xenophile & Egalitarian Ethos', 'ethic_xenophile', 20);
@@ -114291,6 +114764,28 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('xenoist', 23, 'Free Disabled Nomads', 'Free Disabled Nomads', 'Press-ganging the populations of crippled Arkships into our service will displease the .', '0.001', '-15.0', '{"op":"and","args":[{"leaf":"is_nomadic","value":"no"},{"leaf":"any_country","value":"scope"}]}', '{"op":"not","args":[{"leaf":"has_policy_flag","value":"arkship_raid_relocate_pops"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 24, 'Ruler of their Ethic', 'N/A', 'Having a Ruler of their ethic pleases the .', '15.0', '0.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 25, 'N/A', 'Ruler shouldn''t have Opposing Ethic', 'Having a Ruler of the opposing ethic displeases the .', '0.0', '-30.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"always","value":"no"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 26, 'Ruler has Empire Ethic', 'Ruler has Empire Ethic', 'Having a Ruler matching the Empire''s Ethics is tolerated by the .
+A Ruler of their own Ethic would be even better.', '0.0', '-15.0', '{"leaf":"ruler","value":"scope"}', '{"leaf":"ruler","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 27, 'Represented on Council', 'Represented on Council', 'Having a Ruler or Councilor of their ethic will please the .', '5.0', '-20.0', NULL, '{"leaf":"any_owned_leader","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 28, 'Stately Acclaim', 'Stately Acclaim', 'Enact the Stately Acclaim edict to highlight the efforts of the .', '20.0', '-10.0', '{"leaf":"is_faction_extorted","value":"yes"}', '{"leaf":"has_edict","value":"stately_acclaim"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 29, 'Faction Outraged', 'Faction Outraged', 'The is outraged by a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_xenoist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_anti_xenoist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('xenoist', 30, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_xenoist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_xenoist"}');
 INSERT INTO ethic_attraction (ethic_key, sort_order, kind, description, op, factor,
                    factor_text, per_json, per_value, trigger_json)
                    VALUES ('ethic_authoritarian', 0, 'tag', '+ Empire has Authoritarian Governing Ethics', NULL, NULL, NULL, NULL, NULL, '{"leaf":"is_authoritarian","value":"yes"}');
