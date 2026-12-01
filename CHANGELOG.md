@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Game data for 4.6.1 "Corona Borealis" (the dump's `game_version` is `v4.6.1 (25d2)`): Deep Sleep
+  (its decision, the Cryo-Pods' energy cost to clear), Shroud attunement for the Willpower civics,
+  the knight's stability, Laterality's specialist output, a bio-ship cost for the Galactic Halls,
+  leader recruitment weight on species traits (`leader_species_weight_mult`).
+- `technology_unlock`: 4.6.1 names the bio component sets after the regular ones, so a bio drive
+  reads "FTL Components" like the regular drive instead of "Imprinted Breach Point Memories", and
+  the bio sensors are left out, their "Sensors" being part of the tech's own "Gravitic Sensors"
+  line. Whether the game's research card shows them this way is not checked yet.
+
 ## [0.1.29] - 2026-11-29
 
 ### Added
