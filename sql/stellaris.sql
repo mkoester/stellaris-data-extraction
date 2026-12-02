@@ -109003,6 +109003,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_labor', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_war', 'The Templars of Steel', 'The Templars of Steel safeguard our sacred bodies, cybernetics, and souls. Augmentations enhance their rigorous training and combat prowess.
 Spiritualist Ethos', 'ethic_spiritualist', 4);
@@ -109051,6 +109063,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_war', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_construction', 'The Fellowship of the Hammer', 'The Fellowship of the Hammer produces the highest quality materials. Their augmentations enhance the crafters of our empire.
 Spiritualist Ethos', 'ethic_spiritualist', 5);
@@ -109099,6 +109123,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_construction', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_research', 'The Choir of the Mind', 'The Choir of the Mind is a quasi-hive collective of researchers and engineers. Their meditative traces serve as a means to instantly share information with their creed members.
 Spiritualist Ethos', 'ethic_spiritualist', 6);
@@ -109147,6 +109183,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_research', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_general', 'The United Creeds', 'The United Creeds, guided by a coalition of Holy Technophants, has purged any extreme beliefs. Nevertheless, their dedication to the holy fusion remains unwavering, free from the dogmatic past that sought to constrain its glory.
 Spiritualist Ethos', 'ethic_spiritualist', 7);
@@ -109180,6 +109228,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_general', 9, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 10, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 11, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 12, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_general', 13, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_labor_2', 'The Commune of Toil', 'The Commune of Toil diligently oversees every humble worker and their augmentations, and profound belief in the divinity of hard work propels their actions. Only those who tend to the roots can understand the divine.
 Spiritualist Ethos', 'ethic_spiritualist', 8);
@@ -109228,6 +109288,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_labor_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_labor_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_war_2', 'The Templars of Steel', 'The Templars of Steel safeguard our sacred bodies, cybernetics, and souls. Augmentations enhance their rigorous training and combat prowess.
 Spiritualist Ethos', 'ethic_spiritualist', 9);
@@ -109276,6 +109348,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_war_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_war_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_construction_2', 'The Fellowship of the Hammer', 'The Fellowship of the Hammer produces the highest quality materials. Their augmentations enhance the crafters of our empire.
 Spiritualist Ethos', 'ethic_spiritualist', 10);
@@ -109324,6 +109408,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_construction_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_construction_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('cyber_creed_research_2', 'The Choir of the Mind', 'The Choir of the Mind is a quasi-hive collective of researchers and engineers. Their meditative traces serve as a means to instantly share information with their creed members.
 Spiritualist Ethos', 'ethic_spiritualist', 11);
@@ -109372,6 +109468,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('cyber_creed_research_2', 14, 'Holy Covenant', 'Holy Covenant', 'Being a member of a Holy Covenant will please the .', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"exists","value":"owner.federation"},{"leaf":"host_has_dlc","value":"Federations"}]}', '{"leaf":"owner.federation","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 15, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 16, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 17, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('cyber_creed_research_2', 18, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('manifesti', 'Manifesti Faction', 'Manifesti Factions hold to unusual and diverse goals, desiring freedom of expression and non-discrimination within reformed social structures.
 Egalitarian Ethos', 'ethic_egalitarian', 12);
@@ -109501,6 +109609,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('fire_cult', 9, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 10, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 11, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 12, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('fire_cult', 13, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('supremacist', 'Supremacist Faction', 'Supremacist Factions wish for their Empire''s founding species to dominate. They push for policies that benefit their own species and disadvantage others.
 Xenophobe & Militarist Ethos', 'ethic_xenophobe', 16);
@@ -109720,6 +109840,18 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('traditionalist', 19, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_traditionalist"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 20, 'Hallowed World', 'Hallowed World', 'Consecrating a celestial body within our borders will please the .', '5.0', '-0.001', '{"leaf":"has_ascension_perk","value":"ap_consecrated_worlds"}', '{"leaf":"any_planet_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 21, 'Consecration Revoked', 'Consecration Revoked', 'We stripped the sanctity from a consecrated world. The will not forget it soon.', '0.001', '-10.0', '{"leaf":"has_country_flag","value":"consecration_revoked"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_revoked"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 22, 'Holy Ground Defiled', 'Holy Ground Defiled', 'One of our consecrated worlds was destroyed by another power. The demands that it never happen again.', '0.001', '-25.0', '{"leaf":"has_country_flag","value":"consecration_desecrated"}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('traditionalist', 23, 'Defilement Remembered', 'Defilement Remembered', 'The still grieves for a lost consecrated world.', '0.001', '-10.0', '{"op":"and","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"},{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated"}]}]}', '{"op":"not","args":[{"leaf":"has_country_flag","value":"consecration_desecrated_lingering"}]}');
 INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
                VALUES ('xenoist', 'Xenoist Faction', 'Xenoist Factions champion alien life and culture. They enjoy diverse populations and interactions with other species. They oppose species-wide Slavery and Purges.
 Xenophile & Egalitarian Ethos', 'ethic_xenophile', 20);
@@ -109801,6 +109933,657 @@ INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
 INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
                    description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
                    VALUES ('xenoist', 25, 'Faction Pleased', 'Faction Pleased', 'The is pleased with a Resolution we recently proposed and passed in the .', '-20.0', '-0.001', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_xenoist"}', '{"leaf":"has_country_flag","value":"galcom_resolution_passed_pro_xenoist"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_xenophile', NULL, NULL, 'ethic_xenophile', 21);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_xenophile', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_materialist', NULL, NULL, 'ethic_materialist', 22);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_materialist', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_spiritualist', NULL, NULL, 'ethic_spiritualist', 23);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_spiritualist', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_pacifist', NULL, NULL, 'ethic_pacifist', 24);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_pacifist', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_militarist', NULL, NULL, 'ethic_militarist', 25);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_militarist', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_egalitarian', NULL, NULL, 'ethic_egalitarian', 26);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_egalitarian', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_masquerade_authoritarian', NULL, NULL, 'ethic_authoritarian', 27);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 0, 'The First Mask', 'The First Mask', 'Have a seat on the Galactic Council.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"is_part_of_galactic_council","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 1, 'The Second Mask', 'The Second Mask', 'Become Custodian of the Galactic Council.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"}]}]}', '{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 2, 'The Final Mask', 'The Final Mask', 'Become Galactic Emperor.', '20.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_council_established","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_part_of_galactic_council","value":"yes"},{"op":"or","args":[{"leaf":"is_galactic_custodian","value":"yes"},{"leaf":"is_galactic_emperor","value":"yes"}]}]}]}', '{"leaf":"is_galactic_emperor","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 3, 'Favors for Favors', 'Favors for Favors', 'Be owed 2 or more Favors from another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 4, 'Laws of the Void', 'Laws of the Void', 'Passed a resolution in the Galactic Council within the last 5 years.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_passed_resolution","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 5, 'Political Actor', 'Political Actor', 'Have an Official assigned to the Galactic Community.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_galactic_community_emissary","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 6, 'Control the Narrative', 'Control the Narrative', 'Denounced another empire within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_galactic_community_formed","value":"yes"}]}', '{"leaf":"has_country_flag","value":"narrative_control"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 7, 'Setter of Prices', 'Setter of Prices', 'Be the host of the Galactic Market.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Federations"},{"leaf":"host_has_dlc","value":"Megacorp"},{"leaf":"is_galactic_community_formed","value":"yes"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"},{"leaf":"is_nomadic","value":"no"}]}]}', '{"leaf":"is_market_leader","value":"yes"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_masquerade_authoritarian', 8, 'United in Purpose', 'United in Purpose', 'Called upon Favors to pass or fail a Galactic Council resolution within the last 10 years.', '5.0', '-0.001', '{"op":"and","args":[{"leaf":"is_galactic_community_formed","value":"yes"},{"leaf":"num_communications","cmp":">=","value":"value:get_num_empires_percent|PERC|0.5|"}]}', '{"leaf":"has_country_flag","value":"united_in_purpose"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_xenophobe', NULL, NULL, 'ethic_xenophobe', 28);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_xenophobe', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_materialist', NULL, NULL, 'ethic_materialist', 29);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_materialist', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_spiritualist', NULL, NULL, 'ethic_spiritualist', 30);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_spiritualist', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_pacifist', NULL, NULL, 'ethic_pacifist', 31);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_pacifist', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_militarist', NULL, NULL, 'ethic_militarist', 32);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_militarist', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_authoritarian', NULL, NULL, 'ethic_authoritarian', 33);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_authoritarian', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_curtain_egalitarian', NULL, NULL, 'ethic_egalitarian', 34);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 0, 'Reading the Room', 'Reading the Room', 'Have 60 or more Intel on another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 1, 'Gauging the Atmosphere', 'Gauging the Atmosphere', 'Have 60 or more Intel on 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 2, 'Knowing One''s Audience', 'Knowing One''s Audience', 'Have 60 or more Intel on 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 3, 'Behind the Curtain', 'Behind the Curtain', 'Successfully completed an Operation within the last 5 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"has_country_flag","value":"behind_the_curtain"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 4, 'Ears to the Wall', 'Ears to the Wall', 'Have 5 or more systems owned by other empires within sensor range.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 5, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more systems inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"no"}', '{"leaf":"any_system_within_border","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 6, 'Smoke and Mirrors', 'Smoke and Mirrors', 'Own 1 or more waystations inside of a Nebula.', '5.0', '-0.001', '{"leaf":"is_nomadic","value":"yes"}', '{"leaf":"any_owned_nonprimary_starbase","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 7, 'Keys to the Lock', 'Keys to the Lock', 'Possess 3 or more Codebreaking.', '5.0', '-5.0', NULL, '{"leaf":"check_modifier_value","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 8, 'In the Shadows', 'In the Shadows', 'Control a cloaked ship inside of another empire''s territory.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"host_has_dlc","value":"First Contact Story Pack"},{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"has_technology","value":"tech_cloaking_1"}]}]}', '{"leaf":"any_controlled_ship","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 9, 'All Seeing Eye', 'All Seeing Eye', 'Own a Sentry Array.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"has_technology","value":"tech_mega_engineering"},{"leaf":"is_nomadic","value":"no"}]}', '{"leaf":"has_country_flag","value":"built_sentry_array"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_curtain_egalitarian', 10, 'In Plain Sight', 'In Plain Sight', 'Own a Deep Space Black Site.', '5.0', '-5.0', NULL, '{"op":"or","args":[{"leaf":"any_owned_starbase","value":"scope"},{"leaf":"any_owned_fleet","value":"scope"}]}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_xenophile', NULL, NULL, 'ethic_xenophile', 35);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophile', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_xenophobe', NULL, NULL, 'ethic_xenophobe', 36);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_xenophobe', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_materialist', NULL, NULL, 'ethic_materialist', 37);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_materialist', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_pacifist', NULL, NULL, 'ethic_pacifist', 38);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_pacifist', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_militarist', NULL, NULL, 'ethic_militarist', 39);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_militarist', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_authoritarian', NULL, NULL, 'ethic_authoritarian', 40);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_authoritarian', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
+INSERT INTO pop_faction_type (key, name, description, guiding_ethic, sort_order)
+               VALUES ('the_grand_dance_egalitarian', NULL, NULL, 'ethic_egalitarian', 41);
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 0, 'Promenade', 'Promenade', 'Have Positive or better relations with another empire.', '5.0', '-5.0', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"1"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"any_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 1, 'Careful Footwork', 'Careful Footwork', 'Have Positive or better relations with 2 other empires.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 2, 'The Grand Procession', 'The Grand Procession', 'Have Positive or better relations with 3 other empires.', '15.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"3"},{"leaf":"count_playable_country","value":"scope"}]}', '{"leaf":"count_playable_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 3, 'Playing Both Sides', 'Playing Both Sides', 'Provoked a Proxy War within the last 10 years.', '10.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"playing_both_sides_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 4, 'All Seeing Eye', 'All Seeing Eye', 'Have an Active Sensor Link with another empire.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"1"}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 5, 'An Innocent Prank', 'An Innocent Prank', 'Executed the Spark Diplomatic Incident Operation within the last 5 years.', '5.0', '-0.001', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"has_country_flag","value":"innocent_prank_demand"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 6, 'Whispers in the Dark', 'Whispers in the Dark', 'Have 2 or more Envoys harming or improving foreign relations.', '5.0', '-5.0', '{"leaf":"num_communications","cmp":">=","value":"2"}', '{"leaf":"count_envoy","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 7, 'Shadow Puppetry', 'Shadow Puppetry', 'Have a pledge of Secret Fealty with another empire.', '10.0', '-0.001', '{"op":"and","args":[{"leaf":"num_communications","cmp":">=","value":"2"},{"leaf":"has_active_tradition","value":"tr_diplomacy_diplomatic_networking"}]}', '{"leaf":"any_country","value":"scope"}');
+INSERT INTO faction_demand (faction_key, sort_order, title, unfulfilled_title,
+                   description, fulfilled_effect, unfulfilled_effect, potential_json, trigger_json)
+                   VALUES ('the_grand_dance_egalitarian', 8, 'The Right Choice', 'The Right Choice', 'Influenced the election of a ruler within the last 10 years.', '5.0', '-5.0', '{"op":"not","args":[{"leaf":"has_election_type","value":"none"}]}', '{"leaf":"has_country_flag","value":"right_choice_demand"}');
 INSERT INTO ethic_attraction (ethic_key, sort_order, kind, description, op, factor,
                    factor_text, per_json, per_value, trigger_json)
                    VALUES ('ethic_authoritarian', 0, 'tag', '+ Empire has Authoritarian Governing Ethics', NULL, NULL, NULL, NULL, NULL, '{"leaf":"is_authoritarian","value":"yes"}');

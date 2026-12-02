@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.30+4.5.4] - 2026-12-02
+
+The code of 0.1.30 for Stellaris 4.5 (branch `maint/4.5`); its dump still comes from 4.5.4, now
+from the `stellaris-upstream` snapshot `game-v4.5.4` instead of a Steam rollback. 0.1.30's 4.6.1
+changes do not apply to 4.5; its two fixes do:
+
+### Fixed
+
+- `pop_faction_type` gains 4.5's 21 secret societies (The Curtain, The Grand Dance, The Masquerade,
+  one type per ethic), which `00_secret_societies.txt` defines through top-level inline scripts.
+- `faction_demand` follows nested and short-form inline scripts: 247 demands more on 4.5.4
+  (303 → 550), the secret societies' among them. Nothing else in the dump changed.
+
+## [0.1.30] - 2026-12-01
+
+### Changed
+
+- Game data for 4.6.1 "Corona Borealis" (the dump's `game_version` is `v4.6.1 (25d2)`): Deep Sleep
+  (its decision, the Cryo-Pods' energy cost to clear), Shroud attunement for the Willpower civics,
+  the knight's stability, Laterality's specialist output, a bio-ship cost for the Galactic Halls,
+  leader recruitment weight on species traits (`leader_species_weight_mult`).
+- `technology_unlock`: 4.6.1 names the bio component sets after the regular ones, so a bio drive
+  reads "FTL Components" like the regular drive instead of "Imprinted Breach Point Memories", and
+  the bio sensors are left out, their "Sensors" being part of the tech's own "Gravitic Sensors"
+  line. Whether the game's research card shows them this way is not checked yet.
+
+### Fixed
+
+- `faction_demand` had lost demands since 4.6.0. The nine ethic factions now take theirs from
+  `pop_faction_types/demands/<faction>`, which pulls in the shared ruler, council and Stately
+  Acclaim demands and the Galactic Community outraged/pleased ones. Those nested scripts are now
+  followed, as is the short form `inline_script = …/custodian`. Each ethic faction gains its 7
+  shared demands, Traditionalists their 4 Consecration ones; Manifesti, the Cybernetic Creeds and
+  the Fire Cult gain their Custodian ones (the Creeds and the Cult also Consecration).
+- `pop_faction_type` had never held the 21 secret societies (The Curtain, The Grand Dance, The
+  Masquerade, one type per ethic, e.g. `the_curtain_xenophobe`): `00_secret_societies.txt` defines
+  them through top-level inline scripts, which are now expanded. Their name and description come
+  from `swappable_data`'s default. 413 demands with them.
+
 ## [0.1.29+4.5.4] - 2026-11-29
 
 The code of 0.1.29 for Stellaris 4.5 (branch `maint/4.5`), for the empire dashboard's 4.5 line: its
