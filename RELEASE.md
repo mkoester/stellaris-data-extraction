@@ -22,6 +22,9 @@ Two things depend on a release here: the planner's deployment builds its DB from
 
 ## Maintenance line (an older game version)
 
+The current extractor already reads 4.5.4 right (2026-12-02); whether the lines merge is open:
+the dashboard's `docs/one-build-for-all-game-versions.md`.
+
 The empire dashboard's line for an older game (`maint/<game X.Y>` there) bundles an extractor tag
 whose dump is that game's. Branch **`maint/<game X.Y>`** here, cut from a release tag: `maint/4.5`
 from v0.1.29 (2026-11-29). On it `RELEASE_BRANCH` in `extractor/steam.py` names Steam's rollback
