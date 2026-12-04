@@ -150,6 +150,10 @@ shrinks, or a column that turns NULL, is a format change to read, not a game cha
 beta's extraction changed and which of it is the game, not the code. 4.6.1's bio
 `technology_unlock` rows, already judged there a game change, were taken for an extractor bug and
 "fixed" with a patch that changed nothing (2026-12-01).
+**To tell the game from the code, run the same code on both versions**: `../stellaris-upstream/snapshot.py
+export <previous game tag> $TMPDIR/old` gives the old game as an install; extract it and the new
+one, then compare. Against the committed dump, every code change since that dump shows up too
+(2026-12-04, 4.6.2 beta: this way `authority_requirement`'s 9 lost rows were plainly a reader gap).
 **Load both dumps into fresh databases** — never compare against `sqlite/stellaris.sqlite`: a run
 drops and recreates only the tables `schema.py` names, so the local file keeps tables since removed
 (2026-11-01: a `tech_tier` no dump has had, which read as a new table). **The SQL string an
