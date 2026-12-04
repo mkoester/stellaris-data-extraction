@@ -13,7 +13,7 @@ Two things depend on a release here: the planner's deployment builds its DB from
    dashboard's release workflow runs it again on the tag it bundles. **It catches schema drift
    only** (tables differing from `schema.py`, and the branch): a code change that alters values
    but no table — v0.1.10's localisation fix — passes with a stale dump. So also regenerate into
-   `$TMPDIR` and `cmp` it with `sql/stellaris.sql` (identical for v0.1.10, 2026-11-01). In `CHANGELOG.md`, turn `Unreleased` into `## [X.Y.Z] - <date>` (own commit),
+   `$TMPDIR` and `cmp` it with `sql/stellaris.sql` (identical for v0.1.10, 2026-11-01; with the public build installed through a beta branch, only `meta`'s `steam_branch` line may differ, v0.1.30 on `stellaris_test`, 2026-12-01). In `CHANGELOG.md`, turn `Unreleased` into `## [X.Y.Z] - <date>` (own commit),
    first writing what is missing from `git log vX.Y.Z-1..develop` (0.1.20 had no `Unreleased`).
 2. `git checkout main && git merge --no-ff develop -m "Release vX.Y.Z (merge develop)"`, then
    `git tag vX.Y.Z`.
@@ -21,6 +21,9 @@ Two things depend on a release here: the planner's deployment builds its DB from
 4. Publish (by hand): `git push origin main develop --tags`.
 
 ## Maintenance line (an older game version)
+
+The current extractor already reads 4.5.4 right (2026-12-02); whether the lines merge is open:
+the dashboard's `docs/one-build-for-all-game-versions.md`.
 
 The empire dashboard's line for an older game (`maint/<game X.Y>` there) bundles an extractor tag
 whose dump is that game's. Branch **`maint/<game X.Y>`** here, cut from a release tag: `maint/4.5`
@@ -30,14 +33,17 @@ instead of `public`; `__version__` is the release's plus the game, `0.1.29+4.5.4
 `v0.1.29+4.5.4`. Nothing flows back; newer code comes over by `git merge` of a release tag, keeping
 the line's `steam.py`, `__version__` and `CHANGELOG.md` heading.
 
-1. Roll the game back in Steam (Properties → Betas → `4.5.4`); `python3 -m extractor.steam <game
-dir>` prints the branch.
+1. Take the game from `../stellaris-upstream` instead of rolling Steam back:
+   `../stellaris-upstream/snapshot.py export game-v4.5.4 "$TMPDIR/g454"`, then use
+   `$TMPDIR/g454/steamapps/common/Stellaris` as the game dir below (its manifest says `4.5.4`;
+   `python3 -m extractor.steam <game dir>` prints it). A tag without `steamapps/` predates this
+   and needs one rollback (Properties → Betas → `4.5.4`) and `snapshot.py game`.
 2. Extract that game into `$TMPDIR` with this code and with the line's previous tag, and compare
    the SQLite files table by table (tables, columns, rows, non-empty values per column): a change
    must be a gain. 0.1.29 against 0.1.24 on 4.5.4: 24 tables more, none fewer, the 4.6 ones empty.
 3. Regenerate `sql/stellaris.sql` (`AGENTS.md`), `scripts/release-check`, changelog heading
    `## [X.Y.Z+<game>]`, then `git tag vX.Y.Z+<game>` and push the branch and the tag by hand.
-4. Switch the game back to public (Betas → None).
+4. Only after a rollback: switch the game back to public (Betas → None).
 
 ## Beta build (a game's open beta)
 

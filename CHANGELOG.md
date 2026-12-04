@@ -4,6 +4,48 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `diplomacy_upkeep`: what each pact, rivalry and envoy task costs or gives a month, with the
+  condition under which it is free (`common/diplomacy_economy`).
+- `game_rule`: the game rules and the triggers each refers to, so the planner can tell when a
+  rule it explains changes (a nomad's right to dig in a research partner's space).
+- `diplomatic_action.description`, and the defines for a research agreement's research speed and
+  a commercial pact's trade share.
+
+### Fixed
+
+- `diplomatic_action.name` was empty for 70 of 72 actions: it now reads the game's
+  `ACTION_<KEY>_TITLE`. The association actions are named in `action_timer` too.
+
+## [0.1.30] - 2026-12-01
+
+### Changed
+
+- Game data for 4.6.1 "Corona Borealis" (the dump's `game_version` is `v4.6.1 (25d2)`): Deep Sleep
+  (its decision, the Cryo-Pods' energy cost to clear), Shroud attunement for the Willpower civics,
+  the knight's stability, Laterality's specialist output, a bio-ship cost for the Galactic Halls,
+  leader recruitment weight on species traits (`leader_species_weight_mult`).
+- `technology_unlock`: 4.6.1 names the bio component sets after the regular ones, so a bio drive
+  reads "FTL Components" like the regular drive instead of "Imprinted Breach Point Memories", and
+  the bio sensors are left out, their "Sensors" being part of the tech's own "Gravitic Sensors"
+  line. Whether the game's research card shows them this way is not checked yet.
+
+### Fixed
+
+- `faction_demand` had lost demands since 4.6.0. The nine ethic factions now take theirs from
+  `pop_faction_types/demands/<faction>`, which pulls in the shared ruler, council and Stately
+  Acclaim demands and the Galactic Community outraged/pleased ones. Those nested scripts are now
+  followed, as is the short form `inline_script = …/custodian`. Each ethic faction gains its 7
+  shared demands, Traditionalists their 4 Consecration ones; Manifesti, the Cybernetic Creeds and
+  the Fire Cult gain their Custodian ones (the Creeds and the Cult also Consecration).
+- `pop_faction_type` had never held the 21 secret societies (The Curtain, The Grand Dance, The
+  Masquerade, one type per ethic, e.g. `the_curtain_xenophobe`): `00_secret_societies.txt` defines
+  them through top-level inline scripts, which are now expanded. Their name and description come
+  from `swappable_data`'s default. 413 demands with them.
+
 ## [0.1.29] - 2026-11-29
 
 ### Added

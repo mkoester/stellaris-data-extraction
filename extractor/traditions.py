@@ -87,6 +87,8 @@ DEFINE_KEYS += tuple(f'{pact}_ACCEPTANCE_{term}'
                      for pact in ('RESEARCH_AGREEMENT', 'COMMERCIAL_PACT')
                      for term in ('OPINION_FACTOR', 'ATTITUDE_ALLIANCE', 'ATTITUDE_COEXIST',
                                   'OTHER_ATTITUDE', 'NUM_PACTS', 'DISTANCE_MULT'))
+# … what the two pacts give: research speed on the partner's techs, a share of its trade
+DEFINE_KEYS += ('RESEARCH_AGREEMENT_SPEED_MULT', 'COMMERCIAL_PACTS_INCOME_PERCENTAGE')
 DEFINE_KEYS += tuple(f'RESEARCH_AGREEMENT_ACCEPTANCE_{t}'
                      for t in ('GIVEN_TECHS', 'TAKEN_TECHS', 'TECHS_MIN', 'TECHS_MAX'))
 DEFINE_KEYS += tuple(f'COMMERCIAL_PACT_ACCEPTANCE_{t}'
