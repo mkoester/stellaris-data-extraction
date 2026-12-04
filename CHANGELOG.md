@@ -19,6 +19,10 @@ All notable changes to this project are documented here. The format follows
 
 - `diplomatic_action.name` was empty for 70 of 72 actions: it now reads the game's
   `ACTION_<KEY>_TITLE`. The association actions are named in `action_timer` too.
+- `authority_requirement` keeps the egalitarian bans of oligarchic, dictatorial, imperial and
+  corporate on 4.6.2, which moved them into an `OR` that the tenet Expanding the Dialectic opens
+  (with Shared Burdens or Worker Cooperative). On the 4.6.2 beta 9 of 24 rows were lost; the rules
+  read are those at empire creation, when no empire has the tenet.
 
 ## [0.1.30] - 2026-12-01
 
