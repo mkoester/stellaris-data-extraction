@@ -3,7 +3,7 @@
 import unittest
 
 from extractor.clausewitz import IfBlock
-from extractor.government import (_civic_requirements, _ethic_axis, _ethic_entries,
+from extractor.government import (_authority_requirements, _civic_requirements, _ethic_axis, _ethic_entries,
                                   _find_blocked_ethics, _granted_traits, ascension_restrictions,
                                   election_type, playable_dlc)
 from extractor.traits import _trait_requirements
@@ -252,3 +252,31 @@ class TestLeaderTraitsNeeded(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestAuthorityRequirements(unittest.TestCase):
+    # shaped like auth_dictatorial's `possible` in 4.6.2's common/governments/authorities
+    TENET = {'country_trigger': {'has_active_tenet': 'tenet_expanding_the_dialectic'}}
+
+    def possible(self, *branches):
+        return {'possible': {'ethics': {'NOT': {'value': 'ethic_gestalt_consciousness'}},
+                             'OR': {'AND': list(branches)}}}
+
+    def test_creation_branch_of_a_tenet_or(self):
+        ban = {'ethics': {'NOR': {'value': ['ethic_egalitarian', 'ethic_fanatic_egalitarian']}}}
+        rows = _authority_requirements(self.possible(
+            {**self.TENET, 'civics': {'value': 'civic_shared_burden'}},
+            {**self.TENET, 'civics': {'value': 'civic_worker_coop'}}, ban))
+        self.assertEqual(rows, [('ethic', 'forbid', 'ethic_gestalt_consciousness', 0),
+                                ('ethic', 'forbid', 'ethic_egalitarian', 0),
+                                ('ethic', 'forbid', 'ethic_fanatic_egalitarian', 0)])
+
+    def test_or_without_a_single_creation_branch_is_skipped(self):
+        a = {'ethics': {'value': 'ethic_egalitarian'}}
+        b = {'ethics': {'value': 'ethic_xenophile'}}
+        rows = _authority_requirements(self.possible(a, b))
+        self.assertEqual(rows, [('ethic', 'forbid', 'ethic_gestalt_consciousness', 0)])
+
+    def test_plain_block(self):
+        rows = _authority_requirements({'possible': {'ethics': {'value': 'ethic_gestalt_consciousness'}}})
+        self.assertEqual(rows, [('ethic', 'require', 'ethic_gestalt_consciousness', 0)])
