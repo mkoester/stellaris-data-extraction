@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `diplomacy_upkeep`: what each pact, rivalry and envoy task costs or gives a month, with the
+  condition under which it is free (`common/diplomacy_economy`).
+- `game_rule`: the game rules and the triggers each refers to, so the planner can tell when a
+  rule it explains changes (a nomad's right to dig in a research partner's space).
+- `diplomatic_action.description`, and the defines for a research agreement's research speed and
+  a commercial pact's trade share.
+
+### Fixed
+
+- `diplomatic_action.name` was empty for 70 of 72 actions: it now reads the game's
+  `ACTION_<KEY>_TITLE`. The association actions are named in `action_timer` too.
+
 ## [0.1.30] - 2026-12-01
 
 ### Changed

@@ -4,8 +4,9 @@ import unittest
 
 from extractor.clausewitz import Parser, tokenize
 from extractor.diplomacy import ai_weight_model
-from extractor.federations import (FEDERATION_LEAVES, enact_cohesion, flag, law_types, level_perks,
-                                   never_available, perk_effect_keys)
+from extractor.federations import (FEDERATION_LEAVES, action_desc_keys, action_title_keys,
+                                   block_keys, economy_rows, enact_cohesion, free_cases, scoped_text, flag, law_types,
+                                   level_perks, never_available, perk_effect_keys)
 from extractor.traditions import unlock_keys
 from extractor.triggers import ai_trigger, normalize_trigger
 
@@ -131,3 +132,53 @@ class TestLawHelpers(unittest.TestCase):
         b = block('ai_acceptance = { modifier = { subtract = value:x is_x = yes } }')
         m = ai_weight_model(b, {}, ai_trigger, None, 'ai_acceptance')
         self.assertIsNone(m['modifiers'][0]['add'])
+
+
+class TestDiplomacyHelpers(unittest.TestCase):
+    def test_action_loc_keys(self):
+        self.assertEqual(action_title_keys('action_insult'), ['ACTION_INSULT_TITLE', 'action_insult'])
+        self.assertEqual(action_title_keys('action_offer_federation_association_status'),
+                         ['ACTION_OFFER_FEDERATION_ASSOCIATION_STATUS_TITLE',
+                          'ACTION_OFFER_FEDERATION_ASSOCIATION_TITLE',
+                          'action_offer_federation_association_status'])
+        self.assertEqual(action_desc_keys('action_embassy'),
+                         ['ACTION_EMBASSY_TYPE_DESC', 'ACTION_EMBASSY_DESC'])
+
+    def test_scoped_text(self):
+        loc = {'A': 'We will form a $P$ with the [Actor.GetName].', 'P': "['concept_x', Pact]"}
+        self.assertTrue(scoped_text('$A$', loc))
+        self.assertFalse(scoped_text('Form a $P$ with this Empire.', loc))
+
+    def test_economy_rows(self):
+        b = block('research_agreement = { trigger = { has_research_agreement = FROM } '
+                  'resources = { category = research_agreements upkeep = { influence = @x } } } '
+                  'rivalry = { trigger = { has_rival = FROM } '
+                  'resources = { category = rivalries produces = { influence = 0.5 } cost = { energy = 9 } } } '
+                  'rivalry = { trigger = { has_rival = FROM } resources = { produces = { unity = 1 } } }')
+        rows = economy_rows('per_relation', b, {'@x': 0.25})
+        self.assertEqual([(k, c, kind, r, a) for k, _, c, kind, r, a in rows],
+                         [('research_agreement', 'research_agreements', 'upkeep', 'influence', 0.25),
+                          ('rivalry', 'rivalries', 'produces', 'influence', 0.5),
+                          ('rivalry', None, 'produces', 'unity', 1.0)])
+        self.assertEqual(rows[0][1], {'has_research_agreement': 'FROM'})
+
+    def test_free_cases(self):
+        t = block('has_research_agreement = FROM NOR = { AND = { has_federation = yes '
+                  'federation = { has_federation_perk = diplomacy_upkeep_1 } '
+                  'federation = { any_member = { is_same_value = FROM } } } '
+                  'has_free_research_pact_with = { TARGET = FROM } }')
+        self.assertEqual(free_cases(t), [[['has_federation_perk', 'diplomacy_upkeep_1']],
+                                         [['has_free_research_pact_with', None]]])
+        idx = {'has_free_research_pact_with': block(
+            'federation? = { any_member = { is_same_value = $TARGET$ } '
+            'OR = { has_federation_perk = p has_federation_law = l } }')}
+        self.assertEqual(free_cases(t, idx), [[['has_federation_perk', 'diplomacy_upkeep_1']],
+                                              [['has_federation_perk', 'p']],
+                                              [['has_federation_law', 'l']]])
+        self.assertEqual(free_cases(block('has_rival = FROM')), [])
+
+    def test_block_keys(self):
+        b = block('exists = this OR = { AND = { is_nomadic = yes has_research_agreement = from.x } '
+                  'from = { solar_system = { NOT = { exists = owner } } } }')
+        self.assertEqual(block_keys(b), ['AND', 'NOT', 'OR', 'exists', 'from',
+                                         'has_research_agreement', 'is_nomadic', 'solar_system'])

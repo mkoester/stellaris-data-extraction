@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import re
 from .clausewitz import Parser, parse_file, tokenize
+from .federations import action_title_keys
 from .localisation import _clean_loc
 from .situations import event_ids
 from .values import _as_blocks
@@ -216,7 +217,7 @@ def _insert(w: Writer, kind: str, key: str, name: str | None, rows) -> int:
 
 def _name(loc: dict[str, str], kind: str, key: str, data: dict) -> str | None:
     if kind == 'diplomatic_action':  # action_insult → ACTION_INSULT_TITLE "Insult"
-        return _text(loc, f'{key.upper()}_TITLE') or _text(loc, key)
+        return next(filter(None, (_text(loc, k) for k in action_title_keys(key))), None)
     if kind == 'federation_law':  # "Succession Term: 10 Years"
         m = _LAW_CATEGORY.search(str(data.get('allow')))
         cat = _text(loc, m.group(0)) if m else None
