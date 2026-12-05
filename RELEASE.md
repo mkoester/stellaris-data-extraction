@@ -9,6 +9,9 @@ Two things depend on a release here: the planner's deployment builds its DB from
 
 1. On `develop`, everything committed, `sql/stellaris.sql` regenerated if the extraction changed
    (`AGENTS.md`) — **from the public game**: the extractor refuses while a beta is installed.
+   With a beta installed, take the public game from `../stellaris-upstream` instead
+   (`snapshot.py export game-v<public> "$TMPDIR/g"`, its manifest says `public`): v0.1.31 was
+   released so on 2026-12-05 (4.6.2 beta installed; its dump regenerated there was byte-identical).
    `scripts/release-check` must pass (the dump matches the schema and is `public`'s); the
    dashboard's release workflow runs it again on the tag it bundles. **It catches schema drift
    only** (tables differing from `schema.py`, and the branch): a code change that alters values
