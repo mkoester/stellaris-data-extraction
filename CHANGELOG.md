@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.31] - 2026-12-05
+
 ### Added
 
 - `diplomacy_upkeep`: what each pact, rivalry and envoy task costs or gives a month, with the
