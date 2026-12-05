@@ -7,7 +7,7 @@ from .clausewitz import IfBlock, parse_file
 from .localisation import _clean_loc, join_texts
 from .modifiers import _write_modifier_label
 from .triggers import _scripted_trigger_index, _trigger_values, dlc_trigger_map, normalize_trigger
-from .values import _resolve_modifier_float, _to_list
+from .values import _as_blocks, _resolve_modifier_float, _to_list
 from .writer import Writer
 
 
@@ -474,15 +474,31 @@ def _authority_requirements(adef: dict) -> list[tuple[str, str, str, int]]:
     poss = adef.get('possible')
     if not isinstance(poss, dict):
         return rows
-    for raw_kind, kind in (('ethics', 'ethic'), ('species_archetype', 'archetype')):
-        for op, vals in _trigger_values(poss.get(raw_kind)):
-            gid = 0
-            if op == 'require_any':
-                group += 1
-                gid = group
-            for v in vals:
-                rows.append((kind, op, v, gid))
+    for block in [poss, *_creation_branches(poss)]:
+        for raw_kind, kind in (('ethics', 'ethic'), ('species_archetype', 'archetype')):
+            for op, vals in _trigger_values(block.get(raw_kind)):
+                gid = 0
+                if op == 'require_any':
+                    group += 1
+                    gid = group
+                for v in vals:
+                    rows.append((kind, op, v, gid))
     return rows
+
+
+def _creation_branches(block: dict) -> list[dict]:
+    """The branch of each `OR` in `block` that decides at empire creation: one whose other
+    branches all need a `country_trigger` (a game state, such as 4.6.2's tenet Expanding the
+    Dialectic, that no empire has when it is designed). 4.6.2 moved the egalitarian bans of
+    oligarchic, dictatorial, imperial and corporate into such an `OR`: the tenet plus Shared
+    Burdens or Worker Cooperative lifts them. An `OR` with no such single branch is skipped."""
+    out = []
+    for ob in _as_blocks(block.get('OR')):
+        branches = [b for b in _as_blocks(ob.get('AND')) if isinstance(b, dict)]
+        free = [b for b in branches if 'country_trigger' not in b]
+        if branches and len(free) == 1 and len(branches) > 1:
+            out.append(free[0])
+    return out
 
 
 def extract_authorities(data: dict, loc: dict[str, str],

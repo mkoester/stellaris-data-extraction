@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.31] - 2026-12-05
+
+### Added
+
+- `diplomacy_upkeep`: what each pact, rivalry and envoy task costs or gives a month, with the
+  condition under which it is free (`common/diplomacy_economy`).
+- `game_rule`: the game rules and the triggers each refers to, so the planner can tell when a
+  rule it explains changes (a nomad's right to dig in a research partner's space).
+- `diplomatic_action.description`, and the defines for a research agreement's research speed and
+  a commercial pact's trade share.
+
+### Fixed
+
+- `diplomatic_action.name` was empty for 70 of 72 actions: it now reads the game's
+  `ACTION_<KEY>_TITLE`. The association actions are named in `action_timer` too.
+- `authority_requirement` keeps the egalitarian bans of oligarchic, dictatorial, imperial and
+  corporate on 4.6.2, which moved them into an `OR` that the tenet Expanding the Dialectic opens
+  (with Shared Burdens or Worker Cooperative). On the 4.6.2 beta 9 of 24 rows were lost; the rules
+  read are those at empire creation, when no empire has the tenet.
+
 ## [0.1.30] - 2026-12-01
 
 ### Changed

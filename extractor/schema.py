@@ -2029,7 +2029,8 @@ CREATE TABLE federation_law (
 DROP TABLE IF EXISTS diplomatic_action;
 CREATE TABLE diplomatic_action (
     key                     TEXT PRIMARY KEY,   -- e.g. "action_invite_to_federation"
-    name                    TEXT,
+    name                    TEXT,               -- ACTION_<KEY>_TITLE, e.g. "Form Research Agreement"
+    description             TEXT,               -- ACTION_<KEY>_DESC, else _TYPE_DESC
     ai_acceptance_base      REAL,               -- AI_acceptance_base_value
     requires_alliance_vote  INTEGER,            -- 1/0, NULL when not set
     requires_unanimous_vote INTEGER,
@@ -2037,6 +2038,28 @@ CREATE TABLE diplomatic_action (
     possible_json           TEXT,
     ai_acceptance_json      TEXT,
     sort_order              INTEGER NOT NULL DEFAULT 0
+);
+-- What pacts, rivalries and the federation cost or give a month (`common/diplomacy_economy`):
+-- one row per resource; `trigger_json` says when it applies, `free_json` its free cases (the NOR's
+-- alternatives, each the [key, value] conditions it names, scopes flattened).
+DROP TABLE IF EXISTS diplomacy_upkeep;
+CREATE TABLE diplomacy_upkeep (
+    key           TEXT NOT NULL,   -- e.g. "research_agreement"
+    scope         TEXT NOT NULL,   -- "once" (per country) or "per_relation" (per partner)
+    category      TEXT,            -- the budget's economic category, e.g. "research_agreements"
+    kind          TEXT NOT NULL,   -- "upkeep" or "produces"
+    resource      TEXT NOT NULL,
+    amount        REAL NOT NULL,
+    trigger_json  TEXT,
+    free_json     TEXT,            -- [[["has_federation_perk", "diplomacy_upkeep_1"]], …]; NULL: never free
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+-- The engine's game rules (`common/game_rules`), by the triggers each refers to: the planner shows
+-- a hand-written note on a rule only while the rule still exists and still uses its trigger.
+DROP TABLE IF EXISTS game_rule;
+CREATE TABLE game_rule (
+    key        TEXT PRIMARY KEY,   -- e.g. "can_excavate_outside_borders"
+    uses_json  TEXT NOT NULL       -- every key used in it, sorted (["has_research_agreement", …])
 );
 -- Galactic Community resolutions by category and group (the dashboard names them; a
 -- resolution's effects are the static_modifier of the same key), and the names of subject

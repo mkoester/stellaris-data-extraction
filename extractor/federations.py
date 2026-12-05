@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import re
 import sys
 from .modifiers import _block_modifier_values, _write_modifier_label
 from .traditions import UNLOCK_LEAVES, _Ctx, _load, dumps, unlock_keys
@@ -76,6 +77,119 @@ def enact_cohesion(data: dict, variables: dict[str, float]) -> float | None:
 def flag(v) -> int | None:
     """A diplomatic action's `yes`/`no` setting → 1/0, absent → None."""
     return None if v is None else (1 if str(v) == 'yes' else 0)
+
+
+def _action_prefixes(key: str) -> list[str]:
+    """`action_offer_federation_association_status`'s texts drop the `_STATUS`."""
+    k = key.upper()
+    return list(dict.fromkeys([k, k.removesuffix('_STATUS')]))
+
+
+def action_title_keys(key: str) -> list[str]:
+    """A diplomatic action's name, first found: `action_insult` → `ACTION_INSULT_TITLE` ("Insult")."""
+    return [f'{p}_TITLE' for p in _action_prefixes(key)] + [key]
+
+
+def action_desc_keys(key: str) -> list[str]:
+    """Its description, first found: `ACTION_<KEY>_TYPE_DESC`, else `ACTION_<KEY>_DESC`."""
+    return [f'{p}_{s}' for p in _action_prefixes(key) for s in ('TYPE_DESC', 'DESC')]
+
+
+_LOC_REF = re.compile(r'\$([A-Za-z0-9_.]+)\$')
+_SCOPE_COMMAND = re.compile(r'\[[A-Za-z_]+\.')
+
+
+def scoped_text(raw: str, loc: dict[str, str]) -> bool:
+    """Whether a text, its $KEY$ refs expanded, names a scope (`[Actor.GetName]`): readable only
+    in game, where the scope fills it in."""
+    for _ in range(6):
+        if _SCOPE_COMMAND.search(raw):
+            return True
+        nxt = _LOC_REF.sub(lambda m: loc.get(m.group(1), ''), raw)
+        if nxt == raw:
+            return False
+        raw = nxt
+    return bool(_SCOPE_COMMAND.search(raw))
+
+
+def economy_rows(scope: str, entries: dict,
+                 variables: dict[str, float]) -> list[tuple[str, dict, str | None, str, str, float]]:
+    """A `common/diplomacy_economy` scope (`once`, `per_relation`) → (key, trigger, category,
+    kind, resource, amount) per resource, kind `upkeep` or `produces`; `cost` the game ignores."""
+    out = []
+    for key, e in ((k, b) for k, v in (entries or {}).items() for b in _as_blocks(v)):
+        trigger = e.get('trigger') if isinstance(e.get('trigger'), dict) else {}
+        for res in _as_blocks(e.get('resources')):
+            category = res.get('category') if isinstance(res.get('category'), str) else None
+            for kind in ('upkeep', 'produces'):
+                for b in _as_blocks(res.get(kind)):
+                    for r, v in b.items():
+                        amount = _resolve_var(v, variables)
+                        if isinstance(amount, (int, float)):
+                            out.append((key, trigger, category, kind, r, float(amount)))
+    return out
+
+
+# Scope glue in a free case: what it checks is the perk, law or flag beside it.
+_FREE_GLUE = ('has_federation', 'is_same_value', 'exists')
+_SCOPES = ('federation', 'owner', 'from', 'FROM', 'any_member', 'ruler', 'capital_scope')
+
+
+def free_cases(trigger: dict, scripted: dict[str, dict] | None = None) -> list[list[list]]:
+    """An upkeep trigger's free cases, its `NOR`'s alternatives, each as the [key, value]
+    conditions it names (value None for a block), scopes flattened, scripted triggers (`scripted`:
+    name → body) expanded and an `OR` split into cases: `AND = { has_federation = yes federation =
+    { has_federation_perk = diplomacy_upkeep_1 } … }` → [["has_federation_perk",
+    "diplomacy_upkeep_1"]]."""
+    scripted = scripted or {}
+
+    def all_of(b, depth=0) -> list[list[list]]:
+        out: list[list[list]] = [[]]
+        for blk in b if isinstance(b, list) else [b]:
+            if not isinstance(blk, dict):
+                continue
+            for k, x in blk.items():
+                for sub in x if isinstance(x, list) else [x]:
+                    alts = one(k, sub, depth)
+                    if alts is not None:
+                        out = [r + a for r in out for a in alts]
+        return out
+
+    def any_of(b, depth) -> list[list[list]]:
+        return [c for k, x in (b.items() if isinstance(b, dict) else [])
+                for sub in (x if isinstance(x, list) else [x])
+                for c in (one(k, sub, depth) or [])]
+
+    def one(k: str, v, depth) -> list[list[list]] | None:
+        base = k.rstrip('?')
+        if base in _FREE_GLUE:
+            return None
+        if base == 'OR':
+            return any_of(v, depth)
+        if base == 'AND' or base in _SCOPES:
+            return all_of(v, depth)
+        if base in scripted and depth < 4:
+            return all_of(scripted[base], depth + 1)
+        return [[[base, str(v) if isinstance(v, (str, int, float)) else None]]]
+
+    return [c for nor in _as_blocks((trigger or {}).get('NOR'))
+            for c in any_of(nor, 0) if c]
+
+
+def block_keys(block) -> list[str]:
+    """Every key used anywhere in a block, sorted: which triggers a game rule refers to."""
+    seen: set[str] = set()
+
+    def walk(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                seen.add(k)
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(block)
+    return sorted(k for k in seen if not k.startswith('@'))
 
 
 # ── Extraction ────────────────────────────────────────────────────────────────
@@ -195,15 +309,34 @@ def extract_federations(install_dir: Path, loc: dict[str, str], scripted_vars: d
     for order, (akey, (data, avars, _)) in enumerate(actions.items()):
         base = data.get('AI_acceptance_base_value')
         w.execute(
-            """INSERT INTO diplomatic_action (key, name, ai_acceptance_base, requires_alliance_vote,
-               requires_unanimous_vote, requires_actor_federation_leader, possible_json,
-               ai_acceptance_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (akey, ctx.text(akey), _resolve_var(base, avars) if base is not None else None,
+            """INSERT INTO diplomatic_action (key, name, description, ai_acceptance_base,
+               requires_alliance_vote, requires_unanimous_vote, requires_actor_federation_leader,
+               possible_json, ai_acceptance_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (akey, next(filter(None, map(ctx.text, action_title_keys(akey))), None),
+             next(filter(None, (ctx.text(k, True, avars) for k in action_desc_keys(akey)
+                                if k in loc and not scoped_text(loc[k], loc))), None),
+             _resolve_var(base, avars) if base is not None else None,
              flag(data.get('requires_alliance_vote')), flag(data.get('requires_unanimous_vote')),
              flag(data.get('requires_actor_federation_leader')),
              dumps(ai_trig(data.get('possible'), avars)),
              weights(data, avars, 'ai_acceptance'), order))
 
+    # --- what pacts and rivalries cost or give a month (`common/diplomacy_economy`) ---
+    n_upkeep = 0
+    for scope, (data, evars, _) in _load(common / 'diplomacy_economy', scripted_vars).items():
+        for key, trigger, category, kind, res, amount in economy_rows(scope, data, evars):
+            free = free_cases(trigger, idx)
+            w.execute("INSERT INTO diplomacy_upkeep (key, scope, category, kind, resource, amount, trigger_json, free_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                      (key, scope, category, kind, res, amount, dumps(ctx.trig(trigger, evars)), json.dumps(free) if free else None, n_upkeep))
+            n_upkeep += 1
+
+    # --- game rules: which triggers each refers to (the planner cites them) ---
+    rules = _load(common / 'game_rules', scripted_vars)
+    for rkey, (data, _, _) in rules.items():
+        w.execute("INSERT INTO game_rule (key, uses_json) VALUES (?, ?)",
+                  (rkey, json.dumps(block_keys(data))))
+
     print(f"  {n_types} federation types, {len(used_perks)} perks, {len(cats)} law categories, "
-          f"{n_laws} laws, {len(actions)} diplomatic actions", file=progress)
+          f"{n_laws} laws, {len(actions)} diplomatic actions, {n_upkeep} diplomacy upkeeps, "
+          f"{len(rules)} game rules", file=progress)
     w.commit()
