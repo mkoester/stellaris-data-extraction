@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Texts that name a pop category with a scope command (`[pop_cat_worker.GetNamePlural]`, 4.6's
+  `$WORKERS_NO_ICON$`) lost the name: "Job Efficiency for" (Egalitarian's, Authoritarian's) now
+  reads "Job Efficiency for Specialists" / "… Workers", and ~400 modifier labels, tooltips and
+  descriptions get back their "Workers", "Elites", "Menial Drones" and so on.
+
 ## [0.1.31] - 2026-12-05
 
 ### Added

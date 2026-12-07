@@ -6266,7 +6266,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_syncretic_proles', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_organic', 'food', '-1.0', 0);
@@ -6376,17 +6376,17 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_necrophage', 'pop_cat_ruler_bonus_workforce_mult', '0.05', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_necrophage', 'pop_cat_specialist_bonus_workforce_mult', '0.05', 9);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_necrophage', 'pop_cat_worker_bonus_workforce_mult', '-0.1', 10);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_clone_soldier_infertile', 'leader_species_weight_mult', '0.05', 0);
@@ -6441,12 +6441,12 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_clone_soldier_infertile_full_potential', 'pop_cat_ruler_bonus_workforce_mult', '0.4', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_clone_soldier_infertile_full_potential', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.25', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_clone_soldier_infertile_full_potential', 'planet_pops_organics_food_upkeep_mult', '0.3', 5);
@@ -6541,12 +6541,12 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_shroud_forged', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_shroud_forged', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_shroud_forged', 'shroud_forged_consumer_goods_upkeep', '0.5', 2);
@@ -6744,7 +6744,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_presapient_natural_intellectuals', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_presapient_proles', 'army_damage_mult', '0.1', 0);
@@ -6754,7 +6754,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_presapient_proles', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_presapient_proles', 'researcher_jobs_bonus_workforce_mult', '-0.15', 2);
@@ -7880,7 +7880,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_very_strong', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_very_strong', 'soldier_jobs_bonus_workforce_mult', '0.15', 2);
@@ -7895,7 +7895,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_strong', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_strong', 'soldier_jobs_bonus_workforce_mult', '0.1', 2);
@@ -7910,7 +7910,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_weak', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_weak', 'soldier_jobs_bonus_workforce_mult', '-0.1', 2);
@@ -8000,7 +8000,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_decadent', 'pop_cat_worker_happiness', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_decadent', 'pop_slave_happiness', '-0.1', 1);
@@ -8300,7 +8300,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_zombie', 'civilian_and_maintenance_drone_cat_bonus_workforce_mult', '-0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Maintenance Drones', 1);
+           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for Civilians & Maintenance Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_zombie', 'planet_pops_upkeep_mult', '-1.0', 2);
@@ -9181,7 +9181,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_decadent', 'pop_cat_worker_happiness', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_decadent', 'pop_slave_happiness', '-0.1', 1);
@@ -9231,7 +9231,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_delicate_frames', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_delicate_frames', 'soldier_jobs_bonus_workforce_mult', '-0.15', 2);
@@ -9361,7 +9361,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_suppressed', 'civilian_and_maintenance_drone_cat_bonus_workforce_mult', '-0.85', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Maintenance Drones', 1);
+           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for Civilians & Maintenance Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_shielded_components', 'pop_environment_tolerance', '0.3', 0);
@@ -9481,7 +9481,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_exotic_fuel_consumption', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_exotic_fuel_consumption', 'exotic_gases', '-0.05', 1);
@@ -9501,7 +9501,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_volatile_mote_reactor', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_robot_volatile_mote_reactor', 'volatile_motes', '-0.05', 1);
@@ -10009,7 +10009,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_nerve_stapled', 'civilian_and_maintenance_drone_cat_bonus_workforce_mult', '-0.9', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Maintenance Drones', 1);
+           VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for Civilians & Maintenance Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_fertile', 'logistic_growth_mult', '0.2', 0);
@@ -10585,7 +10585,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_juiced_power', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_juiced_power', 'soldier_jobs_bonus_workforce_mult', '0.15', 4);
@@ -11499,7 +11499,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_delicate_frames', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_delicate_frames', 'soldier_jobs_bonus_workforce_mult', '-0.15', 2);
@@ -11664,7 +11664,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_creed_of_labor', 'pop_cat_worker_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_creed_of_labor', 'bureaucrat_jobs_bonus_workforce_mult', '0.1', 2);
@@ -11704,7 +11704,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_ritualistic_implants', 'pop_cat_worker_bonus_workforce_mult', '0.05', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cyborg_ritualistic_implants', 'army_damage_mult', '0.05', 7);
@@ -12678,7 +12678,7 @@ INSERT OR IGNORE INTO trait_scaling_modifier
                        (trait_key, modifier_key, rate, cap, unit, sort_order)
                    VALUES ('trait_hollow_bones', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.006667', NULL, 'planet size', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_scaling_modifier
                        (trait_key, modifier_key, rate, cap, unit, sort_order)
                    VALUES ('trait_hollow_bones', 'soldier_jobs_bonus_workforce_mult', '-0.006667', NULL, 'planet size', 1);
@@ -13555,7 +13555,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cranial_hypertrophy', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cranial_megatrophy', 'researcher_jobs_bonus_workforce_mult', '0.25', 0);
@@ -13565,17 +13565,17 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_cranial_megatrophy', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_haunting_visions', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_haunting_visions', 'pop_cat_ruler_bonus_workforce_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_blindness', 'bureaucrat_jobs_bonus_workforce_mult', '0.25', 0);
@@ -13737,7 +13737,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_photoadaptive', 'worker_and_simple_drone_cat_bonus_workforce_mult', '1.0', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_solar_cells', 'leader_lifespan_add', '10.0', 0);
@@ -13747,7 +13747,7 @@ INSERT OR IGNORE INTO trait_modifier
                        (trait_key, modifier_key, modifier_value, sort_order)
                    VALUES ('trait_solar_cells', 'worker_and_simple_drone_cat_bonus_workforce_mult', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO trait_scaling_modifier
                        (trait_key, modifier_key, rate, cap, unit, sort_order)
                    VALUES ('trait_interconnected', 'planet_pops_robotics_upkeep_mult', '-0.0025', '-0.15', '100 Interconnected pops', 0);
@@ -14095,7 +14095,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_absolute_authoritarian', 'pop_cat_worker_bonus_workforce_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO ethic_tag (ethic_key, tag, sort_order)
                    VALUES ('ethic_absolute_authoritarian', 'ETHIC_ALLOWS_CRUSHING', 0);
 INSERT OR REPLACE INTO ethic_tag_label (tag, label)
@@ -14125,7 +14125,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_fanatic_authoritarian', 'pop_cat_worker_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO ethic_tag (ethic_key, tag, sort_order)
                    VALUES ('ethic_fanatic_authoritarian', 'ETHIC_ALLOWS_STRATIFIED_SOCIETY', 0);
 INSERT OR REPLACE INTO ethic_tag_label (tag, label)
@@ -14151,7 +14151,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_authoritarian', 'pop_cat_worker_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO ethic_tag (ethic_key, tag, sort_order)
                    VALUES ('ethic_authoritarian', 'ETHIC_ALLOWS_STRATIFIED_SOCIETY', 0);
 INSERT OR REPLACE INTO ethic_tag_label (tag, label)
@@ -14177,7 +14177,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_absolute_egalitarian', 'pop_cat_specialist_bonus_workforce_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_absolute_egalitarian', 'planet_civilians_unity_produces_add', '1.0', 2);
@@ -14204,7 +14204,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_fanatic_egalitarian', 'pop_cat_specialist_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR IGNORE INTO ethic_tag (ethic_key, tag, sort_order)
                    VALUES ('ethic_fanatic_egalitarian', 'ETHIC_ONLY_DEMOCRACY', 0);
 INSERT OR REPLACE INTO ethic_tag_label (tag, label)
@@ -14226,7 +14226,7 @@ INSERT OR REPLACE INTO ethic_modifier
                    (ethic_key, modifier_key, modifier_value, sort_order)
                    VALUES ('ethic_egalitarian', 'pop_cat_specialist_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR IGNORE INTO ethic_tag (ethic_key, tag, sort_order)
                    VALUES ('ethic_egalitarian', 'ETHIC_NEVER_AUTOCRACY', 0);
 INSERT OR REPLACE INTO ethic_tag_label (tag, label)
@@ -20288,7 +20288,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO deposit_modifier (deposit_key, modifier_key, modifier_value)
                        VALUES ('d_shroudfall', 'planet_jobs_worker_produces_mult', '-0.05');
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO deposit_modifier (deposit_key, modifier_key, modifier_value)
                        VALUES ('d_shroudfall', 'planet_pops_upkeep_mult', '0.1');
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -21109,7 +21109,7 @@ INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_corvee_system', 'planet_jobs_worker_produces_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_corvee_system', 'pop_resettlement_cost_mult', '-0.1', 2);
@@ -21288,7 +21288,7 @@ INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_meritocracy', 'planet_jobs_specialist_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_meritocracy', 'add_attunement_the_cradle_of_souls', '60.0', 1);
@@ -21788,7 +21788,7 @@ INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_free_haven', 'pop_cat_worker_happiness', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_free_haven', 'refugee_attraction', '0.5', 2);
@@ -22159,7 +22159,7 @@ INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_aristocratic_elite', 'pop_cat_ruler_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
                        VALUES ('civic_aristocratic_elite', 'leaders_upkeep_mult', '0.1', 1);
@@ -24384,7 +24384,7 @@ INSERT OR REPLACE INTO civic
                     ascension_lock, ascension_blocks, icon, sort_order)
                VALUES ('civic_tankbound', 'Tankbound', 'Homeworld: Generator Districts: +1
 Species Traits: Tankbound
-Colonist Jobs are
+Colonist Jobs are Specialists
 Urban Districts have additional Production Overseers Jobs', 'normal', 'Shadows of the Shroud', 1, 0, NULL, NULL, NULL, 76);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
@@ -30498,7 +30498,7 @@ INSERT OR REPLACE INTO civic
                     ascension_lock, ascension_blocks, icon, sort_order)
                VALUES ('civic_tankbound_corporate', 'Corporate Thinktank', 'Homeworld: Generator Districts: +1
 Species Traits: Tankbound
-Colonist Jobs are
+Colonist Jobs are Specialists
 Urban Districts have additional Production Overseers Jobs
 The Virtual Entertainment Studios Corporate Building generates additional Trade and adds +200 Trader jobs to our Capital.', 'corporate', 'Shadows of the Shroud', 1, 0, NULL, NULL, NULL, 279);
 INSERT OR IGNORE INTO civic_modifier
@@ -31256,7 +31256,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_corvee_system', 'planet_jobs_worker_produces_mult', '0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -31515,7 +31515,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_pleasure_seekers', 'pop_cat_ruler_happiness', '0.04', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -31583,7 +31583,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_shared_burden', 'planet_jobs_worker_produces_mult', '0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -31676,7 +31676,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_dystopian_society', 'pop_cat_ruler_happiness', '0.01', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_dystopian_society', 'pop_dystopian_enforcer_bonus_workforce_mult', '0.01', 1);
@@ -31745,12 +31745,12 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_task_delegation_corporate', 'pop_cat_specialist_happiness', '0.01', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_task_delegation_corporate', 'pop_cat_specialist_political_power', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32409,7 +32409,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_environmental_architects', 'planet_jobs_worker_produces_mult', '0.01', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32423,7 +32423,7 @@ INSERT OR IGNORE INTO council_position_modifier
                            (position_key, modifier_key, modifier_value, sort_order)
                        VALUES ('councilor_environmental_architects_megacorp', 'planet_jobs_worker_produces_mult', '0.01', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -40336,7 +40336,7 @@ INSERT OR REPLACE INTO job (key, name, category, description, budget_source, sor
 INSERT OR IGNORE INTO job_modifier (job_key, modifier, value, sort_order)
                        VALUES ('overlord_offspring_drone_feeder', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO job (key, name, category, description, budget_source, sort_order)
                    VALUES ('overlord_offspring_drone_feeder_drone', 'Offspring Drone Feeder', 'complex_drone', 'Feeding the Offspring is a vital job to ensure stability on the planet.', 'planet_overlord_offspring_drone_feeder', 252);
 INSERT OR IGNORE INTO job_modifier (job_key, modifier, value, sort_order)
@@ -41293,7 +41293,7 @@ INSERT OR IGNORE INTO job_resource
 INSERT OR IGNORE INTO job_modifier (job_key, modifier, value, sort_order)
                        VALUES ('cruise_passenger', 'pop_cat_specialist_bonus_workforce_mult', '0.01', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO job (key, name, category, description, budget_source, sort_order)
                    VALUES ('cruise_passenger_unemployment', 'Economy Class Passenger', 'cruise_passenger_unemployment', 'Economy Class Passengers enjoy the stars from shared quarters while eyeing the First Class manors with envy.', 'planet_cruise_passengers', 357);
 INSERT OR IGNORE INTO job_resource
@@ -41313,11 +41313,11 @@ INSERT OR IGNORE INTO job_resource
 INSERT OR IGNORE INTO job_modifier (job_key, modifier, value, sort_order)
                        VALUES ('cruise_crew_overseer', 'pop_cat_worker_bonus_workforce_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR IGNORE INTO job_modifier (job_key, modifier, value, sort_order)
                        VALUES ('cruise_crew_overseer', 'pop_cat_specialist_bonus_workforce_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO job (key, name, category, description, budget_source, sort_order)
                    VALUES ('cruise_crew_overseer_drone', 'Activity Management Drone', 'complex_drone', 'Activity Management Drones ensure that all drones operate at maximal efficiency to satisfy every minute need of the passengers.', 'planet_entertainers', 359);
 INSERT OR IGNORE INTO job_resource
@@ -41612,7 +41612,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_capital_extraction', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.15', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO colony_type (key, name, description, sort_order) VALUES ('col_capital_hive', 'Hive Capital', 'Boosts Job Efficiency.', 21);
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_capital_hive', 'planet_stability_add', '5.0', 0);
@@ -41686,12 +41686,12 @@ INSERT OR REPLACE INTO colony_type (key, name, description, sort_order) VALUES (
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_penal', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.15', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO colony_type (key, name, description, sort_order) VALUES ('col_slave', 'Thrall-World', 'Increases resource output from Slavery Slaves and boosts Stability.', 27);
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_slave', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_slave', 'army_starting_experience_add', '200.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -41861,7 +41861,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_hiv', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO colony_type (key, name, description, sort_order) VALUES ('col_hiv_foundry', 'Hive World Foundry', 'Specializes in the production of Alloys.', 54);
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_hiv_foundry', 'foundry_jobs_bonus_workforce_mult', '0.15', 0);
@@ -41912,7 +41912,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_nanotech_world', 'planet_jobs_worker_produces_mult', '0.05', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO colony_type (key, name, description, sort_order) VALUES ('col_wilderness_capital', 'Heart World', 'Boosts Jobs Produces Resources from Jobs.', 57);
 INSERT OR REPLACE INTO colony_type_modifier (colony_type_key, modifier, value, sort_order)
                        VALUES ('col_wilderness_capital', 'planet_stability_add', '5.0', 0);
@@ -50794,12 +50794,12 @@ INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_living_metal_clinic', 'planet', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR IGNORE INTO building_conditional_modifier
                                (building_key, scope, modifier_key, value, owner_civic, condition, sort_order)
                            VALUES ('building_living_metal_clinic', 'planet', 'planet_jobs_worker_produces_mult', '0.05', NULL, NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_corporate_galvanic_symbiosis', 'building_living_metal_clinic');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_galvanic_symbiosis', 'building_living_metal_clinic');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_hive_galvanic_symbiosis', 'building_living_metal_clinic');
@@ -52690,17 +52690,17 @@ INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_augmentation_center', 'planet', 'cyborg_ruler_bonus_workforce_mult', '0.15', NULL, 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('cyborg_ruler_bonus_workforce_mult', 'Job Efficiency for Cyborg', 1);
+           VALUES ('cyborg_ruler_bonus_workforce_mult', 'Job Efficiency for Cyborg Elites', 1);
 INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_augmentation_center', 'planet', 'cyborg_specialist_bonus_workforce_mult', '0.075', NULL, 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('cyborg_specialist_bonus_workforce_mult', 'Job Efficiency for Cyborg', 1);
+           VALUES ('cyborg_specialist_bonus_workforce_mult', 'Job Efficiency for Cyborg Specialists', 1);
 INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_augmentation_center', 'planet', 'cyborg_worker_bonus_workforce_mult', '0.1', NULL, 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('cyborg_worker_bonus_workforce_mult', 'Job Efficiency for Cyborg', 1);
+           VALUES ('cyborg_worker_bonus_workforce_mult', 'Job Efficiency for Cyborg Workers', 1);
 INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_augmentation_center', 'planet', 'cyborg_pop_bonus_workforce_mult', '0.15000000000000002', NULL, 7);
@@ -54288,7 +54288,7 @@ INSERT OR IGNORE INTO building_modifier
                            (building_key, scope, modifier_key, value, condition, sort_order)
                        VALUES ('building_forever_cruise_crew_resources', 'planet', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('origin_forever_cruise', 'building_forever_cruise_crew_resources');
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_forever_cruise_crew_industry', 'Crew Coordination Center', 'unity', 'Schedules synchronize, workflows tighten, and output rises under coordinated oversight.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"has_origin","value":"origin_forever_cruise"},{"op":"not","args":[{"leaf":"has_country_flag","value":"forever_cruise_over"}]}]}', 496);
 INSERT OR IGNORE INTO building_resource
@@ -63503,7 +63503,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('AI_control', 'planet_jobs_specialist_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('AI_control', 'planet_jobs_specialist_unity_produces_mult', '-0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -63512,7 +63512,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('AI_forced_control', 'planet_jobs_specialist_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('AI_forced_control', 'planet_jobs_specialist_unity_produces_mult', '-0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -63998,7 +63998,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_favored_society_finish', 'planet_jobs_specialist_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('agenda_favored_society_finish_planet', 'Favored Society Agenda', 'We choose to provide special dispensation to citizens living and working on our Capital.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_favored_society_finish_planet', 'planet_jobs_produces_mult', '0.2', 0);
@@ -64345,7 +64345,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_finish', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_finish', 'pop_slave_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -64353,7 +64353,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_finish', 'pop_cat_worker_political_power', '-0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_finish', 'pop_slave_political_power', '-0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -64366,7 +64366,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_forceofwill_finish', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_forceofwill_finish', 'pop_slave_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -64374,7 +64374,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_forceofwill_finish', 'pop_cat_worker_political_power', '-0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('agenda_preserve_the_order_forceofwill_finish', 'pop_slave_political_power', '-0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -65580,7 +65580,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('atmospheric_hallucinogen', 'planet_jobs_worker_produces_mult', '-0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('atmospheric_hallucinogen_good', 'Filtered Atmospheric Hallucinogen', 'The air of this planet once contained a natural hallucinogen. Now, with the aid of massive filters, the effect has been diluted. This has reduced the benefits it once gave, but has also eliminated the negatives.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('atmospheric_hallucinogen_good', 'pop_happiness', '0.1', 0);
@@ -66752,7 +66752,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('broken_shackles_war_03', 'planet_jobs_specialist_produces_mult', '0.1', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('broken_shackles_war_04', 'Lament of the Status Quo', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('broken_shackles_war_04', 'pop_happiness', '-0.05', 0);
@@ -66832,7 +66832,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('caeli_core_conspiracy_modifier', 'pop_cat_worker_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('calamitous_quartile', 'Calamitous Quartile', 'The unfortunate alignment of nearby celestial bodies has sown uncertainty among the inhabitants of this planet.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('calamitous_quartile', 'planet_stability_mult', '-0.13', 0);
@@ -67206,11 +67206,11 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('civic_chosen_unity_bonus_modifier', 'planet_jobs_unity_produces_mult', '0.0001', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_jobs_unity_produces_mult', 'Unity from Jobs', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Maintenance Drones', NULL, '- Job Efficiency for & Maintenance Drones $VARIABLE|1%=+$');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'Job Efficiency for Civilians & Maintenance Drones', NULL, '- Job Efficiency for Civilians & Maintenance Drones $VARIABLE|1%=+$');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'pop_cat_civilian_bonus_workforce_mult', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_civilian_bonus_workforce_mult', 'Job Efficiency for Civilians', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('civilian_and_maintenance_drone_cat_bonus_workforce_mult', 'pop_cat_maintenance_drone_bonus_workforce_mult', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -67643,7 +67643,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('contained_ecosphere_pheromones', 'planet_jobs_worker_produces_mult', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('contained_ecosphere_pheromones', 'planet_researchers_produces_mult', '0.1', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -69447,7 +69447,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_creed_relics_truth', 'planet_jobs_worker_produces_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_creed_relics_truth', 'country_unity_produces_mult', '-0.15', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -69768,12 +69768,12 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_rulers_force_tests', 'pop_cat_ruler_happiness', '-0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('cyber_specialists_force_tests', 'Forced Specialist Test Subjects', 'Forcibly recruiting test subjects will help us to reach our objectives.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_specialists_force_tests', 'pop_cat_specialist_happiness', '-0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('cyber_state_censorship', 'Cyber Censorship', 'Banning a popular drama has sparked outrage against government overreach.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_state_censorship', 'planet_stability_add', '-5.0', 0);
@@ -69849,7 +69849,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cyber_workers_force_tests', 'pop_cat_worker_happiness', '-0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('cybercreed_allowed_non_cyborgs', 'Freedom to Choose', 'The non-faithful of our society were allowed to remain without the divine upgrades. This is generated goodwill towards the faith.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cybercreed_allowed_non_cyborgs', 'planet_stability_add', '5.0', 0);
@@ -69944,7 +69944,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cybercreed_tithe_labor', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('cybercreed_tithe_mining', 'The Tithe of Mining', 'Each year, the faithful among our population will dedicate a portion of their time to mining.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('cybercreed_tithe_mining', 'planet_jobs_minerals_produces_mult', '0.1', 0);
@@ -70408,12 +70408,12 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('deep_thinkers', 'planet_jobs_complex_drone_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_jobs_complex_drone_produces_mult', 'Complex Drone Output', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('deeply_devoted', 'Deeply Devoted', 'The Devoted are the most respected peers aboard an Arkship.', 'Political Power: +2 Mod Ship Speed Mult Arkship Sublight Speed per 100 Devoted Adepts: +1%');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('deeply_devoted', 'Deeply Devoted', 'The Devoted are the most respected peers aboard an Arkship.', 'Specialist Political Power: +2 Mod Ship Speed Mult Arkship Sublight Speed per 100 Devoted Adepts: +1%');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('deeply_devoted', 'planet_sacred_path_specialists_consumer_goods_upkeep_add', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Devoted Adepts', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('deeply_devoted_2', 'Deeply Devoted: Compassionate', 'The Devoted are the most respected peers aboard an Arkship.', 'Political Power: +2 Mod Ship Speed Mult Arkship Sublight Speed per 100 Devoted Adepts: +2.5%');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('deeply_devoted_2', 'Deeply Devoted: Compassionate', 'The Devoted are the most respected peers aboard an Arkship.', 'Specialist Political Power: +2 Mod Ship Speed Mult Arkship Sublight Speed per 100 Devoted Adepts: +2.5%');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('deeply_devoted_2', 'planet_sacred_path_specialists_consumer_goods_upkeep_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -70426,35 +70426,35 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_category_specialists_consumer_goods_upkeep_add', '0.75', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_category_workers_consumer_goods_upkeep_add', '0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_category_civilians_consumer_goods_upkeep_add', '0.25', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_cat_ruler_political_power', '5.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_cat_specialist_political_power', '3.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_cat_worker_political_power', '1.5', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defect_filtering_pop_group_modifier', 'pop_cat_civilian_political_power', '-0.5', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('defense_platform_reinforced_field', 'Reinforced Plating', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('defense_platform_reinforced_field', 'ship_damage_reduction_mult', '0.15', 0);
@@ -71418,7 +71418,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('diverse_design', 'planet_jobs_specialist_produces_mult', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('diverse_design', 'pop_happiness', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -71640,12 +71640,12 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('downtime_denied', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('downtime_granted', 'Downtime Granted', 'A period of sanctioned rest has been authorized for the Arkship''s worker population. Morale and output efficiency have improved across production decks.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('downtime_granted', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('dportal_trade_crisis', 'Inter-Dimensional Crisis', 'Our Mirror-selves are experiencing a crisis. Beset by the Warp beasts their trade is at an all-time low, and refugees stream daily through the portal. Each wave looks increasingly desperate.', 'Amenities Produced per 100 Physicists: +200');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('dportal_trade_crisis', 'planet_physicists_trade_produces_add', '2.0', 0);
@@ -72465,7 +72465,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('engine_pressure_work_crews_mult', 'pop_cat_worker_bonus_workforce_mult', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('engine_recalibration_mult', 'Improved Hull and Shielding', 'Efficiencies discovered during a recent engine recalibration have improved the Arkship''s hull plating and shields.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('engine_recalibration_mult', 'ship_shield_mult', '0.1', 0);
@@ -72988,20 +72988,20 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('factorator_inhumane_work_experiments', 'pop_cat_worker_happiness', '-0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('factorator_inhumane_work_experiments', 'pop_cat_specialist_happiness', '-0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('factorator_inhumane_work_experiments_stopped', 'Cruel Experiments Prevented', 'Industry workers rejoice at being saved from Factorator Shuladun''s unsparing tests.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('factorator_inhumane_work_experiments_stopped', 'pop_cat_worker_happiness', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('factorator_inhumane_work_experiments_stopped', 'pop_cat_specialist_happiness', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('factotum_reserves', 'Factotum Reserves', 'The hive''s energy production will be reinforced with versatile worker-clones.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('factotum_reserves', 'country_energy_produces_mult', '0.25', 0);
@@ -73358,7 +73358,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('first_contact_hive_drones_study', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('first_contact_level_headedness', 'Good in a Tight Spot', 'Our level-headedness in the face of adversity is widely admired on the galactic stage.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('first_contact_level_headedness', 'diplo_weight_mult', '0.15', 0);
@@ -73590,7 +73590,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forest_fire', 'planet_jobs_food_produces_mult', '-0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_jobs_food_produces_mult', 'Food from Jobs', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful', 'planet_sacred_path_civilians_energy_produces_add', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -73607,7 +73607,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful', 'planet_sacred_path_civilians_unity_upkeep_add', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_civilians_unity_upkeep_add', 'Unity Upkeep per 100 Faithful Acolytes', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_2', 'planet_sacred_path_civilians_energy_produces_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -73624,7 +73624,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_2', 'planet_sacred_path_civilians_unity_upkeep_add', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_civilians_unity_upkeep_add', 'Unity Upkeep per 100 Faithful Acolytes', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_infernal', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_infernal', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_infernal', 'planet_sacred_path_civilians_energy_produces_add', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -73641,7 +73641,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_infernal', 'planet_sacred_path_civilians_unity_upkeep_add', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_civilians_unity_upkeep_add', 'Unity Upkeep per 100 Faithful Acolytes', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_infernal_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_infernal_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_infernal_2', 'planet_sacred_path_civilians_energy_produces_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -73658,7 +73658,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_infernal_2', 'planet_sacred_path_civilians_unity_upkeep_add', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_civilians_unity_upkeep_add', 'Unity Upkeep per 100 Faithful Acolytes', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_lithoid', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_lithoid', 'Forever Faithful', 'The Faithful dutifully maintain the lower decks, and our way of life.', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_lithoid', 'planet_sacred_path_civilians_energy_produces_add', '0.375', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -73671,7 +73671,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_lithoid', 'planet_sacred_path_civilians_unity_upkeep_add', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_civilians_unity_upkeep_add', 'Unity Upkeep per 100 Faithful Acolytes', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_lithoid_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Political Power: +1');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('forever_faithful_lithoid_2', 'Forever Faithful: Enduring', 'Forever Faithful', 'Civilian Political Power: +1');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('forever_faithful_lithoid_2', 'planet_sacred_path_civilians_energy_produces_add', '0.75', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -74429,7 +74429,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('globule_research', 'planet_biologists_society_research_produces_add', '0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_biologists_society_research_produces_add', 'Society Research Produced per 100 Biologists', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('glorious_pilgrims', 'Glorious Pilgrims', 'High Pilgrim is the most venerated rank aboard an Arkship.', 'Political Power: +3');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('glorious_pilgrims', 'Glorious Pilgrims', 'High Pilgrim is the most venerated rank aboard an Arkship.', 'Elite Political Power: +3');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('glorious_pilgrims', 'planet_sacred_path_elites_unity_produces_add', '2.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -74438,7 +74438,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('glorious_pilgrims', 'planet_sacred_path_elites_consumer_goods_upkeep_add', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_sacred_path_elites_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 High Pilgrims', 0);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('glorious_pilgrims_2', 'Glorious Pilgrims: Opulence', 'High Pilgrim is the most venerated rank aboard an Arkship.', 'Political Power: +3');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('glorious_pilgrims_2', 'Glorious Pilgrims: Opulence', 'High Pilgrim is the most venerated rank aboard an Arkship.', 'Elite Political Power: +3');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('glorious_pilgrims_2', 'planet_sacred_path_elites_unity_produces_add', '3.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -74631,7 +74631,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_generation_prestige_modifier', 'pop_cat_ruler_bonus_workforce_mult', '0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_generation_prestige_modifier', 'species_leader_exp_gain', '0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -74712,7 +74712,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_memorial_authoritarian_no_ideology', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_memorial_authoritarian_no_ideology', 'country_unity_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -74721,7 +74721,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_memorial_authoritarian_no_ideology', 'pop_ethic_authoritarian_attraction_mult', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_ethic_authoritarian_attraction_mult', 'Authoritarian Ethics Attraction', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('golden_memorial_authoritarian_with_ideology', 'Golden Memorial', 'A renowned alumnus of the Golden Academy has passed away. A towering monument has been constructed in their honor, inspiring us to serve the empire with similar devotion.', 'Pop Resource Output: +$@golden_memorial_authoritarian_worker|0%$ Monthly Unity: +$@golden_memorial_authoritarian_unity|0%$ Authoritarian Ethics Attraction: +$@golden_memorial_ethics_attraction|0%$ Official Ideology Upkeep: $@stewardism_upkeep_funeral_small|0%$ The last effect will be removed if we abandon .');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('golden_memorial_authoritarian_with_ideology', 'Golden Memorial', 'A renowned alumnus of the Golden Academy has passed away. A towering monument has been constructed in their honor, inspiring us to serve the empire with similar devotion.', 'Workers Pop Resource Output: +$@golden_memorial_authoritarian_worker|0%$ Monthly Unity: +$@golden_memorial_authoritarian_unity|0%$ Authoritarian Ethics Attraction: +$@golden_memorial_ethics_attraction|0%$ Official Ideology Upkeep: $@stewardism_upkeep_funeral_small|0%$ The last effect will be removed if we abandon .');
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('golden_memorial_corporate_no_ideology', 'Golden Memorial', 'A renowned alumnus of the Golden Academy has passed away. A skyscraper bearing the late leader''s name looms over the city, advertising their significance to the empire.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('golden_memorial_corporate_no_ideology', 'planet_jobs_trade_produces_mult', '0.15', 0);
@@ -74985,11 +74985,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('handy_workers', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('handy_workers', 'pop_cat_worker_happiness', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('happy_anathari', 'A Unified Future', 'From this day forth, our destinies intertwine with the Anathari. Together, we shall cultivate a shared future, and already the world stirs with new life,its skies alight with promise.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('happy_anathari', 'pop_environment_tolerance', '0.2', 0);
@@ -75029,7 +75029,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('happy_work_crews_mult', 'pop_cat_worker_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('happy_work_drones_mult', 'Simple Drone Efficiency', 'Having learned much during the engine repairs, our simple drones have reported increased efficiency.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('happy_work_drones_mult', 'planet_jobs_simple_drone_produces_mult', '0.1', 0);
@@ -75656,7 +75656,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('hyper_charged', 'planet_jobs_worker_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('hyper_charged_wilderness', 'Hyper Charged', 'Heightened neural relay efficiency gives us shorter, more intense periods of productivity.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('hyper_charged_wilderness', 'leader_lifespan_add', '-20.0', 0);
@@ -75665,7 +75665,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('hyper_charged_wilderness', 'planet_jobs_worker_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('hyper_ecosystem', 'Hyper Ecosystem', 'This planet''s soil contains uniquely high concentrations of nitrogen and phosphorus, reabsorbed from naturally formed minerals in the crust. This results in extraordinarily rapid plant growth; great for farming, but hampering any building projects.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('hyper_ecosystem', 'planet_farmers_food_produces_add', '2.0', 0);
@@ -76113,7 +76113,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('influential_jobs_bonus_workforce_mult', 'pop_cat_ruler_bonus_workforce_mult', '1.0', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('influential_jobs_bonus_workforce_mult', 'pop_bio_trophy_bonus_workforce_mult', '1.0', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -76975,7 +76975,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('luxury_limbs', 'pop_cat_ruler_happiness', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('luxury_limbs', 'planet_jobs_ruler_produces_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -77876,7 +77876,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('moderate_AI_control', 'planet_jobs_specialist_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('moderate_AI_control', 'planet_jobs_specialist_unity_produces_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -77946,7 +77946,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('multi_functionality', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('multiple_stolen_great_works', 'Stolen Great Works', 'Multiple great works from the Beta universe adorn this world''s walls.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('multiple_stolen_great_works', 'planet_jobs_unity_produces_mult', '0.3', 0);
@@ -78241,11 +78241,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('nomad_contract_sightseeing', 'pop_cat_ruler_bonus_workforce_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('nomad_contract_sightseeing', 'planet_jobs_specialist_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('nomad_criminal_disposal', 'Criminals Evacuated', 'We arranged for nomads to deport a vast part of our carceral population. The removal of these disruptive elements has done wonders to quell the crime rates on this colony.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('nomad_criminal_disposal', 'planet_crime_mult', '-0.2', 0);
@@ -78413,7 +78413,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('nucleus_sample_boils', 'planet_jobs_worker_produces_mult', '-0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('nucleus_sample_boils', 'planet_researchers_produces_mult', '-0.1', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -79175,7 +79175,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_death_towering_memorial', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_death_towering_memorial', 'country_unity_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -79266,7 +79266,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_forgotten_deal', 'pop_cat_worker_political_power', '0.15', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('paragon_origin_fresh_start', 'Unified Empire', 'For the first time since the Unification, our citizens truly stand together. With the recent reforms, our empire is stronger than ever.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_fresh_start', 'planet_stability_add', '2.5', 0);
@@ -79290,7 +79290,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_nepotism', 'planet_jobs_specialist_produces_mult', '-0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('paragon_origin_one_system_war', 'Civil War', 'After long years of civil strife, the population was at last united. But now, as we turn our gaze to the stars, a new source of conflict emerges. Once more we are ravaged by war, and the struggle for supremacy is upon us.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_one_system_war', 'planet_stability_add', '-15.0', 0);
@@ -79444,19 +79444,19 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_reformists_deal', 'pop_cat_worker_political_power', '0.3', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_reformists_deal', 'pop_cat_worker_happiness', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_reformists_deal', 'pop_cat_specialist_happiness', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_reformists_deal', 'pop_cat_ruler_happiness', '-0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('paragon_origin_reformists_empire', 'Democratic Factions', 'Reports state that the democratic faction is quickly gaining supporters. Our security forces are currently observing their growth and behavior.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_reformists_empire', 'pop_ethic_egalitarian_attraction_mult', '0.25', 0);
@@ -79529,7 +79529,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_origin_worker_strike', 'pop_cat_worker_happiness', '-0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('paragon_relic_wormhole_key', 'The Key', NULL, 'Allows every ship to make jumps, bypassing hyperlanes Jump Drive Cooldown: -50% Combat Disengagement Chance: +75%');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('paragon_relic_wormhole_key', 'ship_jumpdrive_cooldown_mult', '-0.5', 0);
@@ -79758,7 +79758,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('penal_colony', 'pop_cat_worker_political_power', '-1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('penal_colony_other_planets', 'Penal Colony', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('penal_colony_other_planets', 'planet_crime_mult', '-0.25', 0);
@@ -79840,7 +79840,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_best', 'planet_jobs_worker_produces_mult', '0.2', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_best', 'planet_researchers_produces_mult', '0.2', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -79861,7 +79861,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_mid', 'planet_jobs_worker_produces_mult', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_mid', 'planet_researchers_produces_mult', '0.1', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -79882,7 +79882,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_worst', 'planet_jobs_worker_produces_mult', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pheromone_cocktail_worst', 'planet_researchers_produces_mult', '0.05', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -80260,7 +80260,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('planet_manifesti_joy', 'planet_jobs_specialist_produces_mult', '-0.3', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('planet_manifesti_network_disrupted', 'Severed Ties', 'With planetary communications severed, foreign influence has been eradicated, and subversive elements struggle to organize. The populace, now shielded from outside interference, grows more insular and wary of external ideas.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('planet_manifesti_network_disrupted', 'planet_crime_add', '15.0', 0);
@@ -80603,7 +80603,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_bd_creativity', 'planet_jobs_specialist_produces_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('pm_bd_reproduction', 'Bacterial Drive: Reproduction', 'Water supplies infused with genetically-modified bacterial supplements inspire the population''s exceptional commitment to a singular common goal', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_bd_reproduction', 'planet_stability_add', '2.0', 0);
@@ -80621,7 +80621,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_bd_strength', 'planet_jobs_worker_produces_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('pm_bleeding_planet', 'Bleeding Planet', 'The very earth itself bleeds. Caution is advised in disturbing the ground beneath the colonists.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_bleeding_planet', 'planet_building_build_speed_mult', '-0.25', 0);
@@ -80846,7 +80846,7 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_population_quarantine', 'pop_happiness', '-0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_happiness', 'Happiness', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('pm_raining_corpses', 'Raining Corpses', 'Dense clouds that were once used as a burial site by an alien race are now thinning, sending the cloud graves'' contents tumbling to the planetary surface.', 'Minor Artifacts from Jobs');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('pm_raining_corpses', 'Raining Corpses', 'Dense clouds that were once used as a burial site by an alien race are now thinning, sending the cloud graves'' contents tumbling to the planetary surface.', 'Minor Artifacts from Workers Jobs');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pm_raining_corpses', 'pop_environment_tolerance', '-0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -81188,11 +81188,11 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_angered', 'planet_jobs_worker_produces_mult', '-0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_angered', 'planet_jobs_specialist_produces_mult', '-0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_angered', 'planet_jobs_ruler_produces_mult', '-0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -81494,11 +81494,11 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_pleased', 'planet_jobs_worker_produces_mult', '0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_pleased', 'planet_jobs_specialist_produces_mult', '0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('pop_pleased', 'planet_jobs_ruler_produces_mult', '0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -81568,16 +81568,16 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('positively_glowing', 'planet_jobs_worker_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('power_flip', 'Power Flip', 'The financial tables have turned.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('power_flip', 'pop_cat_ruler_political_power', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('power_flip', 'pop_cat_worker_political_power', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('practical_application', 'Practical Application', 'We will prioritize the production of goods and services.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('practical_application', 'planet_jobs_consumer_goods_produces_mult', '0.25', 0);
@@ -82309,11 +82309,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('psionic_specialization_modifier', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('psionic_specialization_modifier', 'planet_jobs_specialist_produces_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('psionic_superiority_modifier', 'Psionic Superiority', 'Psionically-talented individuals deserve special treatment.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('psionic_superiority_modifier', 'planet_stability_mult', '-0.05', 0);
@@ -83042,7 +83042,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_administrative_burden', 'planet_jobs_specialist_produces_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_administrative_burden_gestalt', 'Administrative Burden', 'Managing the welfare programme has placed significant demands on complex thought.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_administrative_burden_gestalt', 'planet_stability_add', '-5.0', 0);
@@ -83051,7 +83051,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_administrative_burden_gestalt', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_allowances_granted', 'Reallocated Resources', 'Resources are being allocated to districts strained by an influx of new residents.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_allowances_granted', 'planet_amenities_mult', '-0.1', 0);
@@ -83074,7 +83074,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_city_offline', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.12', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_construction_fatigue', 'Construction Fatigue', 'Construction crews are recovering from a period of continuous operation. Output across all work roles is reduced while the new shift schedule takes hold.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue', 'planet_stability_add', '-5.0', 0);
@@ -83083,7 +83083,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_construction_fatigue_2', 'Severe Construction Fatigue', 'Repeated overwork has left construction crews in a prolonged state of exhaustion. Morale and output remain significantly reduced.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue_2', 'planet_stability_add', '-10.0', 0);
@@ -83092,7 +83092,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue_2', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_construction_fatigue_3', 'Critical Construction Fatigue', 'Construction crews are operating far beyond safe limits. Morale has collapsed and output is severely compromised across all work roles.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue_3', 'planet_stability_add', '-15.0', 0);
@@ -83101,7 +83101,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_construction_fatigue_3', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks', 'Enhanced Cultivation Decks', 'The agricultural district overhaul was completed to the highest specifications.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks', 'planet_farmers_produces_mult', '0.25', 0);
@@ -83110,7 +83110,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks', 'pop_cat_worker_bonus_workforce_mult', '0.2', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks_gestalt', 'Enhanced Cultivation Decks', 'The agricultural district overhaul was completed to the highest specifications. Production and quality has significantly improved across the vessel.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_gestalt', 'planet_farmers_produces_mult', '0.25', 0);
@@ -83119,7 +83119,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_gestalt', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks_partial', 'Improved Cultivation Decks', 'The agricultural renovation delivered a meaningful improvement to food production, though several planned upgrades were deferred or simplified.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_partial', 'planet_farmers_produces_mult', '0.15', 0);
@@ -83128,7 +83128,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_partial', 'pop_cat_worker_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks_partial_gestalt', 'Improved Cultivation Decks', 'We have delivered a meaningful improvement to production, though several planned upgrades were deferred or simplified.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_partial_gestalt', 'planet_farmers_produces_mult', '0.15', 0);
@@ -83137,7 +83137,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_partial_gestalt', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks_weak', 'Patched Cultivation Decks', 'The district has been certified following the renovation. Output has improved marginally, though many of the planned upgrades were not fully implemented.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_weak', 'planet_farmers_produces_mult', '0.1', 0);
@@ -83146,7 +83146,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_weak', 'pop_cat_worker_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_cultivation_decks_weak_gestalt', 'Patched Cultivation Decks', 'The district has been certified following the renovation. Productivity has improved marginally, though many of the planned upgrades were not fully implemented.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_weak_gestalt', 'planet_farmers_produces_mult', '0.1', 0);
@@ -83155,7 +83155,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_cultivation_decks_weak_gestalt', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_defense_systems', 'Reinforced Defense Systems', 'The section overhaul was completed to the highest specifications. This arkship is significantly more resilient in combat.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_defense_systems', 'ship_armor_mult', '0.2', 0);
@@ -83228,7 +83228,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_low_morale', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_low_morale_2', 'Severe Relocation Discontent', 'Repeated disruptions and inadequate support have significantly worsened morale and stability across the ship.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_low_morale_2', 'planet_stability_add', '-6.0', 0);
@@ -83237,7 +83237,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_low_morale_2', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_low_morale_3', 'Critical Relocation Discontent', 'Morale and stability have reached a critical low. Displaced inhabitants are exhausted and resentful after repeated disruptions with no resolution in sight.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_low_morale_3', 'planet_stability_add', '-9.0', 0);
@@ -83246,7 +83246,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_low_morale_3', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_military_offline', 'Ordnance Engineering: Under Renovation', '', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_military_offline', 'planet_district_ark_military_build_speed_mult', '-0.75', 0);
@@ -83268,7 +83268,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_ongoing', 'worker_and_simple_drone_cat_bonus_workforce_mult', '-0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid', 'Optimized Power Grid', 'The generator district overhaul was completed to the highest specifications. Refurbished infrastructure has significantly improved energy output across the vessel.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid', 'planet_technician_produces_mult', '0.25', 0);
@@ -83277,7 +83277,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid', 'pop_cat_specialist_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid_gestalt', 'Optimized Power Grid', 'The generator district overhaul was completed to the highest specifications. Refurbished infrastructure has significantly improved energy output and operational efficiency across the collective.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_gestalt', 'planet_technician_produces_mult', '0.25', 0);
@@ -83286,7 +83286,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_gestalt', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid_partial', 'Improved Power Grid', 'The generator district renovation delivered meaningful improvements to energy output, though not every specification was fully met.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_partial', 'planet_technician_produces_mult', '0.15', 0);
@@ -83295,7 +83295,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_partial', 'pop_cat_specialist_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid_partial_gestalt', 'Improved Power Grid', 'The generator district renovation delivered meaningful improvements to energy output and operational efficiency, though several conduit upgrades were completed to acceptable rather than optimal tolerances.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_partial_gestalt', 'planet_technician_produces_mult', '0.15', 0);
@@ -83304,7 +83304,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_partial_gestalt', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid_weak', 'Patched Power Grid', 'The generator district has been certified as operational following the renovation. Some planned upgrades were not completed, but energy output has improved marginally over baseline.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_weak', 'planet_technician_produces_mult', '0.1', 0);
@@ -83313,7 +83313,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_weak', 'pop_cat_specialist_bonus_workforce_mult', '0.02', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_grid_weak_gestalt', 'Patched Power Grid', 'The generator district has been certified as operational following the renovation. However, some planned upgrades were not completed.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_weak_gestalt', 'planet_technician_produces_mult', '0.1', 0);
@@ -83322,7 +83322,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_grid_weak_gestalt', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '0.02', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_power_restoration', 'Full Power Restoration', 'Extra time is needed for a full power restoration.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_power_restoration', 'planet_technician_produces_mult', '-0.1', 0);
@@ -83336,7 +83336,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion', 'pop_cat_ruler_bonus_workforce_mult', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_residential_expansion_gestalt', 'Residential Expansion', 'The residential district overhaul was completed to the highest specifications. Modernized support systems have improved conditions across the vessel.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion_gestalt', 'planet_housing_mult', '0.2', 0);
@@ -83354,7 +83354,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion_partial', 'pop_cat_ruler_bonus_workforce_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_residential_expansion_partial_gestalt', 'Partial Residential Expansion', 'The residential renovation delivered a meaningful improvement to collective cohesion, though the full scope of the planned expansion was not realized.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion_partial_gestalt', 'planet_housing_mult', '0.1', 0);
@@ -83372,7 +83372,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion_weak', 'pop_cat_ruler_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('refurbishment_residential_expansion_weak_gestalt', 'Minimal Residential Improvements', 'The district has been certified following the renovation, though many of the planned upgrades were not fully implemented.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('refurbishment_residential_expansion_weak_gestalt', 'planet_housing_mult', '0.08', 0);
@@ -83395,7 +83395,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('regulated_transformation', 'planet_jobs_worker_produces_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('regulated_transformation', 'planet_pops_upkeep_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -83791,7 +83791,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_commerce_profit_maximization_engines', 'pop_cat_ruler_happiness', '0.5', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_commerce_profit_maximization_engines', 'leaders_upkeep_mult', '0.5', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84362,7 +84362,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_galacticstudies_ethical_guideline_refactoring', 'pop_cat_worker_happiness', '-0.15', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_galacticstudies_ethical_guideline_refactoring', 'pop_slave_happiness', '-0.15', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84441,7 +84441,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_balance_in_the_middle', 'pop_cat_worker_political_power', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('resolution_greatergood_balance_in_the_middle_good', 'Balance in the Middle', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_balance_in_the_middle_good', 'diplo_weight_pops_mult', '0.2', 0);
@@ -84468,7 +84468,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_five_year_plans_good', 'pop_cat_worker_political_power', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_five_year_plans_good', 'refugee_attraction', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84482,7 +84482,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_greater_than_ourselves_good', 'pop_cat_worker_political_power', '0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_greater_than_ourselves_good', 'refugee_attraction', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84491,7 +84491,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_universal_prosperity_mandate', 'pop_cat_worker_political_power', '0.25', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_universal_prosperity_mandate', 'country_resource_max_add', '-10000.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84513,7 +84513,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_workers_rights', 'pop_cat_worker_political_power', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('resolution_greatergood_workers_rights_good', 'Charter of Worker''s Rights', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_workers_rights_good', 'diplo_weight_pops_mult', '0.2', 0);
@@ -84522,7 +84522,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_workers_rights_good', 'pop_cat_worker_happiness', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_greatergood_workers_rights_good', 'refugee_attraction', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84553,7 +84553,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_building_a_better_tomorrow', 'planet_jobs_worker_produces_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_building_a_better_tomorrow', 'planet_jobs_minerals_produces_mult', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84574,7 +84574,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_collective_waste_management', 'planet_jobs_worker_produces_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_collective_waste_management', 'planet_jobs_alloys_produces_mult', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84595,7 +84595,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_environmental_ordinance_waivers', 'planet_jobs_worker_produces_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_environmental_ordinance_waivers', 'planet_jobs_minerals_produces_mult', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -84629,7 +84629,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_regulatory_facilitation', 'planet_jobs_worker_produces_mult', '0.025', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('resolution_industry_regulatory_facilitation', 'pop_environment_tolerance', '-0.02', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -85642,7 +85642,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shard_trophy', 'planet_jobs_worker_produces_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shard_trophy', 'planet_jobs_simple_drone_produces_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -86173,7 +86173,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shroud_portal', 'planet_jobs_worker_produces_mult', '-0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shroud_portal', 'planet_stability_add', '-10.0', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -86190,7 +86190,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shroud_portal_gestalt', 'planet_jobs_worker_produces_mult', '-0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('shroud_portal_gestalt', 'planet_stability_add', '-10.0', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -86418,11 +86418,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_colony_governor', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '-0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_colony_governor', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.02', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_colony_governor', 'pop_slave_bonus_workforce_mult', '0.02', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -86464,11 +86464,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_sector_governor', 'specialist_and_complex_drone_cat_bonus_workforce_mult', '-0.01', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', 1);
+           VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_sector_governor', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.01', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('skill_commander_sector_governor', 'pop_slave_bonus_workforce_mult', '0.01', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -87068,11 +87068,11 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('spawn_pool_stimulants', 'logistic_growth_mult', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('logistic_growth_mult', 'Pop Growth Speed', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Complex Drones', NULL, '- Job Efficiency for & Complex Drones $VARIABLE|1%=+$');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'Job Efficiency for Specialists & Complex Drones', NULL, '- Job Efficiency for Specialists & Complex Drones $VARIABLE|1%=+$');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'pop_cat_specialist_bonus_workforce_mult', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('specialist_and_complex_drone_cat_bonus_workforce_mult', 'pop_cat_complex_drone_bonus_workforce_mult', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -87985,7 +87985,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('stand_your_ground', 'pop_cat_ruler_political_power', '0.9', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('standardized_biology', 'Standardized Biology', 'With standardized genetic templates, societal cohesion improves.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('standardized_biology', 'country_unity_produces_mult', '0.1', 0);
@@ -88232,7 +88232,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('straight_talkers', 'pop_cat_ruler_political_power', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('strategic_coordination_center_modifier', 'Strategic Coordination Center: Hull', NULL, NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('strategic_coordination_center_modifier', 'country_naval_cap_add', '300.0', 0);
@@ -88775,11 +88775,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_brightest_minds', 'pop_cat_specialist_happiness', '0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_brightest_minds', 'pop_cat_specialist_political_power', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('synth_character_customize', 'Unrestricted Synth Body Modification', 'Individuals can freely modify their new digital appearance.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_character_customize', 'pop_ethic_materialist_attraction_mult', '0.15', 0);
@@ -88794,11 +88794,11 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_character_customize_elite', 'pop_cat_ruler_political_power', '0.2', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_character_customize_elite', 'pop_cat_specialist_political_power', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('synth_character_force', 'Imitate Old Organic Form', 'Our species'' traditional form is preserved in the digital realm.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_character_force', 'pop_ethic_spiritualist_attraction_mult', '0.15', 0);
@@ -89062,15 +89062,15 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_respawn_elite', 'pop_cat_ruler_happiness', '0.15', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_respawn_elite', 'pop_cat_specialist_happiness', '0.15', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_respawn_elite', 'pop_cat_worker_happiness', '-0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('synth_respawn_push', 'Relaxed Synth Safety Standards', 'Lenient physical safety standards ensure a resilient economy.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('synth_respawn_push', 'army_damage_mult', '0.25', 0);
@@ -89228,7 +89228,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('tandem_workers', 'planet_jobs_worker_produces_mult', '0.15', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('target_range', 'Weapons Target Range', 'Someone used this poor asteroid as a target to test subspace weapons among other things. Anomalous energy echoes still linger on the surface.', NULL);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('tarnished_cfl_trophy', 'Raise it High', 'Parading the CFL trophy through our colonies and proclaiming our superiority has focused and inspired us all, if anyone still cares.', 'Our next Tradition Costs: -90% Unity');
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('taste_the_stars', 'Taste the Stars', 'The discovery of an ancient alien beverage has given our people a taste for the unknown.', NULL);
@@ -89320,7 +89320,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_displacement', 'planet_jobs_worker_produces_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('telekinetic_resentment', 'Telekinetic Resentment', 'Industrial telekinesis may cause some general discontent, but it certainly increases productivity.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_resentment', 'pop_happiness', '-0.1', 0);
@@ -89329,7 +89329,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_resentment', 'planet_jobs_worker_produces_mult', '0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('telekinetic_skepticism', 'Telekinetic Skepticism', 'Industrial telekinesis has been limited to avoid societal discord.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_skepticism', 'pop_happiness', '0.1', 0);
@@ -89338,7 +89338,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_skepticism', 'planet_jobs_worker_produces_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('telekinetic_skepticism_gestalt', 'Telekinetic Skepticism', 'Industrial telekinesis has been limited to avoid societal discord.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_skepticism_gestalt', 'country_unity_produces_mult', '0.1', 0);
@@ -89347,7 +89347,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telekinetic_skepticism_gestalt', 'planet_jobs_worker_produces_mult', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('telepath_jobs_bonus_workforce_mult', 'Job Efficiency for Telepath jobs', NULL, '- Job Efficiency for Telepath Jobs: $VARIABLE|1%=+$');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('telepath_jobs_bonus_workforce_mult', 'pop_telepath_bonus_workforce_mult', '1.0', 0);
@@ -89708,7 +89708,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('total_control', 'pop_cat_worker_bonus_workforce_mult', '0.03', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('towed_asteroid', 'Towed Asteroid', 'Someone has towed a large asteroid into a stable orbit around this world, presumably to mine it for resources.', NULL);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('toxic_terraforming_candidate', 'Toxic Terraforming Candidate', 'Though the noxious gases on this world make it unfit for life, with enough effort they can be broken down into less lethal compounds, eventually allowing colonization.', 'If we pick the Detox ascension perk, we will be able to terraform this planet into a habitable world.');
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('trade_deficit', 'Trade Deficit', NULL, NULL);
@@ -90032,7 +90032,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('unknown_resource_demolished', 'pop_cat_worker_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('unplugged_battlefield', 'Battlefield Recoveries', 'Countless cyborgs and machines lie dead across this world following a brutal attempt at extermination. Healthy individuals and walking wounded alike may scavenge their bodies for upgrades.', NULL);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('unplugged_battlefield', 'pop_amenities_usage_mult', '-0.5', 0);
@@ -90603,7 +90603,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('waking_workers', 'pop_cat_worker_happiness', '-0.1', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('waking_workers', 'pop_slave_happiness', '-0.1', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -90894,7 +90894,7 @@ INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES 
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('wellness_retreat_permitted', 'pop_cat_worker_bonus_workforce_mult', '0.05', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('wellness_retreat_permitted', 'pop_happiness', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -91046,11 +91046,11 @@ INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('wooden_planet', 'planet_max_districts_add', '8.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_max_districts_add', 'Max Districts', 1);
-INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', NULL, '- Job Efficiency for & Menial Drones $VARIABLE|1%=+$');
+INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', NULL, '- Job Efficiency for Workers & Menial Drones $VARIABLE|1%=+$');
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'pop_cat_worker_bonus_workforce_mult', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'pop_cat_simple_drone_bonus_workforce_mult', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -93936,12 +93936,12 @@ INSERT OR IGNORE INTO job_swap_modifier
                                        (source_key, base_job, swapped_job, side, modifier, value)
                                    VALUES ('origin_forever_cruise', 'cruise_passenger', 'cruise_passenger_bio_trophy', 'base', 'pop_cat_specialist_bonus_workforce_mult', '0.01');
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR IGNORE INTO job_swap_modifier
                                        (source_key, base_job, swapped_job, side, modifier, value)
                                    VALUES ('origin_forever_cruise', 'cruise_passenger', 'cruise_passenger_bio_trophy', 'swapped', 'pop_cat_specialist_bonus_workforce_mult', '0.01');
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT OR IGNORE INTO job_swap_modifier
                                        (source_key, base_job, swapped_job, side, modifier, value)
                                    VALUES ('origin_forever_cruise', 'cruise_passenger', 'cruise_passenger_bio_trophy', 'swapped', 'pop_cat_complex_drone_bonus_workforce_mult', '0.01');
@@ -95087,7 +95087,7 @@ INSERT OR REPLACE INTO technology
 INSERT OR REPLACE INTO technology_modifier (tech_key, modifier_key, modifier_value, sort_order)
                VALUES ('tech_neuro_quantum_links', 'planet_jobs_specialist_produces_mult', '0.025', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO technology_requirement
                (tech_key, prerequisites_json, prerequisites_any_json, potential_json, is_rare,
                 is_dangerous)
@@ -98387,7 +98387,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO technology_modifier (tech_key, modifier_key, modifier_value, sort_order)
                VALUES ('tech_powered_exoskeletons', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.05', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT OR REPLACE INTO technology_requirement
                (tech_key, prerequisites_json, prerequisites_any_json, potential_json, is_rare,
                 is_dangerous)
@@ -101368,7 +101368,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('country_leader_pool_size', 'Recruitable Leaders per Class', 1);
 INSERT INTO tradition
                    (key, category_key, role, name, description, possible_json, unlocks_agenda,
-                    tooltip, sort_order) VALUES ('tr_aptitude_specialist_training', 'tradition_aptitude', 'normal', 'Specialist Training', 'Rigorous training programs ensure our leaders have all the necessary tools to flourish.', NULL, NULL, 'Job Efficiency for per Colony Governor Skill Level: +2%', 2);
+                    tooltip, sort_order) VALUES ('tr_aptitude_specialist_training', 'tradition_aptitude', 'normal', 'Specialist Training', 'Rigorous training programs ensure our leaders have all the necessary tools to flourish.', NULL, NULL, 'Job Efficiency for Specialists per Colony Governor Skill Level: +2%', 2);
 INSERT INTO tradition_swap
                    (id, owner_key, loc_key, name, description, trigger_json, inherit_effects,
                     weight, tooltip, sort_order) VALUES ('tr_aptitude_specialist_training#0', 'tr_aptitude_specialist_training', 'tr_aptitude_specialist_training_hive', 'Specialist Training', 'Rigorous conditioning ensures the success of the ''s specialized members.', '{"leaf":"is_hive_empire","value":"yes"}', 0, '1.0', 'Job Efficiency for Complex Drones per Colony Governor Skill Level: +2%', 0);
@@ -102065,7 +102065,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_domination_adopt', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_domination_adopt', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 1);
@@ -102188,7 +102188,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_domination_workplace_motivators', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_domination_workplace_motivators', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 1);
@@ -104331,7 +104331,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_modularity_1', 'planet_jobs_worker_produces_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('tr_modularity_1', 'auto_mod_monthly_add', '400.0', NULL, 1);
@@ -105765,7 +105765,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('ap_imperial_prerogative', 'pop_cat_ruler_bonus_workforce_mult', '0.15', '{"leaf":"is_nomadic","value":"yes"}', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('ap_imperial_prerogative', 'country_official_cap_add', '2.0', '{"leaf":"is_nomadic","value":"yes"}', 3);
@@ -106343,7 +106343,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('extended_shifts', 'pop_cat_worker_bonus_workforce_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('extended_shifts', 'pop_slave_bonus_workforce_mult', '0.1', NULL, 1);
@@ -106353,7 +106353,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('extended_shifts', 'pop_cat_worker_happiness', '-0.15', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('extended_shifts', 'pop_slave_happiness', '-0.15', NULL, 3);
@@ -107556,22 +107556,22 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('battle_royale', 'pop_cat_specialist_bonus_workforce_mult', '0.15', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_specialist_bonus_workforce_mult', 'Job Efficiency for Specialists', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('battle_royale', 'pop_cat_worker_bonus_workforce_mult', '0.15', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('battle_royale', 'pop_cat_specialist_happiness', '-0.15', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('battle_royale', 'pop_cat_worker_happiness', '-0.15', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT INTO edict (key, name, description, category, length, cost_json,
                potential_json, allow_json, unlocked_by_json, prerequisites_json, tooltip, sort_order)
                VALUES ('stately_acclaim', 'Stately Acclaim', 'The oligarchy highlights the incredible efforts of the currently exploited faction, increasing their approval and attraction. This fleeting fame can also lead to increased social mobility.', 'edicts', -1, '{"cost": {"unity": 25.0}, "upkeep": {"unity": 25.0}}', '{"op":"and","args":[{"leaf":"is_oligarchic_authority","value":"yes"},{"leaf":"has_country_flag","value":"cyber_collectivist"}]}', '{"leaf":"has_extorted_faction","value":"yes"}', NULL, NULL, NULL, 122);
@@ -107789,7 +107789,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('cybernetic_creed_construction_labor', 'planet_jobs_worker_produces_mult', '0.2', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('cybernetic_creed_construction_labor', 'planet_jobs_upkeep_mult', '-0.1', NULL, 1);
@@ -107857,7 +107857,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('beasts_burden', 'planet_jobs_worker_produces_mult', '0.05', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('beasts_burden', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 2);
@@ -109110,7 +109110,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 1);
@@ -109125,7 +109125,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order#finish', 'planet_jobs_worker_produces_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order#finish', 'pop_slave_bonus_workforce_mult', '0.1', NULL, 1);
@@ -109135,7 +109135,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order#finish', 'pop_cat_worker_political_power', '-0.25', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order#finish', 'pop_slave_political_power', '-0.25', NULL, 3);
@@ -109153,7 +109153,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 1);
@@ -109178,7 +109178,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill#finish', 'planet_jobs_worker_produces_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill#finish', 'pop_slave_bonus_workforce_mult', '0.1', NULL, 1);
@@ -109188,7 +109188,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill#finish', 'pop_cat_worker_political_power', '-0.25', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_preserve_the_order_forceofwill#finish', 'pop_slave_political_power', '-0.25', NULL, 3);
@@ -109455,7 +109455,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_civil_exclusion', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_civil_exclusion', 'pop_slave_bonus_workforce_mult', '0.05', NULL, 1);
@@ -109585,12 +109585,12 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_favored_society', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_favored_society#finish', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO council_agenda (key, name, description, cost, finish_days, cooldown_days,
                potential_json, allow_json, unlocked_by_json, effect_tooltip, sort_order)
                VALUES ('agenda_favor_the_core', 'Favor the Core', 'We choose to focus more energy and attention on our thriving capital, heart of all Hearts.', '7000.0', 3600, 10800, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Galactic Paragons"},{"leaf":"is_wilderness_empire","value":"yes"}]}', '{"leaf":"has_tradition","value":"tr_prosperity_adopt"}', '["tr_prosperity_adopt"]', NULL, 42);
@@ -109603,7 +109603,7 @@ INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('agenda_favor_the_core#finish', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO council_agenda (key, name, description, cost, finish_days, cooldown_days,
                potential_json, allow_json, unlocked_by_json, effect_tooltip, sort_order)
                VALUES ('agenda_departmental_efficiency', 'Departmental Efficiency', 'We streamline council departments by rebuilding them from the ground up.', '7000.0', 3600, 10800, '{"leaf":"host_has_dlc","value":"Galactic Paragons"}', '{"leaf":"has_tradition","value":"tr_statecraft_adopt"}', '["tr_statecraft_adopt"]', NULL, 43);
@@ -128787,14 +128787,14 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('citizenship_symbiotic_drone', 'pop_category_workers_consumer_goods_upkeep_add', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('citizenship_symbiotic_drone', 'pop_political_power', '-1.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_political_power', 'Pop Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
-                       VALUES ('citizenship_exploited_drone', 'citizenship', 0, 'Exploited Drones', 'Pops can be employed as on Colonies with a Slave Processing Facility', 1, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"BioGenesis"},{"leaf":"is_disconnected_drone_pop","value":"yes"}]}', '{"op":"and","args":[{"leaf":"from","value":"scope"},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]},{"op":"not","args":[{"op":"and","args":[{"leaf":"is_egalitarian","value":"yes"},{"leaf":"is_xenophobe","value":"no"}]}]}]}', 14);
+                       VALUES ('citizenship_exploited_drone', 'citizenship', 0, 'Exploited Drones', 'Pops can be employed as Slaves on Colonies with a Slave Processing Facility', 1, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"BioGenesis"},{"leaf":"is_disconnected_drone_pop","value":"yes"}]}', '{"op":"and","args":[{"leaf":"from","value":"scope"},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]},{"op":"not","args":[{"op":"and","args":[{"leaf":"is_egalitarian","value":"yes"},{"leaf":"is_xenophobe","value":"no"}]}]}]}', 14);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('citizenship_exploited_drone', 'pop_amenities_usage_mult', '-0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -128826,7 +128826,7 @@ INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        VALUES ('living_standard_symbiotic_drone', 'living_standard', 2, 'Symbiosis', 'Pops of this species can be employed as Workers.', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"BioGenesis"},{"leaf":"is_disconnected_drone_pop","value":"yes"}]}', '{"leaf":"has_citizenship_type","value":"scope"}', 18);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
-                       VALUES ('living_standard_exploited_drone', 'living_standard', 2, 'Exploitation', 'Pops can be employed as on Colonies with a Slave Processing Facility', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"BioGenesis"},{"leaf":"is_disconnected_drone_pop","value":"yes"}]}', '{"leaf":"has_citizenship_type","value":"scope"}', 19);
+                       VALUES ('living_standard_exploited_drone', 'living_standard', 2, 'Exploitation', 'Pops can be employed as Slaves on Colonies with a Slave Processing Facility', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"BioGenesis"},{"leaf":"is_disconnected_drone_pop","value":"yes"}]}', '{"leaf":"has_citizenship_type","value":"scope"}', 19);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_organic_trophy', 'living_standard', 2, 'Mandatory Pampering', 'This living standard enshrines a small population of organic beings as display pieces, through relentless and unyielding pampering.
@@ -128834,7 +128834,7 @@ Pops have +40% Happiness, unless there is a Consumer Goods deficit.', 0, 0, '{"o
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_organic_trophy', 'pop_category_bio_trophy_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_bio_trophy_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_bio_trophy_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Bio-Trophies', 0);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_chemical_bliss', 'living_standard', 2, 'Chemical Bliss', 'Entertainment media is made freely available as a drug regimen induces a euphoric stupor. The Pops are happy, but useless.
@@ -128846,19 +128846,19 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_chemical_bliss', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_chemical_bliss', 'pop_category_specialists_consumer_goods_upkeep_add', '1.0', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_chemical_bliss', 'pop_category_workers_consumer_goods_upkeep_add', '1.0', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_chemical_bliss', 'pop_category_civilians_consumer_goods_upkeep_add', '0.1', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_shared_burden', 'living_standard', 2, 'Shared Burdens', 'Shared Burdens ensures an equitable distribution of resources between all members of society.
@@ -128868,35 +128868,35 @@ Civilians produce Unity', 0, 0, '{"op":"and","args":[{"leaf":"has_valid_civic","
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_category_rulers_consumer_goods_upkeep_add', '0.4', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_category_specialists_consumer_goods_upkeep_add', '0.4', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_category_workers_consumer_goods_upkeep_add', '0.4', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_category_civilians_consumer_goods_upkeep_add', '0.4', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_cat_ruler_political_power', '3.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_cat_specialist_political_power', '3.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_cat_worker_political_power', '3.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_cat_civilian_political_power', '3.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_shared_burden', 'pop_civilian_bonus_workforce_mult', '0.15', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -128904,25 +128904,25 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_dystopian_society', 'living_standard', 2, 'Dystopian Society', 'Dystopian Society makes the ruling class the only recipient of necessities, completely neglecting the lower classes.
-have +25% Happiness, unless there is a Consumer Goods deficit.
+Elites have +25% Happiness, unless there is a Consumer Goods deficit.
 Enforcers have +10% Happiness, unless there is a Consumer Goods or Amenities deficit.
-and have -200% Happiness', 0, 0, '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_resource_slavery_type","value":"yes"}]},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_cruise_passenger","value":"no"}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 23);
+Specialists and Workers have -200% Happiness', 0, 0, '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_resource_slavery_type","value":"yes"}]},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_cruise_passenger","value":"no"}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 23);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_category_rulers_consumer_goods_upkeep_add', '1.33', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_category_specialists_consumer_goods_upkeep_add', '0.125', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_category_workers_consumer_goods_upkeep_add', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_category_civilians_consumer_goods_upkeep_add', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'planet_pops_enslaved_consumer_goods_upkeep_mult', '-0.5', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -128930,19 +128930,19 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_cat_ruler_political_power', '10.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_cat_specialist_political_power', '-0.25', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_cat_worker_political_power', '-0.75', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_cat_civilian_political_power', '-1.0', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_dystopian_society', 'pop_civilian_bonus_workforce_mult', '-0.1', 9);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -128953,35 +128953,35 @@ INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_category_rulers_consumer_goods_upkeep_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_category_specialists_consumer_goods_upkeep_add', '0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_category_workers_consumer_goods_upkeep_add', '0.5', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_category_civilians_consumer_goods_upkeep_add', '0.5', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_cat_ruler_political_power', '3.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_cat_specialist_political_power', '3.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_cat_worker_political_power', '3.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_worker_ownership', 'pop_cat_civilian_political_power', '3.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_utopian', 'living_standard', 2, 'Utopian Abundance', 'Utopian Abundance ensures that every member of this species has access to nearly any type of luxury conceivable.
@@ -128990,35 +128990,35 @@ Civilians produce Unity and Physics Society Engineering Research Points.', 0, 0,
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_category_specialists_consumer_goods_upkeep_add', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_category_workers_consumer_goods_upkeep_add', '1.0', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_category_civilians_consumer_goods_upkeep_add', '1.0', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_cat_ruler_political_power', '4.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_cat_specialist_political_power', '4.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_cat_worker_political_power', '4.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_utopian', 'pop_cat_civilian_political_power', '4.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_good', 'living_standard', 2, 'Social Welfare', 'Social Welfare strives to improve the lives of the poorer Stratas through generous social policies.
@@ -129028,144 +129028,144 @@ Civilians produce Unity', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf"
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_category_specialists_consumer_goods_upkeep_add', '0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_category_workers_consumer_goods_upkeep_add', '0.5', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_category_civilians_consumer_goods_upkeep_add', '0.5', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_cat_ruler_political_power', '4.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_cat_specialist_political_power', '3.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_cat_worker_political_power', '2.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_good', 'pop_cat_civilian_political_power', '2.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_academic_privilege', 'living_standard', 2, 'Academic Privilege', 'Academic Privilege prioritizes the educated Population, to the general benefit of the sciences
-and have +15% Happiness, unless there is a Consumer Goods deficit., Job Efficiency for Researcher jobs: +10%', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 27);
+Elites and Specialists have +15% Happiness, unless there is a Consumer Goods deficit., Job Efficiency for Researcher jobs: +10%', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 27);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_category_specialists_consumer_goods_upkeep_add', '1.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_category_workers_consumer_goods_upkeep_add', '0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_category_civilians_consumer_goods_upkeep_add', '0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_cat_ruler_political_power', '6.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_cat_specialist_political_power', '2.5', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_cat_worker_political_power', '0.5', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_cat_civilian_political_power', '0.5', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_normal', 'living_standard', 2, 'Decent Conditions', 'Decent Conditions ensures that most members of the species have what they need for an acceptable quality of life
-have +10% Happiness and have +5% Happiness, unless there is a Consumer Goods deficit.', 0, 0, '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_resource_slavery_type","value":"yes"}]},{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 28);
+Elites have +10% Happiness and Specialists have +5% Happiness, unless there is a Consumer Goods deficit.', 0, 0, '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_resource_slavery_type","value":"yes"}]},{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 28);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_category_specialists_consumer_goods_upkeep_add', '0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_category_workers_consumer_goods_upkeep_add', '0.25', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_category_civilians_consumer_goods_upkeep_add', '0.25', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_cat_ruler_political_power', '5.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_cat_specialist_political_power', '2.5', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_cat_worker_political_power', '1.5', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_normal', 'pop_cat_civilian_political_power', '1.5', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_stratified', 'living_standard', 2, 'Stratified Economy', 'Stratified Economy prioritizes the ruling classes at the expense of the impoverished masses.
-have +15% Happiness and have +5% Happiness, unless there is a Consumer Goods deficit.
-, , and have -10% Happiness', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_slavery_type","value":"scope"}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 29);
+Elites have +15% Happiness and Specialists have +5% Happiness, unless there is a Consumer Goods deficit.
+Workers, Civilians, and Slaves have -10% Happiness', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_slavery_type","value":"scope"}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 29);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_category_specialists_consumer_goods_upkeep_add', '0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_category_workers_consumer_goods_upkeep_add', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_category_civilians_consumer_goods_upkeep_add', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_cat_ruler_political_power', '8.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_cat_specialist_political_power', '1.25', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_cat_worker_political_power', '-0.25', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_stratified', 'pop_cat_civilian_political_power', '-0.25', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_subsistence', 'living_standard', 2, 'Basic Subsistence', 'Basic Subsistence offers only the most essential of goods to the Pops of this species.
@@ -129173,31 +129173,31 @@ Pops have -20% Happiness', 0, 0, '{"op":"and","args":[{"op":"not","args":[{"leaf
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_category_rulers_consumer_goods_upkeep_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_category_specialists_consumer_goods_upkeep_add', '0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_category_workers_consumer_goods_upkeep_add', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_category_civilians_consumer_goods_upkeep_add', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_cat_ruler_political_power', '9.5', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_cat_worker_political_power', '-0.5', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_subsistence', 'pop_cat_civilian_political_power', '-1.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_livestock', 'living_standard', 2, 'Livestock', 'Livestock Pops cannot be employed to produce resources, but are instead kept around to increase the Food supply.
@@ -129223,19 +129223,19 @@ Civilians provide Pop Growth (or Assembly) Speed scaling with their percentage o
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_category_rulers_consumer_goods_upkeep_add', '1.33', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_category_specialists_consumer_goods_upkeep_add', '0.66', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_category_workers_consumer_goods_upkeep_add', '0.33', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_category_civilians_consumer_goods_upkeep_add', '1.33', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_amenities_usage_base', '0.5', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -129243,11 +129243,11 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_cat_ruler_political_power', '7.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_decadent', 'pop_cat_specialist_political_power', '2.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_protected', 'living_standard', 2, 'Protected', 'These units are protected by the collective, even though they are not a part of it. The Machine Intelligence can make great use of their unique skills, but their additional needs may increase over time.', 0, 0, '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"exists","value":"this"},{"op":"and","args":[{"leaf":"has_authority","value":"auth_machine_intelligence"},{"leaf":"has_origin","value":"origin_shroud_forged"}]},{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"is_cruise_passenger","value":"no"}]}', NULL, 37);
@@ -129382,35 +129382,35 @@ INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_category_rulers_consumer_goods_upkeep_add', '1.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_category_specialists_consumer_goods_upkeep_add', '0.75', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_category_workers_consumer_goods_upkeep_add', '0.5', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_category_civilians_consumer_goods_upkeep_add', '0.5', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_cat_ruler_political_power', '10.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_cat_specialist_political_power', '5.0', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_cat_worker_political_power', '3.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_cat_civilian_political_power', '3.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_native_supremacy', 'pop_bonus_workforce_mult', '0.1', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -129425,39 +129425,39 @@ INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_category_specialists_consumer_goods_upkeep_add', '0.3', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_category_workers_consumer_goods_upkeep_add', '0.05', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_category_civilians_consumer_goods_upkeep_add', '0.05', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_cat_ruler_political_power', '8.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_cat_specialist_political_power', '1.25', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_cat_worker_political_power', '-0.25', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_cat_civilian_political_power', '-0.25', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_cat_worker_bonus_workforce_mult', '0.25', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_worker_bonus_workforce_mult', 'Job Efficiency for Workers', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_crushing', 'pop_slave_bonus_workforce_mult', '0.25', 9);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -129465,78 +129465,78 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_united_effort', 'living_standard', 2, 'United Effort', 'United Effort ensures that every member of this species works their hardest for the common good, from the upper echelons to the rank and file.
-Job Efficiency for and : +%', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Willpower"},{"leaf":"from","value":"scope"}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 55);
+Job Efficiency for Elites and Workers: +%', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Willpower"},{"leaf":"from","value":"scope"}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 55);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_category_rulers_consumer_goods_upkeep_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_category_specialists_consumer_goods_upkeep_add', '0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_category_workers_consumer_goods_upkeep_add', '0.5', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_ruler_happiness', '0.2', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_specialist_happiness', '0.2', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_specialist_happiness', 'Specialist Happiness', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_worker_happiness', '0.2', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_worker_happiness', 'Worker Happiness', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_ruler_political_power', '4.0', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_specialist_political_power', '4.0', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_united_effort', 'pop_cat_worker_political_power', '4.0', 8);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_humility', 'living_standard', 2, 'Humility', 'Humility emphasizes modesty and respect in politics so that the voices of all are heard.', 0, 0, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Willpower"},{"leaf":"from","value":"scope"}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}', 56);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_category_rulers_consumer_goods_upkeep_add', '0.5', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_rulers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Elites', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_category_specialists_consumer_goods_upkeep_add', '0.25', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_specialists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Specialists', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_category_workers_consumer_goods_upkeep_add', '0.1', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_workers_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Workers', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_category_civilians_consumer_goods_upkeep_add', '0.1', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100', 0);
+           VALUES ('pop_category_civilians_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Civilians', 0);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_cat_ruler_political_power', '5.0', 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_cat_specialist_political_power', '2.5', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_specialist_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_specialist_political_power', 'Specialist Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_cat_worker_political_power', '1.5', 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_worker_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_worker_political_power', 'Worker Political Power', 1);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_humility', 'pop_cat_civilian_political_power', '1.5', 7);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_civilian_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_civilian_political_power', 'Civilian Political Power', 1);
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('military_service_full', 'military_service', 3, 'Full Military Service', 'Species can produce Armies, and Commanders.', 0, 0, '{"op":"and","args":[{"leaf":"is_disconnected_drone_pop","value":"no"},{"op":"and","args":[{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"op":"or","args":[{"leaf":"has_trait","value":"trait_machine_unit"},{"leaf":"has_trait","value":"trait_mechanical"},{"leaf":"has_trait","value":"trait_cybernetic"}]}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_country_flag","value":"finish_shroud_forged_liberation_flag"}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"op":"or","args":[{"leaf":"has_trait","value":"trait_mechanical"},{"leaf":"has_trait","value":"trait_machine_unit"},{"op":"and","args":[{"leaf":"has_trait","value":"trait_cybernetic"},{"leaf":"from","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"not","args":[{"leaf":"has_trait","value":"trait_syncretic_proles"}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"is_same_species","value":"from"},{"leaf":"from","value":"scope"},{"leaf":"from","value":"scope"},{"leaf":"from","value":"scope"}]},{"op":"or","args":[{"op":"not","args":[{"leaf":"from","value":"scope"}]},{"leaf":"has_trait","value":"trait_hive_mind"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_mechanical"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"from","value":"scope"}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_mechanical"},{"leaf":"has_trait","value":"trait_machine_unit"}]}]}]},{"leaf":"can_think","value":"yes"}]}', 57);
@@ -131972,7 +131972,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('trait_ruler_champion_of_the_people', 'councilor', 'pop_cat_ruler_happiness', '0.05', '{"op":"and","args":[{"leaf":"exists","value":"owner"},{"leaf":"has_civic","value":"civic_dystopian_society"}]}', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('trait_ruler_champion_of_the_people_2', 'Champion of the People II', 'This leader appears to genuinely care about their subjects.', 'scientist,official,commander', 157);
 INSERT INTO leader_trait_modifier
@@ -131984,7 +131984,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('trait_ruler_champion_of_the_people_2', 'councilor', 'pop_cat_ruler_happiness', '0.1', '{"op":"and","args":[{"leaf":"exists","value":"owner"},{"leaf":"has_civic","value":"civic_dystopian_society"}]}', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_gifted', '', '', 'commander,scientist,official', 158);
 INSERT INTO leader_trait_modifier
@@ -133636,46 +133636,46 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused', 'planet', 'planet_jobs_worker_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused', 'sector', 'planet_jobs_worker_produces_mult', '0.025', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_pop_focused_2', 'Efficient Staffing II', 'This leader knows the value and importance of an experienced support staff.', 'official', 270);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_2', 'planet', 'planet_jobs_worker_produces_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_2', 'planet', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_2', 'sector', 'planet_jobs_worker_produces_mult', '0.05', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_2', 'sector', 'planet_jobs_specialist_produces_mult', '0.025', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_pop_focused_3', 'Efficient Staffing III', 'This leader knows the value and importance of an experienced support staff.', 'official', 271);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'planet', 'planet_jobs_worker_produces_mult', '0.15', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'planet', 'planet_jobs_specialist_produces_mult', '0.1', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'planet', 'planet_jobs_ruler_produces_mult', '0.05', '{"leaf":"trait_is_gestalt_check","value":"no"}', 2);
@@ -133685,12 +133685,12 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'sector', 'planet_jobs_worker_produces_mult', '0.075', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'sector', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 4);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_pop_focused_3', 'sector', 'planet_jobs_ruler_produces_mult', '0.025', '{"leaf":"trait_is_gestalt_check","value":"no"}', 5);
@@ -133773,7 +133773,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_efficient', 'planet', 'pop_cat_ruler_political_power', '0.15', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_efficient', 'sector', 'planet_jobs_ruler_produces_mult', '0.25', NULL, 2);
@@ -133783,14 +133783,14 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_efficient', 'sector', 'pop_cat_ruler_political_power', '0.075', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_political_power', 'Political Power', 1);
+           VALUES ('pop_cat_ruler_political_power', 'Elite Political Power', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_arbiter', 'Ruthless Developer', 'With an iron hand and complete indifference toward safety regulations, this leader drives output at the cost of lowering life expectancy and the occasional mass strike. However, with the right amount of force, such nuisances are easily dealt with.', 'commander', 276);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'planet', 'planet_jobs_worker_produces_mult', '0.25', '{"leaf":"trait_is_individual_machine_check","value":"no"}', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'planet', 'pop_slave_bonus_workforce_mult', '0.25', '{"leaf":"trait_is_individual_machine_check","value":"no"}', 1);
@@ -133815,7 +133815,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'planet', 'planet_jobs_worker_produces_mult', '0.25', '{"leaf":"trait_is_individual_machine_check","value":"yes"}', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'planet', 'pop_slave_bonus_workforce_mult', '0.25', '{"leaf":"trait_is_individual_machine_check","value":"yes"}', 6);
@@ -133840,7 +133840,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'sector', 'planet_jobs_worker_produces_mult', '0.125', '{"leaf":"trait_is_individual_machine_check","value":"no"}', 10);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'sector', 'pop_slave_bonus_workforce_mult', '0.125', '{"leaf":"trait_is_individual_machine_check","value":"no"}', 11);
@@ -133865,7 +133865,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'sector', 'planet_jobs_worker_produces_mult', '0.125', '{"leaf":"trait_is_individual_machine_check","value":"yes"}', 15);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_arbiter', 'sector', 'pop_slave_bonus_workforce_mult', '0.125', '{"leaf":"trait_is_individual_machine_check","value":"yes"}', 16);
@@ -134025,7 +134025,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_galvanizer', 'planet', 'pop_category_rulers_unity_produces_add', '0.5', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_unity_produces_add', 'Unity from', 1);
+           VALUES ('pop_category_rulers_unity_produces_add', 'Unity from Elites', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_galvanizer', 'planet', 'pop_happiness', '0.05', NULL, 3);
@@ -134045,7 +134045,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_galvanizer', 'sector', 'pop_category_rulers_unity_produces_add', '0.25', NULL, 6);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_category_rulers_unity_produces_add', 'Unity from', 1);
+           VALUES ('pop_category_rulers_unity_produces_add', 'Unity from Elites', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_galvanizer', 'sector', 'pop_happiness', '0.05', NULL, 7);
@@ -138983,7 +138983,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_ancestors_knowledge', 'planet', 'planet_jobs_specialist_produces_mult', '0.2', '{"leaf":"leader_class","value":"official"}', 17);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_ancestors_knowledge', 'planet', 'planet_jobs_upkeep_mult', '-0.1', '{"leaf":"leader_class","value":"official"}', 18);
@@ -138998,7 +138998,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_ancestors_knowledge', 'sector', 'planet_jobs_specialist_produces_mult', '0.1', '{"leaf":"leader_class","value":"official"}', 20);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_ancestors_knowledge', 'sector', 'planet_jobs_upkeep_mult', '-0.05', '{"leaf":"leader_class","value":"official"}', 21);
@@ -139284,12 +139284,12 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king', 'councilor', 'pop_cat_ruler_happiness', '0.05', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king', 'councilor', 'pop_cat_ruler_bonus_workforce_mult', '0.1', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_legendary_high_king_2', 'High King II', 'By merit alone, this leader earned the respect and loyalty of the other noble houses.', 'official,commander,scientist', 571);
 INSERT INTO leader_trait_modifier
@@ -139301,12 +139301,12 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king_2', 'councilor', 'pop_cat_ruler_happiness', '0.1', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king_2', 'councilor', 'pop_cat_ruler_bonus_workforce_mult', '0.2', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_legendary_high_king_3', 'High King III', 'By merit alone, this leader earned the respect and loyalty of the other noble houses.', 'official,commander,scientist', 572);
 INSERT INTO leader_trait_modifier
@@ -139318,12 +139318,12 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king_3', 'councilor', 'pop_cat_ruler_happiness', '0.2', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_happiness', 'Happiness', 1);
+           VALUES ('pop_cat_ruler_happiness', 'Elite Happiness', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_high_king_3', 'councilor', 'pop_cat_ruler_bonus_workforce_mult', '0.3', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_legendary_gunboat_diplomacy', 'Gunboat Diplomat', 'This leader favors displays of power. A well-placed threat is sometimes worth a thousand words.', 'official,commander,scientist', 573);
 INSERT INTO leader_trait_modifier
@@ -139694,7 +139694,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_dreamlike', 'councilor', 'planet_jobs_worker_produces_mult', '-0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_legendary_dreamlike', 'councilor', 'planet_researchers_upkeep_mult', '0.2', NULL, 1);
@@ -141036,12 +141036,12 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_nomadic_sage', 'councilor', 'pop_cat_ruler_bonus_workforce_mult', '0.03', '{"op":"not","args":[{"leaf":"exists","value":"owner"}]}', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('leader_trait_nomadic_sage', 'councilor', 'pop_cat_ruler_bonus_workforce_mult', '0.03', '{"op":"and","args":[{"leaf":"exists","value":"owner"},{"leaf":"is_ruler","value":"no"}]}', 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT OR REPLACE INTO leader_trait (key, name, description, leader_classes, sort_order)
                    VALUES ('leader_trait_nomadic_naturalist', 'Life in Motion', 'To find life is to be changed by it. Each new species, each strange ecology teaches us how to live a little better.', 'scientist', 643);
 INSERT INTO leader_trait_modifier
@@ -141856,7 +141856,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('subclass_official_governor', 'planet', 'planet_jobs_specialist_produces_mult', '0.05', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('subclass_official_governor', 'planet', 'pop_amenities_usage_mult', '-0.1', NULL, 1);
@@ -141866,7 +141866,7 @@ INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('subclass_official_governor', 'sector', 'planet_jobs_specialist_produces_mult', '0.025', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO leader_trait_modifier
                        (trait_key, scope, modifier_key, modifier_value, potential_json, sort_order)
                        VALUES ('subclass_official_governor', 'sector', 'pop_amenities_usage_mult', '-0.05', NULL, 3);
@@ -160373,7 +160373,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT INTO specimen (key, name, category, rarity, tradable, sellable, icon, sort_order) VALUES ('caeli_core_conspiracy_specimen', 'C.A.E.L.I.', 'aesthetic_wonder', 'rare', 1, 1, 'GFX_specimen_caeli_core_conspiracy_specimen', 256);
 INSERT INTO specimen_modifier (specimen_key, modifier_key, modifier_value, condition, sort_order) VALUES ('caeli_core_conspiracy_specimen', 'planet_jobs_worker_produces_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_worker_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_worker_produces_mult', 'Workers Pop Resource Output', 1);
 INSERT INTO specimen (key, name, category, rarity, tradable, sellable, icon, sort_order) VALUES ('steris_core_conspiracy_specimen', 'S.T.E.R.I.S', 'aesthetic_wonder', 'rare', 1, 1, 'GFX_specimen_steris_core_conspiracy_specimen', 257);
 INSERT INTO specimen_modifier (specimen_key, modifier_key, modifier_value, condition, sort_order) VALUES ('steris_core_conspiracy_specimen', 'ship_speed_mult', '0.1', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
@@ -162131,19 +162131,19 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_slave_bonus_workforce_mult', 'Job Efficiency for Slaves', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_juvenile_employment', 1, 'country', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.1', NULL, NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_juvenile_employment', 2, 'country', 'pop_slave_bonus_workforce_mult', '0.2', NULL, NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_slave_bonus_workforce_mult', 'Job Efficiency for Slaves', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_juvenile_employment', 2, 'country', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.2', NULL, NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_juvenile_employment', 3, 'country', 'pop_slave_bonus_workforce_mult', '0.4', NULL, NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_slave_bonus_workforce_mult', 'Job Efficiency for Slaves', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_juvenile_employment', 3, 'country', 'worker_and_simple_drone_cat_bonus_workforce_mult', '0.4', NULL, NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for & Menial Drones', 1);
+           VALUES ('worker_and_simple_drone_cat_bonus_workforce_mult', 'Job Efficiency for Workers & Menial Drones', 1);
 INSERT INTO tenet (key, name, description, ethics_json, priority, source_civic, potential_json, first_tier, unlock_text, lock_text, sort_order) VALUES ('tenet_idolism', 'Idolism', 'The greatest among us stand as testaments to what drive and purpose can accomplish.', '["ethic_authoritarian"]', 'default', NULL, NULL, 1, NULL, NULL, 5);
 INSERT INTO tenet_swap (tenet_key, trigger_json, name, description, sort_order) VALUES ('tenet_idolism', '{"leaf":"is_gestalt","value":"yes"}', 'High Functionality', 'The more complex the task, the greater the value of the node that accomplishes it.', 0);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_idolism', 1, 'country', 'planet_politicians_unity_produces_add', '0.5', '{"leaf":"is_gestalt","value":"no"}', NULL, 0);
@@ -162214,7 +162214,7 @@ INSERT INTO tenet_swap (tenet_key, trigger_json, name, description, sort_order) 
 INSERT INTO tenet_swap (tenet_key, trigger_json, name, description, sort_order) VALUES ('tenet_surveillance', '{"leaf":"is_machine_empire","value":"yes"}', 'Surveillance', 'Proper operation of the network can be best assured with extensive internal monitoring.', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 1, 'country', 'pop_cat_ruler_bonus_workforce_mult', '0.05', '{"leaf":"is_gestalt","value":"no"}', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 1, 'country', 'planet_enforcers_energy_upkeep_add', '0.25', '{"leaf":"is_gestalt","value":"no"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_enforcers_energy_upkeep_add', 'Energy Upkeep per 100 Enforcers', 0);
@@ -162232,7 +162232,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_pops_upkeep_mult', 'Pop Upkeep', 0);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 2, 'country', 'pop_cat_ruler_bonus_workforce_mult', '0.1', '{"leaf":"is_gestalt","value":"no"}', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 2, 'country', 'planet_enforcers_energy_upkeep_add', '0.5', '{"leaf":"is_gestalt","value":"no"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_enforcers_energy_upkeep_add', 'Energy Upkeep per 100 Enforcers', 0);
@@ -162250,7 +162250,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_pops_upkeep_mult', 'Pop Upkeep', 0);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 3, 'country', 'pop_cat_ruler_bonus_workforce_mult', '0.2', '{"leaf":"is_gestalt","value":"no"}', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for', 1);
+           VALUES ('pop_cat_ruler_bonus_workforce_mult', 'Job Efficiency for Elites', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_surveillance', 3, 'country', 'planet_enforcers_energy_upkeep_add', '1.0', '{"leaf":"is_gestalt","value":"no"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_enforcers_energy_upkeep_add', 'Energy Upkeep per 100 Enforcers', 0);
@@ -162411,10 +162411,10 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('bonus_pop_growth_mult', 'Monthly Organic Pop Growth Multiplier', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 1, 'colony', 'planet_jobs_specialist_produces_mult', '0.001', '{"leaf":"from","value":"scope"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 1, 'colony', 'planet_jobs_specialist_produces_mult', '0.001', '{"leaf":"from","value":"scope"}', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 1, 'colony', 'pop_cat_simple_drone_bonus_workforce_mult', '0.001', '{"leaf":"from","value":"scope"}', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_cat_simple_drone_bonus_workforce_mult', 'Job Efficiency for Menial Drones', 1);
@@ -162423,10 +162423,10 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('bonus_pop_growth_mult', 'Monthly Organic Pop Growth Multiplier', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 2, 'colony', 'planet_jobs_specialist_produces_mult', '0.002', '{"leaf":"from","value":"scope"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 2, 'colony', 'planet_jobs_specialist_produces_mult', '0.002', '{"leaf":"from","value":"scope"}', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 2, 'colony', 'pop_cat_simple_drone_bonus_workforce_mult', '0.002', '{"leaf":"from","value":"scope"}', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_cat_simple_drone_bonus_workforce_mult', 'Job Efficiency for Menial Drones', 1);
@@ -162435,10 +162435,10 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('bonus_pop_growth_mult', 'Monthly Organic Pop Growth Multiplier', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 3, 'colony', 'planet_jobs_specialist_produces_mult', '0.003', '{"leaf":"from","value":"scope"}', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 3, 'colony', 'planet_jobs_specialist_produces_mult', '0.003', '{"leaf":"from","value":"scope"}', NULL, 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES ('planet_jobs_specialist_produces_mult', 'Pop Resource Output', 1);
+           VALUES ('planet_jobs_specialist_produces_mult', 'Specialists Pop Resource Output', 1);
 INSERT INTO tenet_tier_modifier (tenet_key, tier, scope, modifier_key, modifier_value, potential_json, possible_json, sort_order) VALUES ('tenet_laterality', 3, 'colony', 'pop_cat_simple_drone_bonus_workforce_mult', '0.003', '{"leaf":"from","value":"scope"}', NULL, 3);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_cat_simple_drone_bonus_workforce_mult', 'Job Efficiency for Menial Drones', 1);
