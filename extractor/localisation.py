@@ -53,6 +53,17 @@ def set_scripted_loc(mapping: dict[str, str]) -> None:
     _SCRIPTED_LOC.update(mapping)
 
 
+def _scope_name(loc: dict[str, str]):
+    """Substitution for _LOC_SCOPE_NAME: a job's name, else a pop category's, else ''."""
+    def sub(m: re.Match) -> str:
+        scope, plural = m.group(1), '_plural' if m.group(2) else ''
+        job = loc.get(f'job_{scope}{plural}')
+        if job is not None:
+            return job
+        return loc.get(f'{scope}{plural}', '') if scope.startswith('pop_cat_') else ''
+    return sub
+
+
 # Any remaining bracket command, e.g. [This.GetName] — not statically resolvable.
 _LOC_COMMAND    = re.compile(r'\[[^\]]*\]')
 
@@ -205,10 +216,10 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
         s = _SCRIPTED_VAR_REF.sub(
             lambda m: _fmt_scripted(variables[m.group(1)], m.group(2))
             if m.group(1) in variables else m.group(0), s)
-    # [foundry.GetNamePlural] → the job's loc name ("Metallurgists") before the generic
-    # [command] strip would drop it. Non-job scopes fall through and are stripped.
-    s = _LOC_SCOPE_NAME.sub(
-        lambda m: loc.get('job_' + m.group(1) + ('_plural' if m.group(2) else ''), ''), s)
+    # [foundry.GetNamePlural] → the job's loc name ("Metallurgists"), and a stratum's
+    # [pop_cat_worker.GetNamePlural] → "Workers" (4.6's WORKERS_NO_ICON), before the generic
+    # [command] strip would drop them. Other scopes fall through and are stripped.
+    s = _LOC_SCOPE_NAME.sub(_scope_name(loc), s)
     s = _LOC_COMMAND.sub('', s)        # drop leftover [Command.Chain] tags
     s = _LOC_FMT_CODE.sub('', s)       # strip §X colour codes
     s = _LOC_ICON.sub(_render_icon, s) # £icon£ → word (or dropped, if decoration)

@@ -93,6 +93,18 @@ class TestCleanLoc(unittest.TestCase):
                          'produce Unity', loc, keep_newlines=True)
         self.assertEqual(out, 'Happiness.\nCivilians produce Unity')
 
+    def test_a_pop_category_scope_name(self):
+        # 4.6 mod_pop_cat_worker_bonus_workforce_mult: "Job Efficiency for $WORKERS_NO_ICON$",
+        # [pop_cat_worker.GetNamePlural]; read as a job, it came out "Job Efficiency for"
+        loc = {'WORKERS_NO_ICON': '[pop_cat_worker.GetNamePlural]',
+               'pop_cat_worker_plural': 'Workers', 'pop_cat_ruler': 'Elite', 'planet': 'Planet'}
+        self.assertEqual(_clean_loc('Job Efficiency for $WORKERS_NO_ICON$', loc),
+                         'Job Efficiency for Workers')
+        self.assertEqual(_clean_loc('[pop_cat_ruler.GetIcon] [pop_cat_ruler.GetName]', loc),
+                         'Elite')
+        # any other scope is the game's runtime object: never a loc key's text
+        self.assertEqual(_clean_loc('On [planet.GetName]', loc), 'On')
+
     def test_an_icon_opening_a_line_is_no_indent(self):
         # 4.5.2 DYSTOPIAN_LIVING_STANDARDS_POP_EFFECTS: a stratum's icon (dropped) opens a line
         loc = {'WORKERS': '£pop_cat_worker£\u00a0$pop_cat_worker_plural$',
