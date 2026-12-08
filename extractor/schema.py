@@ -785,6 +785,7 @@ CREATE TABLE prescripted_empire (
     planet_class       TEXT,              -- e.g. "pc_desert"
     initializer        TEXT,              -- home-system initializer, e.g. "sol_system_initializer"
     graphical_culture  TEXT,              -- ship appearance, e.g. "reptilian_01"
+    ship_size          TEXT,              -- a nomad's arkship type, e.g. "science_arkship_tier_1"; NULL otherwise
     selectable         INTEGER NOT NULL DEFAULT 1,  -- 0 = design-only template (playable = empire_design_never)
     sort_order         INTEGER NOT NULL DEFAULT 0
 );
