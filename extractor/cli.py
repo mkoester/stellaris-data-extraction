@@ -48,6 +48,7 @@ from .tech_unlocks import extract_tech_unlocks
 from .tech import (extract_fallen_empire_techs, extract_repeatable_techs, extract_techs,
                    prerequisite_blocks)
 from .traditions import extract_edicts_agendas, extract_traditions
+from .textrefs import set_concepts
 from .traits import TRAIT_CATEGORIES, extract_trait_categories, extract_trait_modifiers, extract_traits, is_species_trait_file
 from .triggers import _scripted_trigger_index, _signals, dlc_trigger_map, extract_scripted_triggers
 from .zones import extract_zones
@@ -411,8 +412,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     ascension = compute_ascension_restrictions(install_dir)
     # concepts the effect texts name, whose tooltip is a game object's (description_ref)
     concept_defs = _merge_dir(install_dir / 'common' / 'game_concepts', progress)
-    concepts = concept_overrides(concept_defs)
-    concept_objs = concept_objects(concept_defs)
+    set_concepts(concept_overrides(concept_defs), concept_objects(concept_defs))
     dlc_triggers = dlc_trigger_map(trait_idx)
     civic_order = 0
     for fn, ctype in civic_files:
@@ -422,7 +422,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             civic_order = extract_civics(parse_file(f), ctype, loc, scripted_vars, w,
                                          civic_order, args.verbose, ascension,
-                                         dlc_triggers, concepts, concept_objs)
+                                         dlc_triggers)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -453,7 +453,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             origin_order = extract_origins(parse_file(f), nonsel, loc, scripted_vars, w,
                                            origin_order, args.verbose, ascension, init_custom,
-                                           dlc_triggers, concepts, concept_objs)
+                                           dlc_triggers)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 

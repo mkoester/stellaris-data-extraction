@@ -302,13 +302,13 @@ CREATE TABLE civic (
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 
--- What a civic's or origin's effect text names, with the game's tooltip for it: each
--- concept tag (`['concept_robot_assembly_plant', …]`, `['trait:…']`) and job (£job_x£ icon,
--- [x.GetName]) whose name the cleaned `description` contains. The tooltip is the concept's
--- `_desc`, or the object's its `tooltip_override` names (common/game_concepts), or the job's
--- effect text.
+-- What an effect text names (a civic's, origin's, council seat's, edict's, agenda's or
+-- building's), with the game's tooltip for it: each concept tag (`['concept_robot_assembly_plant',
+-- …]`, `['trait:…']`) and job (£job_x£ icon, [x.GetName]) whose name the cleaned text contains (a
+-- council seat: `effect` and `description`). The tooltip is the concept's `_desc`, or the
+-- object's its `tooltip_override` names (common/game_concepts), or the job's effect text.
 CREATE TABLE description_ref (
-    source     TEXT NOT NULL,     -- 'civic' | 'origin'
+    source     TEXT NOT NULL,     -- 'civic' | 'origin' | 'council_position' | 'edict' | 'agenda' | 'building'
     source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
     label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
     ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
@@ -32215,6 +32215,7 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_idealistic_foundation', 'pop_amenities_usage_mult', '-0.015', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_amenities_usage_mult', 'Pop Amenities Usage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_idyllic_bloom', 'Gaia Seeders', 'building:building_gaiaseeders', 'building:building_gaiaseeders', NULL, 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32283,6 +32284,7 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_meritocracy', 'species_leader_exp_gain', '0.025', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('species_leader_exp_gain', 'Leader Experience Gain', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_mining_guilds', 'Miners', 'job:miner', 'job:miner', 'Miners produce Minerals', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32398,6 +32400,10 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_slaver_guilds', 'pop_slave_happiness', '0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('pop_slave_happiness', 'Slave Happiness', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_technocracy', 'Researchers', 'job:researcher', 'job:researcher', 'Researchers turn Consumer Goods into Physics Society Engineering Research', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_technocracy', 'Biologists', 'job:biologist', 'job:biologist', 'Biologists turn Consumer Goods into Society Research', 2);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_technocracy', 'Engineers', 'job:engineer', 'job:engineer', 'Engineers turn Consumer Goods into Engineering Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_technocracy', 'Physicists', 'job:physicist', 'job:physicist', 'Physicists turn Consumer Goods into Physics Research', 4);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32435,16 +32441,22 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_technocracy', 'planet_physicists_consumer_goods_upkeep_add', '0.1', 5);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_physicists_consumer_goods_upkeep_add', 'Consumer Goods Upkeep per 100 Physicists', 0);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_toxic_baths', 'Mutagenic Spas', 'building:building_toxic_bath', 'building:building_toxic_bath', 'Though Mutagenic Spas are highly advanced therapeutic centers with well-documented health benefits, to some, the methods employed remain disgusting. Each drop of bath liquid is more mutagenic than most banned substances in the galaxy.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_toxic_baths', 'Spa Attendant', 'job:bath_attendant', 'job:bath_attendant', 'Trained Attendants for the Mutagenic Spas. Their purpose in life is to ensure their clients'' continued health through a variety of services, including intemperate detoxification and carefully curated genotype degeneration.', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
                    VALUES ('councilor_toxic_baths', 'civic_toxic_baths', NULL, 'Warden of the Baths', 'The Warden of the Baths promotes the importance and benefits of the bathing rituals.', 'scientist,official', 'Spa Attendant Jobs from Mutagenic Spas: +20
 Additional Effects from Substance Abuser: Spa Attendant Jobs from Mutagenic Spas: +10', 63);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_toxic_baths_individual_machine', 'Hyper Lubrication Basin', 'building:building_toxic_bath_machine', 'building:building_toxic_bath_machine', 'Hyper Lubrication Basins are the most logical answer to emerging problems of friction, over-heating, and static electricity during the maintenance process of complex units.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_toxic_baths_individual_machine', 'Spa Attendant', 'job:bath_attendant', 'job:bath_attendant', 'Trained Attendants for the Mutagenic Spas. Their purpose in life is to ensure their clients'' continued health through a variety of services, including intemperate detoxification and carefully curated genotype degeneration.', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
                    VALUES ('councilor_toxic_baths_individual_machine', 'civic_toxic_baths_individual_machine', NULL, 'Terminal Overseer', 'The Terminal Overseer regulates the use of the Basins.', 'scientist,official', 'Spa Attendant Jobs from Hyper Lubrication Basin: +20
 Additional Effects from Substance Abuser: Spa Attendant Jobs from Hyper Lubrication Basin: +10', 64);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_corporate_toxic_baths_individual_machine', 'Hyper Lubrication Basin', 'building:building_toxic_bath_machine', 'building:building_toxic_bath_machine', 'Hyper Lubrication Basins are the most logical answer to emerging problems of friction, over-heating, and static electricity during the maintenance process of complex units.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_corporate_toxic_baths_individual_machine', 'Spa Attendant', 'job:bath_attendant', 'job:bath_attendant', 'Trained Attendants for the Mutagenic Spas. Their purpose in life is to ensure their clients'' continued health through a variety of services, including intemperate detoxification and carefully curated genotype degeneration.', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32661,6 +32673,8 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_corporate_relentless_industrialists', 'planet_miners_minerals_produces_mult', '0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_miners_minerals_produces_mult', 'Minerals Produced from Miners', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_corporate_toxic_baths', 'Mutagenic Spas', 'building:building_toxic_bath', 'building:building_toxic_bath', 'Though Mutagenic Spas are highly advanced therapeutic centers with well-documented health benefits, to some, the methods employed remain disgusting. Each drop of bath liquid is more mutagenic than most banned substances in the galaxy.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_corporate_toxic_baths', 'Spa Attendant', 'job:bath_attendant', 'job:bath_attendant', 'Trained Attendants for the Mutagenic Spas. Their purpose in life is to ensure their clients'' continued health through a variety of services, including intemperate detoxification and carefully curated genotype degeneration.', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32692,6 +32706,7 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_free_traders', 'commercial_pact_mult', '0.02', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('commercial_pact_mult', 'Commercial Pact Effectiveness', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_gospel_of_the_masses', 'Temple of Prosperity', 'building:building_temple_of_prosperity', 'building:building_temple_of_prosperity', 'A high-security temple that spreads the gospel of the Megachurch that built it.', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32730,6 +32745,7 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_permanent_employment', 'bonus_pop_growth_mult', '0.01', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('bonus_pop_growth_mult', 'Monthly Organic Pop Growth Multiplier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_private_military_companies', 'Soldiers', 'job:soldier', 'job:soldier', 'Soldiers increase Naval Capacity, Stability, and spawn Defense Army Defense Armies', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -32860,6 +32876,7 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_gestalt_regulatory', 'planet_crime_no_happiness_add', '-3.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_crime_no_happiness_add', 'Deviancy', 0);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_psionic_sovereign', 'Telepaths', 'job:telepath', 'job:telepath', 'Telepaths produce Unity, decrease Crime, and provide a general productivity boost on the colony.', 1);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -33490,6 +33507,8 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_energy_curator', 'species_leader_exp_gain', '0.03', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('species_leader_exp_gain', 'Leader Experience Gain', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_chief_medium', 'Cycle', 'concept_sb_cycle', NULL, NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_chief_medium', 'Bureaucrats', 'job:bureaucrat', 'job:bureaucrat', 'Bureaucrats turn Consumer Goods into Unity', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -33590,6 +33609,8 @@ INSERT OR IGNORE INTO council_position_modifier
                        VALUES ('councilor_secret_societies_corporate', 'espionage_operation_speed_mult', '0.025', 2);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('espionage_operation_speed_mult', 'Operation Speed', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_executive_astrologist', 'Cycle', 'concept_sb_cycle', NULL, NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('council_position', 'councilor_executive_astrologist', 'Bureaucrats', 'job:bureaucrat', 'job:bureaucrat', 'Bureaucrats turn Consumer Goods into Unity', 2);
 INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
                         sort_order)
@@ -44994,6 +45015,8 @@ INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amo
 INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amount, trigger_json, sort_order) VALUES ('building_resource', 'building_posthumous_employment_center', 'cost', 1, 'rare_crystals', '40.0', '{"leaf":"is_nomadic","value":"yes"}', 1);
 INSERT OR REPLACE INTO build_time (key, days) VALUES ('building_posthumous_employment_center', '360.0');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_permanent_employment', 'building_posthumous_employment_center');
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_technician_1', 'Technician', 'job:technician', 'job:technician', 'Technicians produce Energy Credits', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_technician_1', 'Tech-Drone', 'job:technician_drone', 'job:technician_drone', 'Tech-Drones produce Energy Credits', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_technician_1', 'Automation Building: Technician', 'pop_assembly', 'A plaque on the wall reads: ''It automates.''
 This building will automate a portion of Technician and Tech-Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 31);
 INSERT OR IGNORE INTO building_resource
@@ -45013,6 +45036,8 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_automation_technician_1', 'planet', 'job_technician_drone_automated_workforce_mult', '0.25', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('job_technician_drone_automated_workforce_mult', 'Tech-Drones Automated Workforce', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_technician_2', 'Technician', 'job:technician', 'job:technician', 'Technicians produce Energy Credits', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_technician_2', 'Tech-Drone', 'job:technician_drone', 'job:technician_drone', 'Tech-Drones produce Energy Credits', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_technician_2', 'Optimization Building: Technician', 'pop_assembly', 'Those who have been there say, ''It optimizes.''
 This building will automate a portion of Technician and Tech-Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 32);
 INSERT OR IGNORE INTO building_resource
@@ -45032,6 +45057,8 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_automation_technician_2', 'planet', 'job_technician_drone_automated_workforce_mult', '0.5', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('job_technician_drone_automated_workforce_mult', 'Tech-Drones Automated Workforce', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_miner_1', 'Miner', 'job:miner', 'job:miner', 'Miners produce Minerals', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_miner_1', 'Mining Drone', 'job:mining_drone', 'job:mining_drone', 'Mining Drones produce Minerals', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_miner_1', 'Automation Building: Miner', 'pop_assembly', 'A plaque on the wall reads: ''It automates.''
 This building will automate a portion of Miner and Mining Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 33);
 INSERT OR IGNORE INTO building_resource
@@ -45051,6 +45078,8 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_automation_miner_1', 'planet', 'job_mining_drone_automated_workforce_mult', '0.25', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('job_mining_drone_automated_workforce_mult', 'Mining Drones Automated Workforce', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_miner_2', 'Miner', 'job:miner', 'job:miner', 'Miners produce Minerals', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_miner_2', 'Mining Drone', 'job:mining_drone', 'job:mining_drone', 'Mining Drones produce Minerals', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_miner_2', 'Optimization Building: Miner', 'pop_assembly', 'Those who have been there say, ''It optimizes.''
 This building will automate a portion of Miner and Mining Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 34);
 INSERT OR IGNORE INTO building_resource
@@ -45070,6 +45099,8 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_automation_miner_2', 'planet', 'job_mining_drone_automated_workforce_mult', '0.5', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('job_mining_drone_automated_workforce_mult', 'Mining Drones Automated Workforce', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_farmer_1', 'Farmer', 'job:farmer', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_farmer_1', 'Agri-Drone', 'job:agri_drone', 'job:agri_drone', 'Agri-Drones produce Food', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_farmer_1', 'Automation Building: Farmer', 'pop_assembly', 'A plaque on the wall reads: ''It automates.''
 This building will automate a portion of Farmer and Agri-Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 35);
 INSERT OR IGNORE INTO building_resource
@@ -45089,6 +45120,8 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_automation_farmer_1', 'planet', 'job_agri_drone_automated_workforce_mult', '0.25', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('job_agri_drone_automated_workforce_mult', 'Agri-Drones Automated Workforce', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_farmer_2', 'Farmer', 'job:farmer', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_automation_farmer_2', 'Agri-Drone', 'job:agri_drone', 'job:agri_drone', 'Agri-Drones produce Food', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_automation_farmer_2', 'Optimization Building: Farmer', 'pop_assembly', 'Those who have been there say, ''It optimizes.''
 This building will automate a portion of Farmer and Agri-Drone jobs.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"leaf":"is_tankbound_empire","value":"no"}]}', 36);
 INSERT OR IGNORE INTO building_resource
@@ -54054,6 +54087,7 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_storm_attraction_center', 'planet', 'storm_attraction_field_modifier', '0.4', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('storm_attraction_field_modifier', 'Storm Attraction Field Modifier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_advanced_storm_attraction_center', 'Storm Attraction Center', 'building:building_storm_attraction_center', 'building:building_storm_attraction_center', 'Through the careful manipulation of gravitational forces, these facilities attract nearby cosmic storms.', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_advanced_storm_attraction_center', 'Advanced Storm Attraction Center', 'research', 'Advanced insights into dark energy allow us to supercharge each Storm Attraction Center and draw in cosmic storms even more efficiently.', NULL, NULL, NULL, NULL, NULL, '{"leaf":"is_wilderness_empire","value":"no"}', 358);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_advanced_storm_attraction_center', 'cost', 'rare_crystals', '50.0', 0);
@@ -54105,6 +54139,7 @@ INSERT OR IGNORE INTO building_modifier
                        VALUES ('building_advanced_storm_repellent_center', 'planet', 'storm_repelling_field_modifier', '0.6', NULL, 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('storm_repelling_field_modifier', 'Storm Repulsion Field Modifier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_storm_resistant_production', 'Storm Relief Center', 'building:building_storm_resistant_production', 'building:building_storm_resistant_production', 'This aid center assists local efforts to negate the impact of a cosmic storm on colony production. Through efficient coordination and communication, the Storm Relief Center allows for quick deployment of rescue teams, as well as improving the conditions for planet-wide trade.', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_storm_resistant_production', 'Storm Relief Center', 'resource', 'This aid center assists local efforts to negate the impact of a cosmic storm on colony production. Through efficient coordination and communication, the Storm Relief Center allows for quick deployment of rescue teams, as well as improving the conditions for planet-wide trade.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_wilderness_empire","value":"no"},{"op":"not","args":[{"leaf":"has_origin","value":"origin_storm_chasers"}]}]},{"op":"or","args":[{"leaf":"is_ai","value":"no"},{"leaf":"solar_system","value":"scope"}]}]}', 361);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_storm_resistant_production', 'cost', 'minerals', '400.0', 0);
@@ -54116,6 +54151,7 @@ INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amo
 INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amount, trigger_json, sort_order) VALUES ('building_resource', 'building_storm_resistant_production', 'upkeep', 1, 'energy', '2.0', '{"leaf":"has_modifier","value":"storm_hunkered_down_modifier"}', 3);
 INSERT OR REPLACE INTO build_time (key, days) VALUES ('building_storm_resistant_production', '360.0');
 INSERT OR IGNORE INTO building_job (building_key, job, amount, sort_order) VALUES ('building_storm_resistant_production', 'clerk', '200.0', 0);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_advanced_storm_resistant_production', 'Storm Relief Center', 'building:building_storm_resistant_production', 'building:building_storm_resistant_production', 'This aid center assists local efforts to negate the impact of a cosmic storm on colony production. Through efficient coordination and communication, the Storm Relief Center allows for quick deployment of rescue teams, as well as improving the conditions for planet-wide trade.', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_advanced_storm_resistant_production', 'Storm Nullifier', 'resource', 'By adding weather control systems to each Storm Relief Center, the negative effects of cosmic storms are significantly lessened. Additionally, rescue teams can be deployed even more efficiently and planetary trade is almost impervious to local weather conditions.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"op":"or","args":[{"leaf":"is_wilderness_empire","value":"no"},{"op":"not","args":[{"leaf":"has_origin","value":"origin_storm_chasers"}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"is_ai","value":"yes"},{"leaf":"solar_system","value":"scope"}]},{"op":"not","args":[{"leaf":"is_ai","value":"yes"}]}]}]}', 362);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_advanced_storm_resistant_production', 'cost', 'rare_crystals', '50.0', 0);
@@ -54128,6 +54164,7 @@ INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amo
 INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amount, trigger_json, sort_order) VALUES ('building_resource', 'building_advanced_storm_resistant_production', 'upkeep', 1, 'energy', '5.0', '{"leaf":"has_modifier","value":"storm_hunkered_down_modifier"}', 4);
 INSERT OR REPLACE INTO build_time (key, days) VALUES ('building_advanced_storm_resistant_production', '480.0');
 INSERT OR IGNORE INTO building_job (building_key, job, amount, sort_order) VALUES ('building_advanced_storm_resistant_production', 'clerk', '200.0', 0);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_adakkaria_patriotic_institute', 'Patriotic Institute of Celebration', 'building:building_adakkaria_patriotic_institute', 'building:building_adakkaria_patriotic_institute', 'The Patriotic Institute of Celebration is a trove of advanced insights into the sentient condition. Here we empower people to cultivate their inner tempest while avoiding the luring song of the Convention''s cruelty.', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_adakkaria_patriotic_institute', 'Patriotic Institute of Celebration', 'resource', 'The Patriotic Institute of Celebration is a trove of advanced insights into the sentient condition. Here we empower people to cultivate their inner tempest while avoiding the luring song of the Convention''s cruelty.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"has_country_flag","value":"adakkaria_world_found"},{"leaf":"has_carrier_flag","value":"adSul_capital"}]}', 363);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_adakkaria_patriotic_institute', 'cost', 'sr_zro', '20.0', 0);
@@ -54158,6 +54195,7 @@ INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_a
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_astrometeorology_hive', 'building_astrometeorology_observation_center');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_astrometeorology_machine', 'building_astrometeorology_observation_center');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_astrometeorology_megacorp', 'building_astrometeorology_observation_center');
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_storm_summoning_theater', 'Storm Dancers', 'job:storm_dancer', 'job:storm_dancer', 'Entertainers turn Consumer Goods into Unity and Amenities', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_storm_summoning_theater', 'Storm Summoning Theater', 'amenity', 'A merriment of art and technology, the excited gyrations of our Storm Dancers help to entice cosmic storms.', NULL, NULL, NULL, NULL, NULL, '{"leaf":"is_storm_callers_empire","value":"yes"}', 365);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_storm_summoning_theater', 'cost', 'minerals', '400.0', 0);
@@ -54184,6 +54222,8 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('storm_attraction_field_modifier', 'Storm Attraction Field Modifier', 1);
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_storm_callers', 'building_storm_summoning_theater');
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('civic_storm_callers_megacorp', 'building_storm_summoning_theater');
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_storm_holo_theater', 'Storm Dancers', 'job:storm_dancer', 'job:storm_dancer', 'Entertainers turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_storm_holo_theater', 'Storm Holo Hall', 'building:building_storm_holo_theater', 'building:building_storm_holo_theater', 'Broadcast over the entire planet and beyond, the Storm Holo Hall expands the reach of our hypnotic Storm Dancers.', 2);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_storm_holo_theater', 'Storm Holo Hall', 'amenity', 'Broadcast over the entire planet and beyond, the Storm Holo Hall expands the reach of our hypnotic Storm Dancers.', NULL, NULL, NULL, NULL, NULL, '{"leaf":"is_storm_callers_empire","value":"yes"}', 366);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_storm_holo_theater', 'cost', 'volatile_motes', '50.0', 0);
@@ -56217,6 +56257,7 @@ INSERT OR IGNORE INTO building_modifier
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_orbital_bombardment_damage', 'Orbital Bombardment Damage', 1);
 INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES ('origin_mindwardens', 'building_ancient_ward_2');
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('building', 'building_materiality_engine', 'Materiality Engine', 'building:building_materiality_engine', 'building:building_materiality_engine', 'The psionic energy of the Shroud adjoins every point in the physical galaxy. The Materiality Engine exploits this interface, making it possible to reach across dimensions and materialize valuable components and resources.', 1);
 INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES ('building_materiality_engine', 'Materiality Engine', 'manufacturing', 'The psionic energy of the Shroud adjoins every point in the physical galaxy. The Materiality Engine exploits this interface, making it possible to reach across dimensions and materialize valuable components and resources.', NULL, NULL, NULL, NULL, NULL, '{"op":"and","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"leaf":"has_origin","value":"origin_shroud_forged"}]}', 488);
 INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES ('building_materiality_engine', 'cost', 'sr_zro', '10.0', 0);
@@ -108825,6 +108866,7 @@ INSERT INTO tradition_modifier
                    VALUES ('zro_crystal_machine', 'leader_lifespan_add', '30.0', NULL, 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('leader_lifespan_add', 'Leader Lifespan', 1);
+INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES ('edict', 'damn_the_consequences', 'Edict Fund', 'concept_edict_fund', NULL, 'The Edict Fund is a fixed pool of Unity dedicated to Edict upkeep. If upkeep surpasses the Edict Fund capacity, additional Unity is consumed.', 1);
 INSERT INTO edict (key, name, description, category, length, cost_json,
                potential_json, allow_json, unlocked_by_json, prerequisites_json, tooltip, sort_order)
                VALUES ('damn_the_consequences', 'Damn the Consequences', 'This Edict pushes our genetic modifications to the very limit, doubling their effect but also causing an increased amount of terrible side-effects, including sudden catastrophic combustion.

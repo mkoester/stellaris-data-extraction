@@ -15,6 +15,7 @@ from .traditions import dumps
 from .triggers import _scripted_trigger_index, dlc_trigger_map, empire_trigger, normalize_trigger
 from .values import _as_blocks, _flatten_text, _resolve_modifier_float, _resolve_var, _to_list
 from .writer import Writer
+from .textrefs import write_description_refs
 
 
 def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
@@ -52,7 +53,9 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
                 continue  # skip un-named/internal building entries
             name = _clean_loc(raw_name, loc)
             raw_desc = loc.get(key + '_desc')
-            desc = _clean_loc(raw_desc, loc, keep_newlines=True) if raw_desc else None
+            refs: list[tuple[str, str]] = []
+            desc = _clean_loc(raw_desc, loc, keep_newlines=True, refs=refs) if raw_desc else None
+            write_description_refs(w, 'building', key, [desc], refs, loc, variables)
             category = bdef.get('category')
             category = category if isinstance(category, str) else None
             owner_type = bdef.get('owner_type')

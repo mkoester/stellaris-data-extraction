@@ -4,7 +4,8 @@ from pathlib import Path
 import json
 import re
 from .clausewitz import IfBlock, parse_file
-from .localisation import _clean_loc, join_texts, ref_object, ref_tooltip, shown_alone
+from .localisation import _clean_loc, join_texts
+from .textrefs import write_description_refs
 from .modifiers import _write_modifier_label
 from .triggers import _scripted_trigger_index, _trigger_values, dlc_trigger_map, normalize_trigger
 from .values import _as_blocks, _resolve_modifier_float, _to_list
@@ -315,23 +316,6 @@ def _write_granted_traits(w: Writer, owner_key: str, cdef: dict) -> None:
                   (owner_key, t))
 
 
-def _write_description_refs(w: Writer, source: str, key: str, description: str | None,
-                            refs: list[tuple[str, str]], loc: dict[str, str],
-                            concepts: dict[str, str], variables: dict[str, float],
-                            objects: dict[str, str]) -> None:
-    """description_ref rows: each name `refs` recorded that the description shows, once, in
-    order of appearance, with its tooltip. A name seen only inside a longer one is left out
-    ("Executive" in "Executives")."""
-    seen: set[str] = set()
-    for label, ref in refs:
-        if not label or label in seen or not shown_alone(label, [l for l, _ in refs], description):
-            continue
-        seen.add(label)
-        w.execute("INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                  (source, key, label, ref, ref_object(ref, objects),
-                   ref_tooltip(ref, loc, concepts, variables), len(seen)))
-
-
 def _civic_requirements(cdef: dict) -> list[tuple[str, str, str, int]]:
     """Eligibility rows [(kind, operator, value, group_id)] from the top level of a
     civic's potential + possible blocks. (Deeply nested OR-of-different-kinds gates —
@@ -389,9 +373,7 @@ def playable_dlc(playable, dlc_triggers: dict[str, str] | None = None) -> str | 
 def extract_civics(data: dict, civic_type: str, loc: dict[str, str],
                    scripted_vars: dict[str, float], w: Writer, order_start: int,
                    verbose: bool, ascension: dict[str, dict],
-                   dlc_triggers: dict[str, str] | None = None,
-                   concepts: dict[str, str] | None = None,
-                   objects: dict[str, str] | None = None) -> int:
+                   dlc_triggers: dict[str, str] | None = None) -> int:
     """Extract one civics file; all its civics share `civic_type`. Returns the next
     sort_order so successive files keep a stable global order."""
     variables: dict[str, float] = dict(scripted_vars)
@@ -426,8 +408,7 @@ def extract_civics(data: dict, civic_type: str, loc: dict[str, str],
         refs: list[tuple[str, str]] = []
         description = (_clean_loc(raw_desc, loc, keep_newlines=True, variables=variables,
                                   refs=refs) if raw_desc else None)
-        _write_description_refs(w, 'civic', key, description, refs, loc, concepts or {}, variables,
-                                objects or {})
+        write_description_refs(w, 'civic', key, [description], refs, loc, variables)
         icon = cdef.get('icon')
         icon = icon.strip('"') if isinstance(icon, str) else None
         # `modification = no` → the civic can't be added/removed via a government
@@ -807,14 +788,17 @@ def extract_council_positions(install_dir: Path, loc: dict[str, str],
                                          variables)
             name = _clean_loc(loc[key], loc) if key in loc else None
             raw_desc = loc.get(f'{key}_desc')
-            desc = (_clean_loc(raw_desc.replace('$TITLE$', name or ''), loc)
+            refs: list[tuple[str, str]] = []
+            desc = (_clean_loc(raw_desc.replace('$TITLE$', name or ''), loc, refs=refs)
                     if raw_desc else None)
             classes = [c for c in _to_list(cdef.get('leader_class')) if isinstance(c, str)]
             tts = [loc[t] for t in (cdef.get('custom_tooltip'),
                                     cdef.get('custom_tooltip_with_modifiers'))
                    if isinstance(t, str) and t in loc]
-            effect = join_texts(_clean_loc(t, loc, keep_newlines=True, variables=variables)
+            effect = join_texts(_clean_loc(t, loc, keep_newlines=True, variables=variables,
+                                           refs=refs)
                                 for t in tts)
+            write_description_refs(w, 'council_position', key, [effect, desc], refs, loc, variables)
             w.execute(
                 """INSERT OR REPLACE INTO council_position
                        (key, civic_key, possible_json, name, description, leader_classes, effect,
@@ -864,9 +848,7 @@ def extract_origins(data: dict, force_nonselectable: bool, loc: dict[str, str],
                     scripted_vars: dict[str, float], w: Writer, order_start: int,
                     verbose: bool, ascension: dict[str, dict],
                     init_custom: set[str],
-                    dlc_triggers: dict[str, str] | None = None,
-                    concepts: dict[str, str] | None = None,
-                   objects: dict[str, str] | None = None) -> int:
+                    dlc_triggers: dict[str, str] | None = None) -> int:
     """Extract one origins file. `force_nonselectable` marks every origin in it
     non-selectable (the non-playable file). Returns the next sort_order."""
     variables: dict[str, float] = dict(scripted_vars)
@@ -903,8 +885,7 @@ def extract_origins(data: dict, force_nonselectable: bool, loc: dict[str, str],
         refs: list[tuple[str, str]] = []
         description = (_clean_loc(raw_desc, loc, keep_newlines=True, variables=variables,
                                   refs=refs) if raw_desc else None)
-        _write_description_refs(w, 'origin', key, description, refs, loc, concepts or {}, variables,
-                                objects or {})
+        write_description_refs(w, 'origin', key, [description], refs, loc, variables)
         icon = odef.get('icon')
         icon = icon.strip('"') if isinstance(icon, str) else None
 
