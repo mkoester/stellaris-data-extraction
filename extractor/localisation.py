@@ -7,18 +7,25 @@ import re
 _LOC_INLINE_REF = re.compile(r'\$([\w.]+)\$')
 _LOC_FMT_CODE   = re.compile(r'§.')          # §X / §! colour codes
 _LOC_ICON       = re.compile(r'£(\w+?)(?:\|\w+)?£')  # £icon£ (or £icon|frame£)
+_LOC_JOB_ICON   = re.compile(r'£job_(\w+?)(?:\|\w+)?£')  # a job's icon: the job is named next to it
+_LOC_JOB_REF    = re.compile(r'\$job_(\w+?)(_plural)?(?:_with_icon)?\$')  # a job's name
 # Scripted-loc concept tag: ['concept_key'], ['type:key'] (e.g. ['technology:tech_x'],
 # ['building:building_x']), each optionally with ', inline display text'.
 _LOC_CONCEPT    = re.compile(r"\['([\w:]+)'(?:,\s*([^\]]*))?\]")
 
-def _concept_sub(m: re.Match) -> str:
+def _concept_sub(m: re.Match, loc: dict[str, str] | None = None,
+                 refs: list[tuple[str, str]] | None = None) -> str:
     """['concept_x'] / ['type:key'] → the inline text if given, else a $key$ ref the
-    expansion loop resolves (['technology:tech_psionic_aura'] → $tech_psionic_aura$)."""
+    expansion loop resolves (['technology:tech_psionic_aura'] → $tech_psionic_aura$).
+    An icon in the inline text only decorates the name, so it goes (['concept_powered_exoskeletons',
+    £engineering_research£ $tech_…$] read "Engineering Research Powered Exoskeletons").
+    With `refs`, the name shown and the tag's token are recorded: what the text names."""
     token, inline = m.group(1), m.group(2)
-    if inline:
-        return inline
     key = token.rsplit(':', 1)[1] if ':' in token else token   # policy:<policy>:<option> → option
-    return f'${key}$'
+    text = _LOC_ICON.sub('', inline).strip() if inline else f'${key}$'
+    if refs is not None and loc is not None:
+        refs.append((_clean_loc(text, loc), token))
+    return text
 # A job-scope name command, e.g. [foundry.GetNamePlural] — resolvable to the job's loc
 # name ("Metallurgists"). Used in swap tooltips ("X are replaced with Y").
 _LOC_SCOPE_NAME = re.compile(r'\[(\w+)\.GetName(Plural)?(?:WithIcon)?\]')
@@ -187,7 +194,8 @@ def _fmt_scripted(value: float, fmt: str | None) -> str:
     return out + ('%' if pct else '')
 
 def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
-               variables: dict[str, float] | None = None) -> str:
+               variables: dict[str, float] | None = None,
+               refs: list[tuple[str, str]] | None = None) -> str:
     """Expand $KEY$ refs and ['concept', …] scripted-loc tags (up to 6 rounds),
     strip §X colour codes and [command] tags, and resolve £icon£ refs.
 
@@ -198,14 +206,22 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
     ("£official£ Official Capacity" → "Official Capacity"). With keep_newlines=True
     the loc's \\n line breaks are preserved (tooltip rules stay on separate lines);
     otherwise everything collapses to one space-joined line (names, labels). When
-    `variables` is given, $@scripted_var|fmt$ refs are resolved to formatted numbers."""
+    `variables` is given, $@scripted_var|fmt$ refs are resolved to formatted numbers.
+    With `refs`, every (name, token) the text names is appended: concept tags
+    (`concept_x`, `trait:trait_x`) and jobs (`job:<job>`, from a £job_x£ icon or a
+    [x.GetName] command); `ref_tooltip` gives each one's tooltip. A name the cleaned text does
+    not contain can be among them: the caller keeps those it finds."""
     # Concept tags and $KEY$ refs are interleaved each round: a $KEY$ can expand to text
     # that itself contains ['concept'] tags (and vice-versa), so resolve both until the
     # string stops changing — otherwise nested concepts survive only to be stripped as
     # [commands] below, leaving gaps (e.g. "Homeworld has a .").
     for _ in range(6):
         before = s
-        s = _LOC_CONCEPT.sub(_concept_sub, s)   # ['concept'] / ['type:key'] tags
+        s = _LOC_CONCEPT.sub(lambda m: _concept_sub(m, loc, refs), s)  # ['concept'] / ['type:key']
+        if refs is not None:   # $job_foundry_plural$, $job_foundry_plural_with_icon$ name a job
+            for m in _LOC_JOB_REF.finditer(s):
+                if name := loc.get(f'job_{m.group(1)}{m.group(2) or ""}'):
+                    refs.append((_clean_loc(name, loc), f'job:{m.group(1)}'))
         s = _LOC_INLINE_REF.sub(lambda m: loc.get(m.group(1), m.group(0)), s)  # $KEY$
         s = _LOC_SCRIPTED.sub(  # [GetResearcherPluralWithIcon] → $job_researcher_plural…$
             lambda m: f'${_SCRIPTED_LOC[m.group(1)]}$' if m.group(1) in _SCRIPTED_LOC
@@ -219,6 +235,15 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
     # [foundry.GetNamePlural] → the job's loc name ("Metallurgists"), and a stratum's
     # [pop_cat_worker.GetNamePlural] → "Workers" (4.6's WORKERS_NO_ICON), before the generic
     # [command] strip would drop them. Other scopes fall through and are stripped.
+    if refs is not None:
+        for m in _LOC_SCOPE_NAME.finditer(s):   # [foundry.GetNamePlural] names a job
+            name = loc.get(f'job_{m.group(1)}{"_plural" if m.group(2) else ""}')
+            if name:
+                refs.append((_clean_loc(name, loc), f'job:{m.group(1)}'))
+        for m in _LOC_JOB_ICON.finditer(s):     # £job_executive£ §Y$job_executive_plural$§!
+            for suffix in ('', '_plural'):
+                if name := loc.get(f'job_{m.group(1)}{suffix}'):
+                    refs.append((_clean_loc(name, loc), f'job:{m.group(1)}'))
     s = _LOC_SCOPE_NAME.sub(_scope_name(loc), s)
     s = _LOC_COMMAND.sub('', s)        # drop leftover [Command.Chain] tags
     s = _LOC_FMT_CODE.sub('', s)       # strip §X colour codes
@@ -238,23 +263,64 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
             rows.append(((len(raw) - len(raw.lstrip())) // 4, content))
     if not keep_newlines:
         return re.sub(r'\s+', ' ', ' '.join(c for _, c in rows)).strip()
-    # Tooltip: one rule per line, "- " bullet stripped. A more-indented line is a
-    # sub-item of the line above (e.g. a tech under "Additional Starting
-    # Technologies:") — fold it back up instead of leaving it dangling.
+    # Tooltip: one rule per line, "- " bullet stripped. A more-indented line under a
+    # header is one of its items — a tech under "Additional Starting Technologies:", a
+    # modifier under "Mechanical Pops" — fold it up instead of leaving it dangling. A
+    # header ends in ':', or has no ':' at all and ends no sentence. Under any other line
+    # an indented one stays a line of its own: Mechanist's "Robot Pops: 800" is followed by
+    # an indented "Mechanical Trait: Adaptive Frames", which is no item of it, and "Gain
+    # access to the Cybernetics tradition tree." by "Requires an available Tradition slot".
     out: list[str] = []
     out_indents: list[int] = []
+    headers: list[bool] = []   # the line, as written, is a header
     for indent, content in rows:
         body = re.sub(r'^[-•]\s*', '', content).strip()
-        # More indented than the line it would attach to → it's a sub-item; fold it up.
-        # Compare to that line's indent (not the previous row's) so several siblings at
-        # the same sub-indent all join: "Terms:" + a + b + c. After a colon the first
-        # joins with a space, the rest as a comma list.
-        if out and indent > out_indents[-1]:
+        # Compare to the indent of the line it would attach to (not the previous row's)
+        # so several siblings at the same sub-indent all join: "Terms:" + a + b + c.
+        # The first joins with a space, the rest as a comma list.
+        if out and indent > out_indents[-1] and headers[-1]:
             out[-1] += (' ' if out[-1].rstrip().endswith(':') else ', ') + body
         else:
             out.append(body)
             out_indents.append(indent)
+            b = body.rstrip()
+            headers.append(b.endswith(':') or (':' not in b and not b.endswith(('.', '!', '?'))))
     return '\n'.join(out)
+
+
+def concept_overrides(concepts: dict) -> dict[str, str]:
+    """common/game_concepts (parsed, merged) → {concept: its `tooltip_override`}, for the
+    concepts whose tooltip is a game object's (`trait:trait_auto_mod_robotic`). Pure."""
+    return {key: str(d['tooltip_override']).strip('"') for key, d in sorted(concepts.items())
+            if isinstance(d, dict) and isinstance(d.get('tooltip_override'), str)}
+
+
+def shown_alone(label: str, labels: list[str], text: str | None) -> bool:
+    """Whether `text` shows `label` other than as part of a longer one of `labels`
+    ("Executive" only inside "Executives": no). Pure."""
+    rest = text or ''
+    for longer in sorted({l for l in labels if label in l and l != label}, key=len, reverse=True):
+        rest = rest.replace(longer, '\0')
+    return label in rest
+
+
+def ref_tooltip(token: str, loc: dict[str, str], overrides: dict[str, str],
+                variables: dict[str, float] | None = None) -> str | None:
+    """The game's tooltip for what a text names (a `refs` token of _clean_loc), cleaned:
+    a job's effect text (`job_<job>_effect_desc`); a concept's `<concept>_desc`, unless
+    common/game_concepts gives it a `tooltip_override` (`trait:trait_auto_mod_robotic`), whose
+    object's `<key>_desc` the game shows instead — as for a typed tag (`technology:tech_x`).
+    None when there is no such text. Pure."""
+    if token.startswith('job:'):
+        job = token[4:]
+        raw = loc.get(f'job_{job}_effect_desc') or loc.get(f'job_{job}_desc')
+    elif token in overrides:
+        return ref_tooltip(overrides[token], loc, {}, variables)
+    else:
+        raw = loc.get(f'{token.rsplit(":", 1)[-1]}_desc')
+    if not raw:
+        return None
+    return _clean_loc(raw, loc, keep_newlines=True, variables=variables) or None
 
 
 # ---------------------------------------------------------------------------
