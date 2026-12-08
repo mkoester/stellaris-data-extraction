@@ -182,8 +182,10 @@ def _not(node: dict | None) -> dict | None:
 
 
 def normalize_trigger(block, dlc_triggers: dict[str, str] | None = None,
-                      variables: dict[str, float] | None = None) -> dict | None:
-    """Parsed trigger block → normalised tree (None for an empty block). Pure."""
+                      variables: dict[str, float] | None = None,
+                      structured=None) -> dict | None:
+    """Parsed trigger block → normalised tree (None for an empty block). Pure.
+    `structured(key, value)` may turn a block-valued check into a leaf (else it stays opaque)."""
     from .clausewitz import Cmp
     dlc_triggers = dlc_triggers or {}
     variables = variables or {}
@@ -198,6 +200,8 @@ def normalize_trigger(block, dlc_triggers: dict[str, str] | None = None,
     def leaf(k: str, v) -> dict | None:
         if isinstance(v, Cmp):
             return {'leaf': k, 'cmp': v.op, 'value': scalar(v.value)}
+        if structured and (node := structured(k, v)) is not None:
+            return node
         if isinstance(v, (dict, list)):
             # A scope or iterator (owner = {…}, any_country = {…}): kept opaque.
             return {'leaf': k, 'value': 'scope'}
@@ -244,6 +248,8 @@ def normalize_trigger(block, dlc_triggers: dict[str, str] | None = None,
             return []
         args: list = []
         for k, v in node.items():
+            # `owner? = {…}` (4.5.3): the scope if it exists — the same test, false without one
+            k = k[:-1] if k.endswith('?') and isinstance(v, (dict, list)) else k
             if k in _TEXT_KEYS or k in ('if', 'else_if', 'else'):
                 continue  # if-chains are handled together below
             for item in (v if isinstance(v, list) else [v]):
@@ -265,6 +271,66 @@ def normalize_trigger(block, dlc_triggers: dict[str, str] | None = None,
         return [a for a in args if a is not None]
 
     return walk(block)
+
+
+# The scopes a cost block's `trigger` reads the building empire through: a building's or
+# district's planet → `owner`, a starbase part's → `owner`, the builder → `from` (4.6
+# `buildings/nomadic_cost_switcher`: `from? = { is_nomadic = no }`). Followed in place.
+_COST_SCOPES = ('owner', 'from', 'owner_or_space_owner')
+
+
+def empire_trigger(trigger, dlc: dict[str, str] | None = None,
+                 variables: dict[str, float] | None = None) -> dict | None:
+    """A resources block's `trigger` (a building's `potential`, a `show_tech_unlock_if`),
+    normalised as a condition on the empire: the scope blocks of `_COST_SCOPES` are followed in
+    place and `exists = owner|from` dropped (true wherever a cost is asked). What is left in the planet's or ship's own scope (`has_deposit`, `has_modifier`) stays
+    a leaf the dashboard cannot answer."""
+    def strip(b):
+        if not isinstance(b, dict):
+            return b
+        return {k: v for k, v in b.items()
+                if not (k == 'exists' and str(v).strip('"') in _COST_SCOPES)}
+
+    def norm(b):
+        return normalize_trigger(strip(b), dlc, variables, hook)
+
+    def hook(k: str, v):
+        if k in _COST_SCOPES and isinstance(v, dict):
+            return norm(v) or {'leaf': 'always', 'value': 'yes'}
+        return None
+    return norm(trigger) if isinstance(trigger, dict) else None
+
+
+# The scopes an AI's weighing of a federation law, type or diplomatic action looks through: the
+# voter's federation, its president, the proposer (`from`), the ruler, the overlord. Opened, their
+# tests named after them (`federation = { federation_cohesion < 0 }` → `federation.federation_cohesion`).
+AI_SCOPES = ('federation', 'federation_leader', 'from', 'ruler', 'overlord')
+
+
+def ai_trigger(block, dlc: dict[str, str] | None = None,
+               variables: dict[str, float] | None = None) -> dict | None:
+    """A condition in an AI's `ai_weight` / `ai_acceptance` modifier, normalised: the scopes of
+    `AI_SCOPES` opened into dotted leaves, `relative_power = { who = from value >= superior }` →
+    `{leaf: relative_power, which: from, cmp: >=, value: superior}`. Other scopes stay opaque. Pure."""
+    from .clausewitz import Cmp
+
+    def rename(t, prefix):
+        if t is None or 'leaf' not in t:
+            return t and {**t, 'args': [rename(a, prefix) for a in t['args']]}
+        return {**t, 'leaf': f'{prefix}.{t["leaf"]}'}
+
+    def hook(k: str, v):
+        if not isinstance(v, dict):
+            return None
+        if k == 'relative_power':
+            c = v.get('value')
+            cmp, val = (c.op, c.value) if isinstance(c, Cmp) else ('=', c)
+            return {'leaf': k, 'which': str(v.get('who')), 'cmp': cmp, 'value': str(val)}
+        if k in AI_SCOPES:
+            inner = normalize_trigger(v, dlc, variables, hook)
+            return rename(inner, k) if inner else {'leaf': k, 'value': 'scope'}
+        return None
+    return normalize_trigger(block, dlc, variables, hook) if isinstance(block, dict) else None
 
 
 def _to_list_blocks(v) -> list[dict]:

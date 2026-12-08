@@ -3,8 +3,91 @@
 import unittest
 
 from extractor.clausewitz import IfBlock
-from extractor.government import _civic_requirements, _granted_traits, ascension_restrictions
+from extractor.government import (_authority_requirements, _civic_requirements, _ethic_axis, _ethic_entries,
+                                  _find_blocked_ethics, _granted_traits, ascension_restrictions,
+                                  election_type, playable_dlc)
 from extractor.traits import _trait_requirements
+
+
+class TestEthicAxis(unittest.TestCase):
+    # shaped like ethic_fanatic_egalitarian and ethic_authoritarian in common/ethics/00_ethics.txt
+    def test_opposite_pole(self):
+        self.assertEqual(_ethic_axis({'category': '"col"', 'category_value': '4',
+                                      'category_opposite': 'yes'}), (4, 1))
+
+    def test_first_pole(self):
+        self.assertEqual(_ethic_axis({'category': '"col"', 'category_value': '1'}), (1, 0))
+
+    def test_missing(self):
+        self.assertEqual(_ethic_axis({}), (None, 0))
+
+
+class TestBlockedEthics(unittest.TestCase):
+    # shaped like common/scripted_triggers/00_scripted_triggers.txt and common/policies (4.6)
+    IDX = {
+        'is_pacifist': {'OR': {'has_ethic': 'ethic_pacifist', 'is_fanatic_pacifist': 'yes'}},
+        'is_fanatic_pacifist': {'OR': {'has_ethic': ['ethic_fanatic_pacifist',
+                                                     'ethic_absolute_pacifist']}},
+        'is_nomadic': {'has_origin': 'origin_nomadic'},
+    }
+
+    def test_has_ethic_in_nor(self):
+        self.assertEqual(_find_blocked_ethics({'NOR': {'has_ethic': ['ethic_a', 'ethic_b']}}),
+                         {'ethic_a', 'ethic_b'})
+
+    def test_scripted_ethic_trigger_expands(self):
+        self.assertEqual(_find_blocked_ethics({'NOR': {'is_pacifist': 'yes'}}, self.IDX),
+                         {'ethic_pacifist', 'ethic_fanatic_pacifist', 'ethic_absolute_pacifist'})
+
+    def test_non_ethic_trigger_ignored(self):
+        self.assertEqual(_find_blocked_ethics({'NOT': {'is_nomadic': 'yes'}}, self.IDX), set())
+
+    def test_top_level_no_blocks(self):
+        # orbital_bombardment_indiscriminate (4.6): valid = { is_pacifist = no }
+        self.assertEqual(_find_blocked_ethics({'is_fanatic_pacifist': 'no'}, self.IDX),
+                         {'ethic_fanatic_pacifist', 'ethic_absolute_pacifist'})
+
+    def test_no_inside_or_is_not_a_block(self):
+        self.assertEqual(_find_blocked_ethics({'OR': {'is_pacifist': 'no', 'is_ai': 'yes'}},
+                                              self.IDX), set())
+
+    def test_positive_check_is_not_a_block(self):
+        self.assertEqual(_find_blocked_ethics({'is_pacifist': 'yes'}, self.IDX), set())
+
+    def test_repeated_nor_blocks_each_count(self):
+        self.assertEqual(_find_blocked_ethics({'NOR': [{'has_ethic': 'ethic_a'},
+                                                       {'has_ethic': 'ethic_b'}]}),
+                         {'ethic_a', 'ethic_b'})
+
+
+class TestPlayableDlc(unittest.TestCase):
+    def test_host_has_dlc(self):
+        self.assertEqual(playable_dlc({'host_has_dlc': '"Utopia"'}), 'Utopia')
+
+    def test_scripted_dlc_trigger(self):
+        # civic_social_concord (4.6): playable = { has_force_of_will_dlc = yes }
+        self.assertEqual(playable_dlc({'has_force_of_will_dlc': 'yes'},
+                                      {'has_force_of_will_dlc': 'Willpower'}), 'Willpower')
+
+    def test_ungated(self):
+        self.assertIsNone(playable_dlc(None))
+        self.assertIsNone(playable_dlc({'is_ai': 'no'}, {'has_force_of_will_dlc': 'Willpower'}))
+
+
+class TestEthicEntries(unittest.TestCase):
+    def test_file_order_without_variables(self):
+        data = {'@ethic_attunement1': '25', 'ethic_fanatic_authoritarian': {},
+                'ethic_authoritarian': {}, 'ethic_gestalt_consciousness': {}}
+        self.assertEqual([k for k, _ in _ethic_entries(data)],
+                         ['ethic_fanatic_authoritarian', 'ethic_authoritarian',
+                          'ethic_gestalt_consciousness'])
+
+
+class TestElectionType(unittest.TestCase):
+    # auth_democratic and auth_imperial (common/governments/authorities/00_authorities.txt, 4.5.2)
+    def test_set_or_none(self):
+        self.assertEqual(election_type({'election_type': 'democratic'}), 'democratic')
+        self.assertEqual(election_type({}), 'none')
 
 
 class TestNomadicGate(unittest.TestCase):
@@ -169,3 +252,31 @@ class TestLeaderTraitsNeeded(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestAuthorityRequirements(unittest.TestCase):
+    # shaped like auth_dictatorial's `possible` in 4.6.2's common/governments/authorities
+    TENET = {'country_trigger': {'has_active_tenet': 'tenet_expanding_the_dialectic'}}
+
+    def possible(self, *branches):
+        return {'possible': {'ethics': {'NOT': {'value': 'ethic_gestalt_consciousness'}},
+                             'OR': {'AND': list(branches)}}}
+
+    def test_creation_branch_of_a_tenet_or(self):
+        ban = {'ethics': {'NOR': {'value': ['ethic_egalitarian', 'ethic_fanatic_egalitarian']}}}
+        rows = _authority_requirements(self.possible(
+            {**self.TENET, 'civics': {'value': 'civic_shared_burden'}},
+            {**self.TENET, 'civics': {'value': 'civic_worker_coop'}}, ban))
+        self.assertEqual(rows, [('ethic', 'forbid', 'ethic_gestalt_consciousness', 0),
+                                ('ethic', 'forbid', 'ethic_egalitarian', 0),
+                                ('ethic', 'forbid', 'ethic_fanatic_egalitarian', 0)])
+
+    def test_or_without_a_single_creation_branch_is_skipped(self):
+        a = {'ethics': {'value': 'ethic_egalitarian'}}
+        b = {'ethics': {'value': 'ethic_xenophile'}}
+        rows = _authority_requirements(self.possible(a, b))
+        self.assertEqual(rows, [('ethic', 'forbid', 'ethic_gestalt_consciousness', 0)])
+
+    def test_plain_block(self):
+        rows = _authority_requirements({'possible': {'ethics': {'value': 'ethic_gestalt_consciousness'}}})
+        self.assertEqual(rows, [('ethic', 'require', 'ethic_gestalt_consciousness', 0)])

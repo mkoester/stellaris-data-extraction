@@ -4,19 +4,34 @@ from pathlib import Path
 import json
 import sys
 from .clausewitz import parse_file
+from .dds import hex_color, opaque_color
 from .localisation import _clean_loc, join_texts
 from .modifiers import _block_modifier_values, _write_modifier_label
 from .triggers import _scripted_trigger_index, dlc_trigger_map, normalize_trigger
 from .values import _as_blocks, _to_list
 from .writer import Writer
+from .textrefs import write_description_refs
 
 
 # common/defines keys the planner's cost calculator and slot limits need.
 DEFINE_KEYS = ('TRADITION_COST_AMOUNTS', 'TRADITION_COST_TRADITION', 'TRADITION_COST_TRADITION_EXP',
                'EMPIRE_SIZE_TRADITION_COST_PENALTY', 'EMPIRE_SIZE_BASE',
                'TRADITION_CATEGORIES_MAX', 'ASCENSION_PERKS_SLOTS',
+               # the empire dashboard's subjects tab: renegotiation, loyalty and specialist XP
+               'AGREEMENT_CHANGE_COOLDOWN_MONTHS', 'AGREEMENT_PROPOSE_INFLUENCE_COST',
+               'AGREEMENT_LOYALTY_DELTA_MULT', 'SUBJECT_MONTHLY_LOYALTY_OPINION_MULTIPLIER',
+               'SUBJECT_XP_LOYALTY_MULTIPLIER', 'SUBJECT_LOYALTY_MAX', 'SUBJECT_LOYALTY_MIN',
+               # … and its galaxy tab: the setup screen's defaults (per size: setup_scenario)
+               'MID_GAME_START_DEFAULT', 'END_GAME_START_DEFAULT', 'VICTORY_YEAR_DEFAULT',
+               'GUARANTEED_COLONIES_DEFAULT', 'TECH_COST_DEFAULT', 'TRADITION_COST_DEFAULT',
+               'NAVAL_CAPACITY_MULT_DEFAULT', 'COMMAND_LIMIT_MULT_DEFAULT', 'LOGISTIC_CEILING_DEFAULT',
+               'GROWTH_SCALE_DEFAULT', 'LOGISTICS_FLEET_UPKEEP_DEFAULT', 'LOGISTICS_PLANET_DEFICIT_DEFAULT',
+               'COSMIC_STORM_SPAWN_CHANCE_SCALE_DEFAULT', 'COSMIC_STORM_SPAWN_COOLDOWN_SCALE_DEFAULT',
+               'COSMIC_STORM_DEVASTATION_DEFAULT', 'VOIDWORMS_SCALING_DEFAULT',
+               'FALLEN_EMPIRE_STRENGTH_SCALE_DEFAULT', 'CUTHOLOIDS_SCALING_DEFAULT',
                # the empire dashboard's due dates for research and council agendas
                'EMPIRE_SIZE_TECH_COST_PENALTY', 'EMPIRE_SIZE_COUNCIL_AGENDA_COST_PENALTY',
+               'TECH_COST_DIFFICULTY_SCALE_MULT',
                # … and its habitability colours (green / yellow / red, as in game)
                'HABITABILITY_WRONG_PLANET', 'HABITABILITY_OPPOSITE_PLANET',
                # … its systems tab (outpost influence, claims, starbase capacity)
@@ -41,14 +56,62 @@ DEFINE_KEYS = ('TRADITION_COST_AMOUNTS', 'TRADITION_COST_TRADITION', 'TRADITION_
                'TRADE_RESOURCE_FRACTION_MIN', 'TRADE_RESOURCE_FRACTION_MAX', 'TRADE_MAX_RESOURCE_PERCENT',
                'TRADE_MIN_RESOURCE_DELTA', 'TRADE_MIN_RESOURCE_STOCKPILE', 'MIN_WILLINGNESS_TO_OFFER_TRADE',
                'OFFER_TRADE_ACCEPTANCE_ATTITUDE', 'BROKEN_TRADE_DEAL_FACTOR', 'MIN_GIFT_SIZE',
-               'MAX_GIFT_SIZE', 'MIN_TRADE_DEAL_LENGTH_YEARS', 'MAX_TRADE_DEAL_LENGTH_YEARS')
+               'MAX_GIFT_SIZE', 'MIN_TRADE_DEAL_LENGTH_YEARS', 'MAX_TRADE_DEAL_LENGTH_YEARS',
+               # … what ethics cost a federation's cohesion
+               'FEDERATION_BASE_ETHICS', 'FEDERATION_ETHICS_PENALTY',
+               'FEDERATION_OPPOSING_ETHICS_PENALTY', 'FEDERATION_COHESION_RANGE',
+               'FEDERATION_COHESION_TO_XP', 'FEDERATION_ENVOY_BASE_EFFECT',
+               # … how an AI member votes on a federation law, and answers a federation offer
+               'FEDERATION_LAW_SUPPORT_THRESHOLD', 'FEDERATION_ACCEPTANCE_SUPPORT',
+               'FEDERATION_WEIGHT_COHESION_FACTOR', 'FEDERATION_VOTE_RESUBMIT_DELAY',
+               'DIPLO_ACTION_FAVOR_AI_ACCEPTANCE_VALUE', 'FEDERATION_ACCEPTANCE_CRISIS_FACTOR',
+               'FEDERATION_ACCEPTANCE_OPINION_FACTOR', 'FEDERATION_ACCEPTANCE_VOTED_DOWN_PROPOSAL',
+               'FEDERATION_ACCEPTANCE_ATTITUDE_ALLIANCE', 'FEDERATION_ACCEPTANCE_ATTITUDE_COEXIST',
+               'FEDERATION_ACCEPTANCE_OTHER_ATTITUDE', 'FEDERATION_ACCEPTANCE_SHARED_RIVAL',
+               'FEDERATION_ACCEPTANCE_SHARED_RIVAL_IN_FEDERATION', 'FEDERATION_ACCEPTANCE_SHARED_THREAT',
+               'FEDERATION_CONQUEROR_DIFFERENCE', 'FEDERATION_ACCEPTANCE_RELATIVE_STRENGTH_FACTOR',
+               'FEDERATION_ACCEPTANCE_RELATIVE_STRENGTH_MAX', 'FEDERATION_ACCEPTANCE_MEMBER_VOTE',
+               'FEDERATION_ACCEPTANCE_ASSOCIATION_VOTE', 'FEDERATION_ACCEPTANCE_DISTANCE_MULT',
+               'RELATIVE_POWER_SUPERIOR', 'RELATIVE_POWER_OVERWHELMING', 'RELATIVE_POWER_FLEET_MULT',
+               'RELATIVE_POWER_ECONOMY_MULT', 'RELATIVE_POWER_TECH_MULT',
+               # … a colony's amenities, happiness and stability
+               'MIN_PLANET_AMENITIES', 'MAX_PLANET_AMENITIES', 'BASE_PLANET_STABILITY',
+               'MIN_PLANET_STABILITY', 'MAX_PLANET_STABILITY', 'LOW_PLANET_STABILITY',
+               'LOW_HAPPINESS_STABILITY_EFFECT', 'HIGH_HAPPINESS_STABILITY_EFFECT', 'BASE_HAPPINESS',
+               'LOW_HAPPINESS', 'HIGH_HAPPINESS', 'POP_CRIME', 'HIGH_PLANET_CRIME', 'MAX_PLANET_CRIME',
+               # … when the recruitable leaders are replaced, and when a leader levels up
+               'LEADER_POOL_REFRESH_TIME', 'LEADER_EXPERIENCE_REQUIREMENT_BASE_VALUE',
+               'LEADER_EXPERIENCE_REQUIREMENT_SCALE_VALUE', 'LEADER_BASE_SKILL_CAP',
+               # … whether an AI accepts a research agreement or a commercial pact
+               'OPINION_GOOD')
+DEFINE_KEYS += tuple(f'{pact}_ACCEPTANCE_{term}'
+                     for pact in ('RESEARCH_AGREEMENT', 'COMMERCIAL_PACT')
+                     for term in ('OPINION_FACTOR', 'ATTITUDE_ALLIANCE', 'ATTITUDE_COEXIST',
+                                  'OTHER_ATTITUDE', 'NUM_PACTS', 'DISTANCE_MULT'))
+# … what the two pacts give: research speed on the partner's techs, a share of its trade
+DEFINE_KEYS += ('RESEARCH_AGREEMENT_SPEED_MULT', 'COMMERCIAL_PACTS_INCOME_PERCENTAGE')
+DEFINE_KEYS += tuple(f'RESEARCH_AGREEMENT_ACCEPTANCE_{t}'
+                     for t in ('GIVEN_TECHS', 'TAKEN_TECHS', 'TECHS_MIN', 'TECHS_MAX'))
+DEFINE_KEYS += tuple(f'COMMERCIAL_PACT_ACCEPTANCE_{t}'
+                     for t in ('GIVEN_VALUE', 'GIVEN_VALUE_MIN', 'GIVEN_VALUE_MAX', 'TAKEN_VALUE',
+                               'TAKEN_VALUE_MIN', 'TAKEN_VALUE_MAX'))
+# the planner's Ideologies page: tenet tiers, choices, reroll and amendment costs (an amendment
+# costs one entry per tier: TENET_AMENDMENT_INFLUENCE_COST_1 … _3)
+DEFINE_KEYS += ('TENETS_TIER_MIN', 'TENETS_TIER_MAX', 'TENETS_SELECTION_AMOUNT',
+                'TENET_REROLL_DAYS_COOLDOWN', 'TENET_AMENDMENT_DAYS_COOLDOWN', 'TENET_REROLL_AMOUNT',
+                'MAX_TENET_REROLL_COUNT_COST_INCREASE', 'TENET_AMENDMENT_INFLUENCE_COST')
+# the cosmic storms' maximum per game stage, a default per galaxy size
+DEFINE_KEYS += tuple(f'COSMIC_STORM_{stage}_GAME_SPAWN_MAX_CAP_DEFAULT_{size}_GALAXY'
+                     for size in ('TINY', 'SMALL', 'MEDIUM', 'LARGE', 'HUGE')
+                     for stage in ('EARLY', 'MID', 'LATE'))
 
 
 # ── Pure helpers ───────────────────────────────────────────────────────────────
 
 def pick_defines(defines: dict, keys=DEFINE_KEYS) -> dict[str, float]:
     """The whitelisted numeric defines anywhere in a parsed defines file. A block value
-    (`TRADITION_COST_AMOUNTS = { 300 }`) takes its first entry."""
+    (`TRADITION_COST_AMOUNTS = { 300 }`) takes its first entry; one with several also gives
+    each as `<KEY>_<n>`, 1-based (`TENET_AMENDMENT_INFLUENCE_COST = { 100 200 300 }`)."""
     out: dict[str, float] = {}
 
     def walk(node):
@@ -61,6 +124,12 @@ def pick_defines(defines: dict, keys=DEFINE_KEYS) -> dict[str, float]:
                     out[k] = float(str(raw))
                 except ValueError:
                     pass
+                if isinstance(v, list) and len(v) > 1:
+                    for i, x in enumerate(v):
+                        try:
+                            out[f'{k}_{i + 1}'] = float(str(x))
+                        except ValueError:
+                            pass
             elif isinstance(v, dict):
                 walk(v)
 
@@ -138,12 +207,14 @@ class _Ctx:
     def __init__(self, loc, dlc_triggers, w: Writer):
         self.loc, self.dlc, self.w = loc, dlc_triggers, w
 
-    def text(self, key: str | None, newlines: bool = False, variables=None) -> str | None:
+    def text(self, key: str | None, newlines: bool = False, variables=None,
+             refs: list[tuple[str, str]] | None = None) -> str | None:
         raw = self.loc.get(key) if key else None
-        return _clean_loc(raw, self.loc, keep_newlines=newlines, variables=variables) if raw else None
+        return (_clean_loc(raw, self.loc, keep_newlines=newlines, variables=variables, refs=refs)
+                if raw else None)
 
-    def trig(self, block, variables) -> dict | None:
-        return normalize_trigger(block, self.dlc, variables)
+    def trig(self, block, variables, structured=None) -> dict | None:
+        return normalize_trigger(block, self.dlc, variables, structured)
 
     def tooltip(self, data: dict, variables) -> str | None:
         return join_texts(self.text(k, True, variables) for k in tooltip_keys(data))
@@ -195,20 +266,39 @@ def dumps(tree) -> str | None:
     return json.dumps(tree, separators=(',', ':')) if tree is not None else None
 
 
+def tree_textures(gfx: dict) -> dict[str, str]:
+    """traditions.gfx → tree key → its header strip's texture (`GFX_tradition_hex_bg_<tree>`)."""
+    prefix = 'GFX_tradition_hex_bg_'
+    sprites = (gfx.get('spriteTypes') or {}).get('spriteType') or []
+    return {s['name'][len(prefix):]: s['textureFile']
+            for s in (sprites if isinstance(sprites, list) else [sprites])
+            if isinstance(s, dict) and str(s.get('name', '')).startswith(prefix)
+            and isinstance(s.get('textureFile'), str)}
+
+
+def _tree_color(install_dir: Path, textures: dict[str, str], key: str) -> str | None:
+    path = install_dir / textures[key] if key in textures else None
+    return hex_color(opaque_color(path.read_bytes())) if path and path.exists() else None
+
+
 def extract_traditions(install_dir: Path, loc: dict[str, str], scripted_vars: dict[str, float],
                        w: Writer, verbose: bool, progress=sys.stderr) -> None:
     common = install_dir / 'common'
     ctx = _Ctx(loc, dlc_trigger_map(_scripted_trigger_index(install_dir)), w)
 
     # Defines
-    defines_file = common / 'defines' / '00_defines.txt'
-    if defines_file.exists():
-        for k, v in sorted(pick_defines(parse_file(defines_file)).items()):
-            w.execute("INSERT OR REPLACE INTO game_define (key, value) VALUES (?, ?)", (k, v))
+    # every file, in load order: a mod sets its defines in a file of its own, the later value wins
+    picked: dict[str, float] = {}
+    for f in sorted((common / 'defines').glob('*.txt')):
+        picked.update(pick_defines(parse_file(f)))
+    for k, v in sorted(picked.items()):
+        w.execute("INSERT OR REPLACE INTO game_define (key, value) VALUES (?, ?)", (k, v))
 
     # Tradition trees
     categories = _load(common / 'tradition_categories', scripted_vars)
     traditions = _load(common / 'traditions', scripted_vars)
+    gfx_file = install_dir / 'interface' / 'traditions.gfx'
+    textures = tree_textures(parse_file(gfx_file)) if gfx_file.exists() else {}
     n_trad = n_swap = 0
     for cat_order, (ckey, (cdata, cvars, _)) in enumerate(categories.items()):
         potential = ctx.trig(cdata.get('potential'), cvars)
@@ -218,10 +308,10 @@ def extract_traditions(install_dir: Path, loc: dict[str, str], scripted_vars: di
         members = [x for x in _to_list(cdata.get('traditions')) if isinstance(x, str)]
         w.execute(
             """INSERT INTO tradition_category
-               (key, name, potential_json, required_dlc, adopt_key, finish_key, sort_order)
-               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+               (key, name, potential_json, required_dlc, adopt_key, finish_key, sort_order, color)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
             (ckey, ctx.text(ckey), dumps(potential), required_dlc(potential), adopt, finish,
-             cat_order))
+             cat_order, _tree_color(install_dir, textures, ckey)))
         desc_order = 0
         descs = cdata.get('desc')
         for d in descs if isinstance(descs, list) else [descs]:
@@ -341,6 +431,57 @@ def cost_amounts(block, variables: dict[str, float] | None = None) -> dict[str, 
     return out
 
 
+OWNER_SCOPES = ('owner', 'owner_or_space_owner')
+
+
+def owner_scope(normalize):
+    """A `structured` hook for planet-scoped triggers: `owner = { … }` holds conditions on the
+    country, which the dashboard can answer — kept as their own tree instead of an opaque scope."""
+    def hook(k: str, v):
+        if k in OWNER_SCOPES and isinstance(v, dict):
+            return normalize(v) or {'leaf': 'always', 'value': 'yes'}
+        return None
+    return hook
+
+
+def decision_costs(res, variables: dict[str, float], trig) -> list[dict]:
+    """A decision's `resources.cost` → tiers `[{when, cost}]`, in file order: a tier with a
+    `trigger` applies when it holds (Distribute Luxury Goods: by `pop_amount`), one without always.
+    `trig(block)` normalises a trigger. Multipliers are ignored."""
+    if not isinstance(res, dict):
+        return []
+    tiers = []
+    for b in _as_blocks(res.get('cost')):
+        cost = cost_amounts(b, variables)
+        if cost:
+            tiers.append({'when': trig(b.get('trigger')) if isinstance(b.get('trigger'), dict) else None,
+                          'cost': cost})
+    return tiers
+
+
+def decision_effects(effect, variables: dict[str, float] | None = None) -> tuple[list[dict], list[str]]:
+    """The modifiers a decision's `effect` adds (`add_modifier = { modifier days }`, -1 or none =
+    for good) and removes (`remove_modifier`), at its top level only — those inside `if` blocks or
+    scopes depend on what the effect finds. `days` may be an @variable (the minor artifact
+    decisions' `@minor_artifact_decision_duration`, 3600)."""
+    added: list[dict] = []
+    removed: list[str] = []
+    for b in _as_blocks(effect):
+        for a in _as_blocks(b.get('add_modifier')):
+            m = a.get('modifier')
+            if isinstance(m, str):
+                try:
+                    raw = a.get('days', -1)
+                    days = int(float(str((variables or {}).get(raw, raw))))
+                except ValueError:
+                    days = -1
+                added.append({'modifier': m.strip('"'), 'days': days})
+        for r in _to_list(b.get('remove_modifier')):
+            if isinstance(r, str):
+                removed.append(r.strip('"'))
+    return added, removed
+
+
 def extract_edicts_agendas(install_dir: Path, loc: dict[str, str], scripted_vars: dict[str, float],
                            static_mods: dict, w: Writer, progress=sys.stderr) -> None:
     common = install_dir / 'common'
@@ -361,19 +502,40 @@ def extract_edicts_agendas(install_dir: Path, loc: dict[str, str], scripted_vars
             length = int(float(evars.get(length, length))) if length is not None else None
         except ValueError:
             length = None
+        refs: list[tuple[str, str]] = []
+        desc = (ctx.text(f'edict_{key}_desc', True, evars, refs)
+                or ctx.text(key + '_desc', True, evars, refs))
+        write_description_refs(w, 'edict', key, [desc], refs, loc, evars)
         w.execute(
             """INSERT INTO edict (key, name, description, category, length, cost_json,
                potential_json, allow_json, unlocked_by_json, prerequisites_json, tooltip, sort_order)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (key, ctx.text(f'edict_{key}') or ctx.text(key),
-             ctx.text(f'edict_{key}_desc', True, evars) or ctx.text(key + '_desc', True, evars),
-             res.get('category'), length,
+             desc, res.get('category'), length,
              json.dumps(costs, sort_keys=True) if costs else None,
              dumps(ctx.trig(data.get('potential'), evars)), dumps(ctx.trig(data.get('allow'), evars)),
              unlocked_by(data),
              json.dumps(sorted(set(_to_list(data.get('prerequisites'))))) if data.get('prerequisites') else None,
              ctx.tooltip(data, evars), order))
         ctx.modifiers(key, data, evars)
+
+    # Planet decisions (`owned_planets_only = yes`): what they cost and which modifiers they add or
+    # remove — the empire dashboard's what-ifs. Their timers are in action_timer.
+    order = 0
+    for key, (data, dvars, _) in _load(common / 'decisions', scripted_vars).items():
+        if data.get('owned_planets_only') != 'yes':
+            continue
+        def trig(block, v=dvars):
+            return ctx.trig(block, v, owner_scope(lambda b: ctx.trig(b, v)))
+        added, removed = decision_effects(data.get('effect'), dvars)
+        tiers = decision_costs(data.get('resources'), dvars, trig)
+        w.execute(
+            """INSERT INTO decision (key, name, cost_json, potential_json, allow_json,
+               adds_json, removes_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (key, ctx.text(key), json.dumps(tiers, sort_keys=True) if tiers else None,
+             dumps(trig(data.get('potential'))), dumps(trig(data.get('allow'))),
+             json.dumps(added) if added else None, json.dumps(removed) if removed else None, order))
+        order += 1
 
     finish_default = cooldown_default = None
     defines_file = common / 'defines' / '00_defines.txt'
@@ -401,12 +563,15 @@ def extract_edicts_agendas(install_dir: Path, loc: dict[str, str], scripted_vars
         effect_keys = [x for b in _as_blocks(data.get('effect'))
                        for x in _to_list(b.get('custom_tooltip')) if isinstance(x, str)]
         effect = '\n'.join(t for t in (ctx.text(k, True, avars) for k in effect_keys) if t) or None
+        refs = []
+        desc = ctx.text(f'council_agenda_{key}_desc', True, avars, refs)
+        write_description_refs(w, 'agenda', key, [desc], refs, loc, avars)
         w.execute(
             """INSERT INTO council_agenda (key, name, description, cost, finish_days, cooldown_days,
                potential_json, allow_json, unlocked_by_json, effect_tooltip, sort_order)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (key, ctx.text(f'council_agenda_{key}_name'),
-             ctx.text(f'council_agenda_{key}_desc', True, avars), cost, days, cooldown,
+             desc, cost, days, cooldown,
              dumps(ctx.trig(data.get('potential'), avars)), dumps(ctx.trig(data.get('allow'), avars)),
              unlocked_by(data), effect, order))
         ctx.modifiers(key, {'modifier': data.get('modifier')}, avars)

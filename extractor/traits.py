@@ -124,9 +124,11 @@ def extract_traits(data: dict, source_file: str, loc: dict[str, str], w: Writer,
 
         w.execute("""
             INSERT OR IGNORE INTO trait
-                (key, cost, category, initial, randomized, hidden, required_dlc, description, effect, source_file)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (trait_key, cost, category, initial, randomized, hidden, required_dlc, description, effect, source_file))
+                (key, cost, category, initial, randomized, hidden, required_dlc, description, effect, source_file, name, auto_mod)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (trait_key, cost, category, initial, randomized, hidden, required_dlc, description, effect, source_file,
+              _clean_loc(loc[trait_key], loc) if loc.get(trait_key) else None,
+              1 if trait_data.get('auto_mod') == 'yes' else 0))
 
         for arch in _to_list(trait_data.get('allowed_archetypes')):
             w.execute(

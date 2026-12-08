@@ -3,12 +3,24 @@
 import unittest
 
 from extractor.clausewitz import Parser, tokenize
-from extractor.traditions import cost_amounts, pick_defines, prereqs, required_dlc, tooltip_keys, unlock_keys
+from extractor.traditions import (cost_amounts, decision_costs, decision_effects, owner_scope,
+                                  pick_defines, prereqs, required_dlc, tooltip_keys, tree_textures,
+                                  unlock_keys)
 from extractor.triggers import normalize_trigger
 
 
 def block(text: str):
     return Parser(tokenize(f"x = {{ {text} }}")).parse()['x']
+
+
+class TestTreeTextures(unittest.TestCase):
+    def test_header_strips_by_tree(self):
+        gfx = Parser(tokenize('''spriteTypes = {
+            spriteType = { name = "GFX_tradition_hex_bg_blue" textureFile = "a.dds" }
+            spriteType = { name = "GFX_tradition_hex_bg_tradition_expansion" textureFile = "b.dds" }
+            spriteType = { name = "GFX_tradition_category_bg_tradition_expansion" textureFile = "c.dds" }
+        }''')).parse()
+        self.assertEqual(tree_textures(gfx), {'blue': 'a.dds', 'tradition_expansion': 'b.dds'})
 
 
 class TestPickDefines(unittest.TestCase):
@@ -17,6 +29,13 @@ class TestPickDefines(unittest.TestCase):
                   'NEconomy = { TRADITION_COST_AMOUNTS = { 300 } }')
         self.assertEqual(pick_defines(d), {'TRADITION_COST_TRADITION_EXP': 1.8,
                                            'TRADITION_COST_AMOUNTS': 300.0})
+
+    def test_several_entries_numbered(self):
+        d = block('NGameplay = { TENET_AMENDMENT_INFLUENCE_COST = { 100 200 300 } }')
+        self.assertEqual(pick_defines(d), {'TENET_AMENDMENT_INFLUENCE_COST': 100.0,
+                                           'TENET_AMENDMENT_INFLUENCE_COST_1': 100.0,
+                                           'TENET_AMENDMENT_INFLUENCE_COST_2': 200.0,
+                                           'TENET_AMENDMENT_INFLUENCE_COST_3': 300.0})
 
 
 class TestRequiredDlc(unittest.TestCase):
@@ -67,3 +86,38 @@ class TestCostAmounts(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestDecisions(unittest.TestCase):
+    LUXURIES = '''d = {
+        owned_planets_only = yes
+        resources = { category = decisions
+            cost = { trigger = { pop_amount < 1000 } consumer_goods = 100 }
+            cost = { trigger = { pop_amount >= 10000 } consumer_goods = 1000 } }
+        potential = { owner = { is_regular_empire = yes } NOT = { is_planet_class = pc_nanotech } }
+        allow = { NOT = { has_modifier = planet_luxuries_boost } }
+        effect = { add_modifier = { modifier = "planet_luxuries_boost" days = 3600 }
+                   remove_modifier = bleak_planet
+                   if = { limit = { has_modifier = x } add_modifier = { modifier = y } } }
+    }'''
+
+    def setUp(self):
+        self.d = Parser(tokenize(self.LUXURIES)).parse()['d']
+        self.trig = lambda b: normalize_trigger(b, structured=owner_scope(normalize_trigger))
+
+    def test_cost_tiers_keep_their_trigger(self):
+        tiers = decision_costs(self.d['resources'], {}, self.trig)
+        self.assertEqual([t['cost'] for t in tiers], [{'consumer_goods': 100.0}, {'consumer_goods': 1000.0}])
+        self.assertEqual(tiers[0]['when'], {'leaf': 'pop_amount', 'cmp': '<', 'value': '1000'})
+
+    def test_effects_top_level_only(self):
+        self.assertEqual(decision_effects(self.d['effect']),
+                         ([{'modifier': 'planet_luxuries_boost', 'days': 3600}], ['bleak_planet']))
+
+    def test_effect_days_from_a_variable(self):
+        effect = Parser(tokenize('e = { add_modifier = { modifier = m days = @dur } }')).parse()['e']
+        self.assertEqual(decision_effects(effect, {'@dur': 3600.0})[0], [{'modifier': 'm', 'days': 3600}])
+
+    def test_owner_scope_unwrapped(self):
+        t = self.trig(self.d['potential'])
+        self.assertIn({'leaf': 'is_regular_empire', 'value': 'yes'}, t['args'])

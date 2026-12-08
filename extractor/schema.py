@@ -91,6 +91,8 @@ CREATE TABLE trait (
     description  TEXT,                  -- cleaned flavour text from trait_<key>_desc loc
     effect       TEXT,                  -- non-numeric behavioural lines from custom_tooltip (e.g. Rooted's "Pops will not Automatically Resettle"); numeric lines dropped (those are modifier chips)
     source_file  TEXT,
+    name         TEXT,                  -- localised, e.g. "Adaptive Frames" (trait_auto_mod_robotic)
+    auto_mod     INTEGER NOT NULL DEFAULT 0, -- 1 = `auto_mod = yes`: turns into the trait of its category the pop's job prefers (job_auto_trait)
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 
@@ -211,16 +213,39 @@ CREATE TABLE trait_category (
 
 DROP TABLE IF EXISTS ethic_policy_restriction;
 DROP TABLE IF EXISTS ethic_tag;
+DROP TABLE IF EXISTS ethic_attraction;
 DROP TABLE IF EXISTS ethic_modifier;
 DROP TABLE IF EXISTS ethic;
 CREATE TABLE ethic (
     key             TEXT PRIMARY KEY,   -- e.g. "ethic_authoritarian"
     label           TEXT,               -- from localisation, e.g. "Authoritarian"
-    cost            INTEGER NOT NULL DEFAULT 1,  -- 1 = regular, 2 = fanatic
+    cost            INTEGER NOT NULL DEFAULT 1,  -- 1 = regular, 2 = fanatic, 3 = absolute (4.6)
     category        TEXT,               -- "col" for normal empire ethics
-    fanatic_variant TEXT,               -- key of the fanatic variant (if this is regular)
-    regular_variant TEXT,               -- key of the regular variant (if this is fanatic)
-    gestalt         INTEGER DEFAULT 0   -- 1 for ethic_gestalt_consciousness
+    fanatic_variant TEXT,               -- key of the fanatic variant (on regular and absolute)
+    regular_variant TEXT,               -- key of the regular variant (on fanatic and absolute)
+    absolute_variant TEXT,              -- key of the absolute variant (on regular and fanatic, 4.6+)
+    gestalt         INTEGER DEFAULT 0,  -- 1 for ethic_gestalt_consciousness
+    category_value  INTEGER,            -- place on the axis; 4.6: absolute 0, fanatic 1, regular 2 |
+                                        -- regular 4, fanatic 5, absolute 6 (4.5: 0, 1 | 3, 4)
+    category_opposite INTEGER NOT NULL DEFAULT 0, -- 1 on the axis' second pole (egalitarian, xenophile, …)
+    sort_order      INTEGER NOT NULL DEFAULT 0  -- order in the files: the index of a save's per-ethic arrays
+);
+
+CREATE TABLE ethic_attraction (
+    ethic_key    TEXT NOT NULL,
+    sort_order   INTEGER NOT NULL,         -- file order within the ethic
+    kind         TEXT NOT NULL,            -- 'tag': a reason the tooltip names (pop_attraction_tag);
+                                           -- 'country': an empire-wide factor (country_attraction)
+    description  TEXT,                     -- localised desc, e.g. "Owns Robots"
+    op           TEXT,                     -- 'country': 'factor' (× it, 4.5.2) or 'add' (+ it, 4.5.3),
+                                           -- applied in sort_order onto a base of 1
+    factor       REAL,                     -- 'country': the number, when one
+    factor_text  TEXT,                     -- 'country': the script value otherwise
+    per_json     TEXT,                     -- 'country': what it counts (a trigger leaf: the ruler and
+                                           -- councilors with the ethic); the number is factor + per_value each
+    per_value    REAL,
+    trigger_json TEXT,                     -- the condition, normalised; NULL = always
+    PRIMARY KEY (ethic_key, sort_order)
 );
 
 CREATE TABLE ethic_modifier (
@@ -260,6 +285,7 @@ CREATE TABLE ethic_policy_restriction (
 -- special). `selectable` is 0 for civics gated to non-player country types (fallen
 -- empires, etc.). `description` is the cleaned effects tooltip; the numeric effects
 -- live in civic_modifier and the eligibility rules in civic_requirement.
+DROP TABLE IF EXISTS description_ref;
 DROP TABLE IF EXISTS granted_trait;
 DROP TABLE IF EXISTS civic_requirement;
 DROP TABLE IF EXISTS civic_modifier;
@@ -279,6 +305,24 @@ CREATE TABLE civic (
     icon         TEXT,
     sort_order   INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
+);
+
+-- What an effect text names (a civic's, origin's, council seat's, edict's, agenda's or
+-- building's), with the game's tooltip for it: each concept tag (`['concept_robot_assembly_plant',
+-- …]`, `['trait:…']`) and job (£job_x£ icon, [x.GetName]) whose name the cleaned text contains (a
+-- council seat: `effect` and `description`). The tooltip is the concept's `_desc`, or the
+-- object's its `tooltip_override` names (common/game_concepts), or the job's effect text.
+CREATE TABLE description_ref (
+    source     TEXT NOT NULL,     -- 'civic' | 'origin' | 'council_position' | 'edict' | 'agenda' | 'building'
+    source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
+    label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
+    ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
+    object     TEXT,              -- the game object behind it: "job:<job>", "jobs:<job>,<job>" (a
+                                  -- group, "Industrial Jobs"), "building:<key>", "technology:<key>",
+                                  -- "trait:<key>"; NULL for a concept that is none of these
+    tooltip    TEXT,              -- cleaned, one rule per line
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (source, source_key, label)
 );
 
 -- Council seats (common/governments/councilors): the base ones, the ruler's per authority, and
@@ -356,6 +400,7 @@ CREATE TABLE authority (
     selectable   INTEGER NOT NULL DEFAULT 1,  -- 0 = not player-pickable
     icon         TEXT,
     sort_order   INTEGER NOT NULL DEFAULT 0,
+    election_type TEXT NOT NULL DEFAULT 'none',  -- democratic / oligarchic / none (the trigger has_election_type)
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 
@@ -431,6 +476,9 @@ CREATE TABLE origin_requirement (
 -- (wet/dry/cold; NULL for special/uninhabitable); `is_standard` = a default startable
 -- climate (initial = yes). Habitability itself is species-preference-based, not a
 -- per-class number, so it's not stored.
+DROP TABLE IF EXISTS planet_class_source;
+DROP TABLE IF EXISTS terraform_link;
+DROP TABLE IF EXISTS planet_class_modifier;
 DROP TABLE IF EXISTS planet_class;
 CREATE TABLE planet_class (
     key         TEXT PRIMARY KEY,   -- e.g. "pc_continental", "pc_gaia", "pc_barren"
@@ -439,11 +487,47 @@ CREATE TABLE planet_class (
     colonizable INTEGER NOT NULL DEFAULT 0,
     is_standard INTEGER NOT NULL DEFAULT 0,  -- initial = yes (default startable climate)
     ideal       INTEGER NOT NULL DEFAULT 0,  -- ideal = yes: full habitability (Gaia); empire dashboard
+    artificial  INTEGER NOT NULL DEFAULT 0,  -- is_artificial_planet = yes (trigger `is_artificial`): arkship, habitats, rings
+    description TEXT,               -- `<key>_desc`, cleaned
     sort_order  INTEGER NOT NULL DEFAULT 0
+);
+-- A planet class's own `modifier` block: what a colony on it gets (Gaia: +10% job output).
+CREATE TABLE planet_class_modifier (
+    planet_class   TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (planet_class, modifier_key),
+    FOREIGN KEY (planet_class) REFERENCES planet_class(key)
+);
+-- common/terraform: which class a planet can be terraformed into, and what it needs. `condition`
+-- is what the game shows as missing (a technology); `potential` hides the link unless met (an
+-- ascension perk: World Shaper for Gaia, Hive/Machine Worlds), normalised triggers both.
+CREATE TABLE terraform_link (
+    from_class     TEXT NOT NULL,
+    to_class       TEXT NOT NULL,
+    condition_json TEXT,
+    potential_json TEXT,
+    duration       INTEGER,           -- days
+    energy_cost    REAL,              -- base, before the terraforming cost modifiers
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (from_class, to_class)
+);
+-- The decisions and megastructures whose effects create a planet of a class or turn one into it
+-- (`create_planet`/`spawn_planet = { class = … }`, `change_pc`, also through a scripted effect: a Habitat Central
+-- Complex makes a habitat by `spawn_habitat_effect`). Origins starting on one: origin.starting_colony.
+CREATE TABLE planet_class_source (
+    planet_class TEXT NOT NULL,
+    kind         TEXT NOT NULL,       -- 'decision' | 'megastructure'
+    source_key   TEXT NOT NULL,
+    name         TEXT,                -- localised
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (planet_class, kind, source_key)
 );
 
 -- Pop jobs (reference / wiki): every job, its category (worker/specialist/ruler/drone
 -- …), flavour description, and its base produced/upkeep resources in job_resource.
+DROP TABLE IF EXISTS job_auto_trait;
 DROP TABLE IF EXISTS job_modifier;
 DROP TABLE IF EXISTS job_resource;
 DROP TABLE IF EXISTS job;
@@ -476,6 +560,16 @@ CREATE TABLE job_modifier (
     PRIMARY KEY (job_key, modifier),
     FOREIGN KEY (job_key) REFERENCES job(key)
 );
+-- A job's `auto_trait_prio` (mostly from inline_scripts/jobs/automodding_priority_*): the traits,
+-- in order, an auto-modding trait (trait.auto_mod) turns into on a pop working the job — the
+-- first one of the auto-mod trait's own category (common/traits/000_documentation_autmodding_…).
+CREATE TABLE job_auto_trait (
+    job_key    TEXT NOT NULL,
+    trait_key  TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (job_key, trait_key),
+    FOREIGN KEY (job_key) REFERENCES job(key)
+);
 
 -- Colony designations (common/colony_types): name, description and the unconditional
 -- planet modifiers each grants (inline colony_type_planet_modifier* scripts filled in;
@@ -501,6 +595,7 @@ CREATE TABLE colony_type_modifier (
 -- resources (building_resource), the jobs it provides (building_job), its other
 -- modifiers (building_modifier) and the civics/origins it needs (building_unlock).
 DROP TABLE IF EXISTS building_unlock;
+DROP TABLE IF EXISTS building_conditional_modifier;
 DROP TABLE IF EXISTS building_modifier;
 DROP TABLE IF EXISTS building_job;
 DROP TABLE IF EXISTS building_resource;
@@ -510,6 +605,14 @@ CREATE TABLE building (
     name        TEXT,               -- localised, e.g. "Alloy Foundries"
     category    TEXT,               -- manufacturing | research | resource | amenity | …
     description TEXT,
+    owner_type  TEXT,               -- 'corporate' (branch office) | 'subject_holding' | NULL
+    -- an owned building's (owner_type set) build requirements, normalised trigger trees / JSON:
+    owner_trigger_json TEXT,        -- what the owner needs (`branch_office_owner = {…}`)
+    host_trigger_json  TEXT,        -- what the host colony needs (the rest of `potential`)
+    allow_json         TEXT,        -- `allow` (pop_amount >= 2500, an upgraded capital)
+    prerequisites_json TEXT,        -- the techs it needs, sorted
+    potential_json     TEXT,        -- a building without owner_type: its `potential` as a condition
+                                    -- on the empire (`owner = {…}` followed in place); NULL: none
     sort_order  INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE building_resource (
@@ -535,6 +638,21 @@ CREATE TABLE building_modifier (
     modifier_key TEXT NOT NULL,
     value        REAL NOT NULL,     -- without ascension perks
     condition    TEXT,              -- an ascension perk the row needs; NULL = always
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (building_key, sort_order),
+    FOREIGN KEY (building_key) REFERENCES building(key)
+);
+-- A branch office building's or holding's modifier blocks one by one, gates kept (building_modifier
+-- sums them): scope 'planet' = the host colony, 'country' = the owner (a branch office's
+-- corporate owner: its capital's jobs). owner_civic: the block needs the owner to have that civic;
+-- condition: any other gate, as flat trigger text. Planner (MegaCorp) and dashboard.
+CREATE TABLE building_conditional_modifier (
+    building_key TEXT NOT NULL,
+    scope        TEXT NOT NULL,     -- 'planet' | 'country'
+    modifier_key TEXT NOT NULL,     -- jobs included (job_capital_trader_add)
+    value        REAL NOT NULL,
+    owner_civic  TEXT,
+    condition    TEXT,
     sort_order   INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (building_key, sort_order),
     FOREIGN KEY (building_key) REFERENCES building(key)
@@ -621,6 +739,14 @@ CREATE TABLE flag_asset (
 
 -- Flag colour swatches from flags/colors.txt: the `map` colour of each, which the galaxy map
 -- uses for an empire's territory and borders (a save's country.flag.colors names its swatches).
+-- Shipsets (common/graphical_culture) and the ship kinds each builds: `uses_ship_category`
+-- (empire dashboard: a bio-ship empire researches the bio hulls, not Battleships).
+DROP TABLE IF EXISTS graphical_culture;
+CREATE TABLE graphical_culture (
+    key             TEXT PRIMARY KEY,  -- e.g. "biogenesis_02"
+    ship_kinds_json TEXT NOT NULL      -- ["bio_ship","space_amoeba",…]; [] where none listed
+);
+
 DROP TABLE IF EXISTS flag_color;
 CREATE TABLE flag_color (
     key TEXT PRIMARY KEY,          -- e.g. "blue"
@@ -659,6 +785,7 @@ CREATE TABLE prescripted_empire (
     planet_class       TEXT,              -- e.g. "pc_desert"
     initializer        TEXT,              -- home-system initializer, e.g. "sol_system_initializer"
     graphical_culture  TEXT,              -- ship appearance, e.g. "reptilian_01"
+    ship_size          TEXT,              -- a nomad's arkship type, e.g. "science_arkship_tier_1"; NULL otherwise
     selectable         INTEGER NOT NULL DEFAULT 1,  -- 0 = design-only template (playable = empire_design_never)
     sort_order         INTEGER NOT NULL DEFAULT 0
 );
@@ -688,6 +815,10 @@ DROP TABLE IF EXISTS precursor_relic_passive_text;
 DROP TABLE IF EXISTS precursor_relic_modifier;
 DROP TABLE IF EXISTS precursor_relic;
 DROP TABLE IF EXISTS precursor;
+DROP TABLE IF EXISTS relic_passive_text;
+DROP TABLE IF EXISTS relic_modifier;
+DROP TABLE IF EXISTS relic_active_modifier;
+DROP TABLE IF EXISTS relic;
 CREATE TABLE precursor (
     key                TEXT PRIMARY KEY,   -- e.g. "precursor_1", "precursor_baol_1"
     name               TEXT,               -- localised, e.g. "Vultaum"
@@ -765,6 +896,50 @@ CREATE TABLE precursor_relic_resource (
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (relic_key, kind, resource),
     FOREIGN KEY (relic_key) REFERENCES precursor_relic(relic_key)
+);
+
+-- Every relic (common/relics), not only a precursor's: what one an event gives does, for the empire
+-- dashboard. Columns as in precursor_relic; the passive effects in relic_modifier and
+-- relic_passive_text, shaped as precursor_relic_modifier / precursor_relic_passive_text.
+CREATE TABLE relic (
+    key           TEXT PRIMARY KEY,        -- e.g. "r_the_defragmentor"
+    name          TEXT,                    -- "The Defragmentor"
+    description   TEXT,                    -- flavour text (<key>_desc)
+    active_effect TEXT,                    -- localised triumph (active) ability tooltip
+    active_detail TEXT,                    -- how the triumph's modifiers are granted, if it has some
+    triumph_cooldown_days INTEGER,
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE relic_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    condition      TEXT,                   -- NULL = always; else e.g. "is_machine_empire = yes"
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, condition),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+-- What the triumph grants for its duration (the Defragmentor's relic_defragmentor), as
+-- precursor_relic_active_modifier.
+CREATE TABLE relic_active_modifier (
+    relic_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    group_label    TEXT,                   -- a 'choice' triumph's option name
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, modifier_key, group_label),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
+);
+
+CREATE TABLE relic_passive_text (
+    relic_key  TEXT NOT NULL,
+    text       TEXT NOT NULL,
+    condition  TEXT,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (relic_key, text),
+    FOREIGN KEY (relic_key) REFERENCES relic(key)
 );
 
 -- The permanent empire modifier granted for completing the chain. Vultaum has
@@ -1034,16 +1209,29 @@ CREATE TABLE prescripted_name (
     text TEXT NOT NULL                     -- e.g. "Dolores Muwanga"
 );
 -- Species rights (common/species_rights/<kind>/): every option per kind, `kind` being the save's
--- field in country.modules.standard_species_rights_module.primary.
+-- field in country.modules.standard_species_rights_module.primary, with its tooltip and the
+-- unconditional pop group modifiers it grants (species_right_modifier).
+DROP TABLE IF EXISTS species_right_modifier;
 DROP TABLE IF EXISTS species_right;
 CREATE TABLE species_right (
     key            TEXT PRIMARY KEY,       -- e.g. "living_standard_normal"
     kind           TEXT NOT NULL,          -- citizenship / living_standard / military_service / …
     kind_order     INTEGER NOT NULL,       -- the game's order of the kinds
     name           TEXT,                   -- e.g. "Decent Conditions"
+    description    TEXT,                   -- the game's tooltip (`<key>_tooltip`)
+    is_slavery     INTEGER NOT NULL DEFAULT 0, -- a citizenship whose species takes a slavery type
+    is_purge       INTEGER NOT NULL DEFAULT 0, -- a citizenship whose species takes a purge type
     potential_json TEXT,
     allow_json     TEXT,
     sort_order     INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE species_right_modifier (
+    right_key   TEXT NOT NULL,
+    modifier    TEXT NOT NULL,             -- e.g. "pop_bonus_workforce_mult"
+    value       REAL NOT NULL,
+    sort_order  INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (right_key, modifier),
+    FOREIGN KEY (right_key) REFERENCES species_right(key)
 );
 -- Leader traits (common/traits, the leader files) and their untriggered modifiers by scope
 -- (country, self, councilor, fleet, army, planet, sector), for the empire dashboard.
@@ -1058,11 +1246,13 @@ CREATE TABLE leader_trait (
 );
 CREATE TABLE leader_trait_modifier (
     trait_key      TEXT NOT NULL,
-    scope          TEXT NOT NULL,          -- where it applies: country, self, councilor, fleet, army, planet, sector
+    scope          TEXT NOT NULL,          -- where it applies: modifier (wherever assigned), self, councilor,
+                                           -- fleet, army, planet, sector, galcom, federation, background_planet
     modifier_key   TEXT NOT NULL,
     modifier_value REAL NOT NULL,
+    potential_json TEXT,                   -- a triggered block's condition, normalised (THIS the leader); NULL: always
     sort_order     INTEGER NOT NULL DEFAULT 0,
-    PRIMARY KEY (trait_key, scope, modifier_key)
+    PRIMARY KEY (trait_key, sort_order)    -- one modifier may come under several conditions
 );
 -- The empire focus (common/country_focus): categories, the cards (tasks) and the rewards per
 -- category, each a research option offered at `cost` focus progress.
@@ -1094,7 +1284,59 @@ CREATE TABLE focus_reward (
                                            -- (permanent until researched), by if/else branch
     sort_order  INTEGER NOT NULL DEFAULT 0
 );
--- Situations (common/situations) and their approaches, special projects (common/special_projects).
+-- Timers of player actions (decisions, artifact and astral actions, enclave deals): the timed
+-- modifiers and timed flags an action sets or waits on, for the empire dashboard's upcoming list.
+DROP TABLE IF EXISTS action_timer;
+CREATE TABLE action_timer (
+    timer_kind  TEXT NOT NULL,             -- modifier / flag
+    timer_key   TEXT NOT NULL,             -- e.g. "arcane_deciphering_cooldown"
+    action_kind TEXT NOT NULL,             -- decision / artifact_action / astral_action / relic /
+                                           -- diplomatic_action / federation_law / enclave
+    action_key  TEXT NOT NULL,             -- e.g. "artifact_arcane_deciphering", an enclave option's name key
+    action_name TEXT,
+    role        TEXT NOT NULL,             -- cooldown: the action waits for it to end (NOT = { has_* });
+                                           -- bonus: only an `if` in its effect waits (the action
+                                           -- stays possible, without that part); effect: only sets it
+    days        INTEGER,                   -- its length where the action sets it with a number
+    PRIMARY KEY (timer_kind, timer_key, action_kind, action_key)
+);
+-- An astral action's own cooldown (`cooldown`, days): tracked by the engine, not by a modifier.
+DROP TABLE IF EXISTS astral_action_cooldown;
+CREATE TABLE astral_action_cooldown (
+    key   TEXT PRIMARY KEY,                -- e.g. "action_dimensional_lock"
+    name  TEXT,
+    days  INTEGER NOT NULL
+);
+-- The events entering a system fires (on_entering_system_first_time, on_entering_system,
+-- on_entering_system_fleet), by the star flags they test on that system (system_events.py).
+DROP TABLE IF EXISTS system_entry_event;
+CREATE TABLE system_entry_event (
+    event_id            TEXT PRIMARY KEY,      -- e.g. "leviathans.3202"
+    on_action           TEXT NOT NULL,         -- on_entering_system_first_time | _system | _system_fleet
+    title               TEXT,                  -- e.g. "Crystalline Asteroids"
+    description         TEXT,                  -- the first desc; a scope's name as "…"
+    star_flags_json     TEXT NOT NULL,         -- the system has all of them, e.g. ["guardians_hive_system"]
+    any_star_flags_json TEXT,                  -- and one of these (an OR), e.g. enclave.100's tunnels
+    not_star_flags_json TEXT,                  -- and none of these, e.g. ["hivers_defeated"]
+    once_flag           TEXT,                  -- a country flag that makes it fire once per empire:
+                                               -- the trigger wants it unset, the event sets it
+                                               -- (apoc.1: encountered_first_gateway)
+    sort_order          INTEGER NOT NULL       -- its place in the on_action's list
+);
+-- Situations (common/situations) and their approaches and stages, special projects
+-- (common/special_projects).
+-- Event chains (common/event_chains): the situation log's entries a country runs and completes —
+-- precursors (`vultaum_chain`, 6 artifacts), the L-Cluster (`l_cluster_chain`, 7 insights).
+DROP TABLE IF EXISTS event_chain;
+CREATE TABLE event_chain (
+    key           TEXT PRIMARY KEY,        -- e.g. "cybrex_chain"
+    title         TEXT,                    -- `<key>_title`: "Precursors - The Cybrex"
+    category      TEXT,                    -- `situation_log_category`: precursors / developments / …
+    counters_json TEXT                     -- [{"key":"cybrex_artifacts","max":6}]; NULL: none
+);
+DROP TABLE IF EXISTS situation_block;
+DROP TABLE IF EXISTS situation_stage_modifier;
+DROP TABLE IF EXISTS situation_stage;
 DROP TABLE IF EXISTS situation_approach;
 DROP TABLE IF EXISTS situation;
 DROP TABLE IF EXISTS special_project;
@@ -1102,7 +1344,9 @@ CREATE TABLE situation (
     key         TEXT PRIMARY KEY,          -- e.g. "situation_alloys_deficit"
     name        TEXT,
     description TEXT,
-    category    TEXT                       -- positive / negative / neutral
+    category    TEXT,                      -- positive / negative / neutral
+    permanent   INTEGER NOT NULL DEFAULT 0 -- 1: never ends at either extreme (`permanent = yes`:
+                                           -- Operational Reserves, Passenger Satisfaction)
 );
 CREATE TABLE situation_approach (
     situation_key TEXT NOT NULL,
@@ -1113,13 +1357,93 @@ CREATE TABLE situation_approach (
     sort_order    INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (situation_key, key)
 );
+CREATE TABLE situation_stage (
+    situation_key TEXT NOT NULL,
+    key           TEXT NOT NULL,           -- e.g. "situation_nomad_economy_stage_2_stable"
+    name          TEXT,                    -- e.g. "Medium"
+    sort_order    INTEGER NOT NULL,        -- the stage's index: a save's `situations.<id>.stage`
+    PRIMARY KEY (situation_key, key)
+);
+-- What stops a situation: a `monthly_progress` modifier with `mult = 0` or `factor = 0` — while
+-- its conditions hold, the situation makes no progress (empire dashboard: what an ascension needs,
+-- e.g. Gene Tailoring for genetic ascension, a Chamber of Silence for the Endbringers' Shroud).
+CREATE TABLE situation_block (
+    situation_key TEXT NOT NULL,
+    sort_order    INTEGER NOT NULL,
+    text          TEXT,                    -- the modifier's `desc`, localised: why it stopped
+    trigger_json  TEXT NOT NULL,           -- normalised; `owner` followed; num_buildings as
+                                           -- {leaf, building, cmp, value}
+    PRIMARY KEY (situation_key, sort_order),
+    FOREIGN KEY (situation_key) REFERENCES situation(key)
+);
+-- The country flags a stage's `on_first_enter` events set (empire dashboard: how to get a
+-- building gated on a flag — 4.6 Cyberization stage 2's cyber.200 sets augmentation_center_available).
+DROP TABLE IF EXISTS situation_stage_flag;
+CREATE TABLE situation_stage_flag (
+    situation_key TEXT NOT NULL,
+    stage_key     TEXT NOT NULL,
+    flag          TEXT NOT NULL,
+    event_id      TEXT NOT NULL,
+    PRIMARY KEY (situation_key, stage_key, flag, event_id)
+);
+-- A situation stage's modifiers while the situation is in it (empire dashboard: research speed
+-- from the Nomad Economy's thriving stage and the like).
+CREATE TABLE situation_stage_modifier (
+    situation_key  TEXT NOT NULL,
+    stage_key      TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (situation_key, stage_key, modifier_key)
+);
 CREATE TABLE special_project (
     key           TEXT PRIMARY KEY,        -- e.g. "GAS_GIANT_BODIES_PROJECT"
     name          TEXT,
     description   TEXT,
-    days          INTEGER,                 -- days_to_research
+    days          INTEGER,                 -- days_to_research (a ship's or fleet's project)
+    cost          REAL,                    -- research cost, its base (the field halts meanwhile)
     department    TEXT,                    -- physics_technology / society_technology / engineering_technology
-    outcomes_json TEXT                     -- on_success events, as anomaly_category's
+    outcomes_json TEXT,                    -- on_success events, as anomaly_category's
+    event_chain   TEXT,                    -- e.g. "contract_colony_startup_chain" (contract.event_chain)
+    requirements_json TEXT,                -- what must be there, e.g. {"carries_colony": 1} (an arkship), {"shipclass_science_ship": 1, "leader": "scientist"}
+    arkship_branches INTEGER NOT NULL DEFAULT 0 -- 1: on_success differs by arkship type (is_science_arkship / is_military_arkship)
+);
+-- What anomaly categories, special projects and dig sites lead to: their events followed down to
+-- the effects (extractor/outcomes.py documents the node kinds), for the empire dashboard.
+DROP TABLE IF EXISTS outcome;
+CREATE TABLE outcome (
+    kind      TEXT NOT NULL,               -- anomaly / project / dig_site / event (a choice event, by id)
+    key       TEXT NOT NULL,               -- anomaly_category.key, special_project.key, dig_site.key, event id
+    tree_json TEXT NOT NULL,               -- [{"t":"event","id":"anomaly.2010","o":[…]}, …]
+    flags_json TEXT,                       -- country flags set on the way: [{"k":"found_voyager"}, {"k":…,"ch":2}] (ch: dig-site chapter); NULL: none
+    PRIMARY KEY (kind, key)
+);
+-- Archaeological site types (common/archaeological_site_types); a save's
+-- `archaeological_sites.sites.<id>.type` is the key.
+DROP TABLE IF EXISTS dig_site;
+CREATE TABLE dig_site (
+    key         TEXT PRIMARY KEY,          -- e.g. "site_star_petal"
+    name        TEXT,                      -- e.g. "Gas Giant Structure"
+    description TEXT,
+    stages      INTEGER NOT NULL           -- chapters
+);
+-- Nomads contracts (common/missions, those whose mission category has is_contract = yes), for
+-- the empire dashboard's contracts tab. A save's `missions.<id>.mission` is the key.
+DROP TABLE IF EXISTS contract;
+CREATE TABLE contract (
+    key              TEXT PRIMARY KEY,     -- e.g. "contract_harvest_minerals"
+    name             TEXT,                 -- e.g. "Remote Physics Research"
+    category         TEXT NOT NULL,        -- e.g. "resource_contract", "science_contract_internal"
+    time_to_accept   INTEGER,              -- days an offer stays open; NULL = no limit
+    time_to_complete INTEGER,              -- days to finish once accepted; NULL = no limit
+    event_chain      TEXT,                 -- its special projects share it (special_project.event_chain)
+    steps            INTEGER,              -- progress needed (the first counter's max): Espionage Support 2 → 2
+    reward_json      TEXT,                 -- {"scaled":[{"trade","resource","amount"}…] (× contract_bonus_value; a 2nd = partial success), "cruise", "fixed":{res:n}, "trust", "opinion"}; NULL: none found
+    failed_opinion   REAL,                 -- the issuer's opinion of us on failure or cancel, e.g. -75
+    operator_techs_json TEXT,              -- techs the operator needs (possible_operator), e.g. ["tech_mine_volatile_motes"]
+    offer_techs_json TEXT,                 -- techs before it is offered at all (potential_operator), groups of which any one will do, e.g. [["tech_planetary_engineering"]]
+    description      TEXT,                 -- what the operator does, e.g. "Transport delegates to [from.capital_scope.GetName] …"
+    location         INTEGER NOT NULL      -- 1: the contract has a system (`location = yes`), 0: none (the game's default)
 );
 -- Display names of districts and zones (district specialisations, 4.x), for the empire dashboard.
 DROP TABLE IF EXISTS district;
@@ -1145,6 +1469,25 @@ CREATE TABLE district_resource (
     amount   REAL NOT NULL,
     PRIMARY KEY (key, kind, resource)
 );
+-- The triggered resource blocks of a building, district, ship size or starbase part, next to its
+-- `*_resource` row (the regular empire's). Per kind that has any triggered block, every block of
+-- that kind: the game sums those whose trigger holds, and an untriggered one always applies.
+-- 4.6: `buildings/nomadic_cost_switcher` (minerals, or rare crystals ×0.1 for a nomad),
+-- `country_uses_bio_ships`, `is_wilderness_empire`, `is_megacorp` surcharges, origins, civics.
+DROP TABLE IF EXISTS resource_variant;
+CREATE TABLE resource_variant (
+    source       TEXT NOT NULL,            -- the *_resource table: building_resource, district_resource,
+                                           -- ship_size_resource, starbase_module_resource, starbase_building_resource
+    key          TEXT NOT NULL,            -- the definition's key
+    kind         TEXT NOT NULL,            -- 'cost' | 'upkeep' | 'produces'
+    block        INTEGER NOT NULL,         -- the kind's blocks in file order, inline scripts after
+    resource     TEXT NOT NULL,
+    amount       REAL NOT NULL,            -- times the block's `mult`
+    trigger_json TEXT,                     -- a condition on the empire (`owner`/`from` followed in
+                                           -- place); planet or ship tests stay leaves; NULL: always
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (source, key, kind, block, resource)
+);
 DROP TABLE IF EXISTS district_job;
 CREATE TABLE district_job (
     key    TEXT NOT NULL,                  -- e.g. "district_mining"
@@ -1152,7 +1495,27 @@ CREATE TABLE district_job (
     amount REAL NOT NULL,                  -- positions, in pops (the save's job positions' unit)
     PRIMARY KEY (key, job)
 );
--- base_buildtime of districts, ship sizes and buildings, days before modifiers (stations have none).
+-- Megastructure stages (empire dashboard: what a planned one costs). One row per stage it is
+-- upgraded from, NULL for a first stage (dyson_sphere_1 ← dyson_sphere_0; dyson_sphere_2 ←
+-- dyson_sphere_1 and dyson_swarm_3).
+DROP TABLE IF EXISTS megastructure_resource;
+DROP TABLE IF EXISTS megastructure;
+CREATE TABLE megastructure (
+    key          TEXT NOT NULL,            -- e.g. "dyson_sphere_1", "civilian_arkship_megastructure"
+    upgrade_from TEXT
+);
+-- A stage's cost and upkeep, before modifiers. ships: 'any' | 'bio' | 'regular' — the
+-- `country_uses_bio_ships` variant a block is gated on (bio empires pay part in food).
+CREATE TABLE megastructure_resource (
+    key      TEXT NOT NULL,
+    kind     TEXT NOT NULL,                -- 'cost' | 'upkeep'
+    resource TEXT NOT NULL,
+    ships    TEXT NOT NULL,
+    amount   REAL NOT NULL,
+    PRIMARY KEY (key, kind, resource, ships)
+);
+-- base_buildtime of districts, ship sizes and buildings, megastructures' build_time, days before
+-- modifiers (stations have none).
 DROP TABLE IF EXISTS build_time;
 CREATE TABLE build_time (
     key  TEXT PRIMARY KEY,
@@ -1166,12 +1529,76 @@ CREATE TABLE ship_size_resource (
     amount   REAL NOT NULL,
     PRIMARY KEY (key, kind, resource)
 );
--- Starbase modules and buildings (empire dashboard: what a system cost). Names from `sm_<key>`.
+-- Starbase modules and buildings (empire dashboard: what a system cost, the starbase planner).
+-- Names from `sm_<key>`; category, potential and possible from the part's own block (ships.py).
+DROP TABLE IF EXISTS starbase_part_modifier;
 DROP TABLE IF EXISTS starbase_part;
 CREATE TABLE starbase_part (
-    key   TEXT PRIMARY KEY,                -- e.g. "solar_panel_network", "hydroponics_bay"
-    kind  TEXT NOT NULL,                   -- 'module' | 'building'
-    name  TEXT
+    key            TEXT PRIMARY KEY,       -- e.g. "solar_panel_network", "hydroponics_bay"
+    kind           TEXT NOT NULL,          -- 'module' | 'building'
+    name           TEXT,
+    category       TEXT,                   -- e.g. "sm_colony_cat", "sm_military_cat"
+    potential_json TEXT,                   -- normalised trigger tree (starbase scope), NULL = none
+    possible_json  TEXT
+);
+-- A starbase part's modifiers per scope: `<scope>_modifier` and `triggered_<scope>_modifier`
+-- (the latter with its `potential` as trigger_json). Scopes: station (the starbase itself),
+-- system (every colony and station in the system: the Transit Hub's resettlement), planet
+-- (an orbital ring's planet), country, orbit, ship, defense_platform, waystation_network_*.
+CREATE TABLE starbase_part_modifier (
+    key          TEXT NOT NULL,
+    scope        TEXT NOT NULL,
+    modifier_key TEXT NOT NULL,            -- e.g. "planet_resettlement_unemployed_mult"
+    value        REAL NOT NULL,
+    trigger_json TEXT,                     -- NULL = always
+    sort_order   INTEGER NOT NULL,
+    PRIMARY KEY (key, sort_order),
+    FOREIGN KEY (key) REFERENCES starbase_part(key)
+);
+-- Ship designs' parts (empire dashboard: a design's base stats; empire modifiers not applied).
+-- A ship size (common/ship_sizes): base hull and speed, its section slots, the component sets it
+-- needs, the `modifier` block (evasion, armor, …) as {key: value}, resources {kind: {res: n}}.
+DROP TABLE IF EXISTS ship_size;
+CREATE TABLE ship_size (
+    key                TEXT PRIMARY KEY,   -- e.g. "corvette", "starbase_starport"
+    name               TEXT,
+    class              TEXT,               -- e.g. "shipclass_military"
+    hitpoints          REAL,
+    speed              REAL,
+    size_multiplier    REAL,               -- naval capacity used / command points
+    is_station         INTEGER NOT NULL DEFAULT 0,
+    section_slots_json TEXT,               -- ["mid"], ["bow", "mid", "stern"]
+    required_sets_json TEXT,               -- ["power_core", "ftl_components", …]
+    modifiers_json     TEXT,
+    resources_json     TEXT
+);
+-- A section template (common/section_templates): its weapon slots in order and utility slots.
+DROP TABLE IF EXISTS section_template;
+CREATE TABLE section_template (
+    key                  TEXT PRIMARY KEY, -- e.g. "CORVETTE_MID_S2PD1"
+    ship_size            TEXT,
+    slot                 TEXT,             -- `fits_on_slot`: "mid", "bow", …
+    component_slots_json TEXT,             -- [{"name": "SMALL_GUN_01", "template": "small_turret"}]
+    utility_slots_json   TEXT,             -- {"small": 3, "aux": 1}
+    modifiers_json       TEXT,
+    resources_json       TEXT
+);
+-- A component (common/component_templates): utility, weapon or strike craft; its `modifier`
+-- block (armor, shields, reactor output as power, speed, …) and, for weapons, the stats the
+-- game reads from component_templates/*.csv (damage, cooldown, range, accuracy, tracking, …).
+DROP TABLE IF EXISTS component_template;
+CREATE TABLE component_template (
+    key            TEXT PRIMARY KEY,       -- e.g. "SMALL_MASS_DRIVER_1"
+    name           TEXT,
+    kind           TEXT NOT NULL,          -- 'utility' | 'weapon' | 'strike_craft'
+    size           TEXT,                   -- small, medium, large, aux, …
+    component_set  TEXT,                   -- e.g. "power_core", "MASS_DRIVER_1"
+    type           TEXT,                   -- a weapon's: instant, missile, point_defence, …
+    power          REAL,                   -- negative: drawn, positive: a reactor's output
+    tags_json      TEXT,                   -- e.g. ["weapon_type_kinetic", "s_slot"]
+    modifiers_json TEXT,
+    weapon_json    TEXT,                   -- {"min_damage": 5, "max_damage": 16, "cooldown": 20, …}
+    resources_json TEXT
 );
 -- Starbase levels: how many modules and buildings each holds; cost and upkeep are its ship size's.
 DROP TABLE IF EXISTS starbase_level;
@@ -1198,9 +1625,42 @@ CREATE TABLE starbase_building_resource (
     amount   REAL NOT NULL,
     PRIMARY KEY (key, kind, resource)
 );
+-- Planet decisions (common/decisions, `owned_planets_only = yes`): cost tiers, conditions and the
+-- modifiers their effect adds or removes at its top level (empire dashboard: what-ifs).
+DROP TABLE IF EXISTS decision;
+CREATE TABLE decision (
+    key            TEXT PRIMARY KEY,       -- e.g. "decision_planet_luxuries_boost"
+    name           TEXT,
+    cost_json      TEXT,                   -- [{"when": <trigger>|null, "cost": {"consumer_goods": 100}}]
+    potential_json TEXT,                   -- planet scope; `owner = {…}` unwrapped to the country's
+    allow_json     TEXT,
+    adds_json      TEXT,                   -- [{"modifier": "planet_luxuries_boost", "days": 3600}], -1 = for good
+    removes_json   TEXT,                   -- ["bleak_planet"]
+    sort_order     INTEGER NOT NULL DEFAULT 0
+);
 -- common/strategic_resources: market lots (price per unit = market_price / market_amount, in
 -- trade) and the AI's weights (empire dashboard: values in trade, the AI's view of a deal).
+DROP TABLE IF EXISTS economic_category;
+DROP TABLE IF EXISTS pop_category_automation;
 DROP TABLE IF EXISTS strategic_resource;
+-- Economic categories (common/economic_categories): what a job's, building's or pop's resources
+-- are booked under, and its parent. A `<category>_…_mult` modifier applies to the category and every
+-- category below it, an `_add` one to the category alone (the folder's README); empire dashboard:
+-- which output bonuses reach a job.
+CREATE TABLE economic_category (
+    key     TEXT PRIMARY KEY,           -- e.g. "planet_physicists"
+    parent  TEXT                        -- e.g. "planet_researchers"; NULL at the top
+);
+-- What one automated job costs a month, by its stratum (common/pop_categories,
+-- `automation_resources.upkeep`; booked under `planet_automated_jobs`, scaled by
+-- `planet_automated_jobs_upkeep_mult`). A job's stratum is `job.category`. Empire dashboard: the
+-- district automation what-if (automated workforce / 100 × amount).
+CREATE TABLE pop_category_automation (
+    category TEXT NOT NULL,              -- e.g. "worker", "simple_drone"
+    resource TEXT NOT NULL,              -- e.g. "energy"
+    amount   REAL NOT NULL,              -- e.g. 4 per automated job a month
+    PRIMARY KEY (category, resource)
+);
 CREATE TABLE strategic_resource (
     key           TEXT PRIMARY KEY,        -- e.g. "energy"
     name          TEXT,
@@ -1211,6 +1671,8 @@ CREATE TABLE strategic_resource (
     max           REAL,                    -- base storage
     ai_weight     REAL,                    -- `ai_weight.weight`, conditions left out
     ai_wants      REAL,                    -- `ai_wants.base`, conditions left out
+    deficit_trade REAL,                    -- trade a month per unit a colony is short of it
+                                           -- (`deficit_trade_conversion_mult`, sign flipped)
     sort_order    INTEGER NOT NULL DEFAULT 0
 );
 -- AI personalities: how good a deal must be for them (1.0 = equal for both sides).
@@ -1218,14 +1680,18 @@ DROP TABLE IF EXISTS personality;
 CREATE TABLE personality (
     key               TEXT PRIMARY KEY,    -- e.g. "peaceful_traders"
     name              TEXT,
-    trade_willingness REAL
+    trade_willingness REAL,
+    research_agreement_acceptance REAL,  -- added to the acceptance of a research agreement
+    commercial_pact_acceptance    REAL   -- … and of a commercial pact
 );
 -- AI attitudes; trade = 0 refuses every trade deal (OFFER_TRADE_ACCEPTANCE_ATTITUDE).
 DROP TABLE IF EXISTS attitude;
 CREATE TABLE attitude (
     key   TEXT PRIMARY KEY,                -- e.g. "cordial"
     name  TEXT,
-    trade INTEGER NOT NULL DEFAULT 0
+    trade INTEGER NOT NULL DEFAULT 0,
+    alliance INTEGER NOT NULL DEFAULT 0,  -- behaviour alliance: pacts' *_ACCEPTANCE_ATTITUDE_ALLIANCE
+    coexist  INTEGER NOT NULL DEFAULT 0   -- behaviour coexist: *_ACCEPTANCE_ATTITUDE_COEXIST
 );
 -- Opinion modifiers, base values (conditional factors left out); e.g. opinion_trade_gift.
 DROP TABLE IF EXISTS opinion_modifier;
@@ -1238,16 +1704,90 @@ CREATE TABLE opinion_modifier (
     max          REAL,
     decay        REAL                      -- per month
 );
+-- Zones (district specialisations, 4.x): names for the dashboard, the rest for the planner's
+-- District Specializations page (extractor/zones.py; inline scripts expanded).
+DROP TABLE IF EXISTS zone_modifier;
+DROP TABLE IF EXISTS zone_resource;
+DROP TABLE IF EXISTS district_zone_slot;
+DROP TABLE IF EXISTS zone_slot;
 DROP TABLE IF EXISTS zone;
 CREATE TABLE zone (
     key   TEXT PRIMARY KEY,                -- e.g. "zone_research_unity"
-    name  TEXT                             -- e.g. "Archives"
+    name  TEXT,                            -- e.g. "Archives"
+    description        TEXT,               -- <key>_desc
+    potential_json     TEXT,               -- `potential` as a condition on the empire (planet tests stay leaves); NULL: none
+    unlock_json        TEXT,               -- `unlock` (several AND together), the same way
+    tech               TEXT,               -- show_in_tech: the tech whose card lists it
+    zone_sets_json     TEXT,               -- e.g. ["urban","habitat_urban"]: the slots that take it (zone_slot.zone_sets_json)
+    building_sets_json TEXT,               -- {"include","exclude","buildings","excluded_buildings","triggered":[{"if",…}]}; NULL: none named
+    max_buildings      INTEGER,            -- `max_buildings`; NULL: not set (slots then come from zone_building_slots_add)
+    sort_order         INTEGER NOT NULL DEFAULT 0
+);
+-- A zone's effects, one row per modifier key of each modifier block. Jobs are job_<x>_add rows
+-- (workforce). per_district: multiplied by the district level (triggered_district_planet_modifier).
+CREATE TABLE zone_modifier (
+    zone_key       TEXT NOT NULL,
+    sort_order     INTEGER NOT NULL,
+    scope          TEXT NOT NULL,          -- 'planet' | 'country'
+    per_district   INTEGER NOT NULL,       -- 1: per district level
+    modifier_key   TEXT NOT NULL,          -- e.g. "job_foundry_add", "planet_housing_add"
+    value          REAL NOT NULL,          -- times the block's numeric `mult`s and a script value's default
+    planet         TEXT,                   -- 'planet' | 'habitat' | 'ecumenopolis' | 'ring_world'; NULL: any
+    condition_json TEXT,                   -- the rest of the block's `potential`, on the empire; NULL: always
+    cases_json     TEXT,                   -- [{"if", "value"}]: the value instead when the condition holds (first wins); Void Dwellers' habitat ×1.5
+    mult_text      TEXT,                   -- a `mult` that could not be read (e.g. "modifier:mining_district_housing_add")
+    PRIMARY KEY (zone_key, sort_order)
+);
+-- A zone's cost, the regular empire's (unconditional, else first block); nomads' in resource_variant.
+CREATE TABLE zone_resource (
+    key      TEXT NOT NULL,
+    kind     TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    amount   REAL NOT NULL,
+    PRIMARY KEY (key, kind, resource)
+);
+-- Zone slots (common/zone_slots) and the districts that offer them.
+CREATE TABLE zone_slot (
+    key            TEXT PRIMARY KEY,       -- e.g. "slot_city_02"
+    zone_sets_json TEXT NOT NULL,          -- included_zone_sets
+    include_json   TEXT NOT NULL,          -- zones named directly
+    exclude_json   TEXT NOT NULL,
+    start_zone     TEXT,                   -- placed in a new slot
+    potential_json TEXT,
+    unlock_json    TEXT,                   -- e.g. an upgraded capital, a tech
+    sort_order     INTEGER NOT NULL
+);
+CREATE TABLE district_zone_slot (
+    district_key TEXT NOT NULL,
+    slot_key     TEXT NOT NULL,
+    sort_order   INTEGER NOT NULL,
+    PRIMARY KEY (district_key, slot_key)
+);
+-- The scripts that build a new empire's capital (planner: starting capital), as an ordered
+-- effect list (see extractor/game_start.py). One row per setup effect.
+DROP TABLE IF EXISTS game_start_script;
+CREATE TABLE game_start_script (
+    key          TEXT PRIMARY KEY,         -- "generate_start_buildings_and_districts" | "void_dweller_home_planet_setup"
+    effects_json TEXT NOT NULL
+);
+-- What a tech unlocks, as the game's research card lists it (dashboard and planner tech tooltips).
+DROP TABLE IF EXISTS technology_unlock;
+CREATE TABLE technology_unlock (
+    tech_key   TEXT NOT NULL,
+    kind       TEXT NOT NULL,   -- derived from `prerequisites`: building, district, component (a component set), ship (a ship size), army; line: the tech's own `prereqfor_desc` lines, their label prefixed; feature (`feature_flags`)
+    item_key   TEXT NOT NULL,   -- the object's key; for an own line its title's loc key
+    label      TEXT,            -- the object's name; an own line's title carries its prefix ("Unlocks Megastructure: Dyson Swarm")
+    detail     TEXT,            -- an own line's or a feature's description
+    sort_order INTEGER NOT NULL, -- per tech: own lines first, then derived ones by kind and name
+    condition_json TEXT,         -- a derived object's `show_tech_unlock_if`, a condition on the empire: the card lists it only then; NULL: always
+    PRIMARY KEY (tech_key, kind, item_key)
 );
 -- What researching a tech needs (empire dashboard: techs within reach).
 DROP TABLE IF EXISTS technology_requirement;
 CREATE TABLE technology_requirement (
     tech_key           TEXT PRIMARY KEY,
     prerequisites_json TEXT NOT NULL,      -- ["tech_sensors_4"]: all researched first
+    prerequisites_any_json TEXT NOT NULL DEFAULT '[]', -- [["tech_battleships","tech_stingers"]]: one of each group researched first (OR)
     potential_json     TEXT,               -- normalised trigger: who can get it at all (NULL: anyone)
     is_rare            INTEGER NOT NULL DEFAULT 0,
     is_dangerous       INTEGER NOT NULL DEFAULT 0
@@ -1284,7 +1824,9 @@ CREATE TABLE tech_repeatable (
     category     TEXT,                   -- field key, e.g. "industry"
     category_label TEXT,                 -- localised, e.g. "Industry"
     levels       INTEGER,                -- -1 = unlimited
-    sort_order   INTEGER NOT NULL DEFAULT 0
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    prerequisites_json     TEXT NOT NULL DEFAULT '[]', -- as technology_requirement: all researched first
+    prerequisites_any_json TEXT NOT NULL DEFAULT '[]'  -- one of each group researched first
 );
 CREATE TABLE tech_repeatable_modifier (
     tech_key       TEXT NOT NULL,
@@ -1296,6 +1838,12 @@ CREATE TABLE tech_repeatable_modifier (
 );
 -- Whitelisted values from common/defines (tradition cost formula, slot limits).
 DROP TABLE IF EXISTS game_define;
+DROP TABLE IF EXISTS setup_scenario;
+CREATE TABLE setup_scenario (
+    key           TEXT PRIMARY KEY,        -- the galaxy size, e.g. "medium" (the save's galaxy.template)
+    num_stars     REAL,
+    defaults_json TEXT                     -- {"num_empires": 9, "num_nomad_empires": 2, …}: save key → default
+);
 CREATE TABLE game_define (
     key   TEXT PRIMARY KEY,                -- e.g. "TRADITION_COST_TRADITION_EXP"
     value REAL NOT NULL
@@ -1319,6 +1867,7 @@ CREATE TABLE tradition_category (
     adopt_key      TEXT NOT NULL,          -- FK to tradition.key
     finish_key     TEXT NOT NULL,          -- FK to tradition.key
     sort_order     INTEGER NOT NULL DEFAULT 0,
+    color          TEXT,                   -- '#rrggbb', the tree's colour in game (its header's hexagons)
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 -- Per-empire-type description variants (`desc = { trigger text }`), first match wins.
@@ -1489,6 +2038,7 @@ CREATE TABLE federation_type (
     allow_json       TEXT,                 -- who may form it
     unlocked_by_json TEXT,                 -- ["tr_…","ethic_…","civic_…"]
     excluded_by_json TEXT,                 -- ["civic_barbaric_despoilers"]
+    ai_weight_json   TEXT,                 -- how an AI weighs forming/accepting it (as federation_law)
     sort_order       INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE federation_perk (
@@ -1534,9 +2084,52 @@ CREATE TABLE federation_law (
     allow_json     TEXT,
     types_json     TEXT,                   -- ["trade_federation"]: only for these types
     required_centralization INTEGER,
+    unlocks_centralization INTEGER,        -- centralization laws: the level they raise it to
     cohesion_growth REAL,                  -- per month while enacted
+    enact_cohesion REAL,                   -- once, when enacted (on_enact add_cohesion)
+    -- how an AI member weighs it in a vote: {base, modifiers: [{factor, add, trigger, label}]},
+    -- triggers in the voter's scope with federation./from./ruler. scopes opened (dotted leaves)
+    ai_weight_json TEXT,
     sort_order     INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (category_key) REFERENCES federation_law_category(key)
+);
+-- Diplomatic actions, for how an AI answers one: the base acceptance, the vote it needs among the
+-- actor's federation, `possible` and the scripted `ai_acceptance` (as federation_law.ai_weight_json;
+-- the engine adds terms of its own from the defines).
+DROP TABLE IF EXISTS diplomatic_action;
+CREATE TABLE diplomatic_action (
+    key                     TEXT PRIMARY KEY,   -- e.g. "action_invite_to_federation"
+    name                    TEXT,               -- ACTION_<KEY>_TITLE, e.g. "Form Research Agreement"
+    description             TEXT,               -- ACTION_<KEY>_DESC, else _TYPE_DESC
+    ai_acceptance_base      REAL,               -- AI_acceptance_base_value
+    requires_alliance_vote  INTEGER,            -- 1/0, NULL when not set
+    requires_unanimous_vote INTEGER,
+    requires_actor_federation_leader INTEGER,
+    possible_json           TEXT,
+    ai_acceptance_json      TEXT,
+    sort_order              INTEGER NOT NULL DEFAULT 0
+);
+-- What pacts, rivalries and the federation cost or give a month (`common/diplomacy_economy`):
+-- one row per resource; `trigger_json` says when it applies, `free_json` its free cases (the NOR's
+-- alternatives, each the [key, value] conditions it names, scopes flattened).
+DROP TABLE IF EXISTS diplomacy_upkeep;
+CREATE TABLE diplomacy_upkeep (
+    key           TEXT NOT NULL,   -- e.g. "research_agreement"
+    scope         TEXT NOT NULL,   -- "once" (per country) or "per_relation" (per partner)
+    category      TEXT,            -- the budget's economic category, e.g. "research_agreements"
+    kind          TEXT NOT NULL,   -- "upkeep" or "produces"
+    resource      TEXT NOT NULL,
+    amount        REAL NOT NULL,
+    trigger_json  TEXT,
+    free_json     TEXT,            -- [[["has_federation_perk", "diplomacy_upkeep_1"]], …]; NULL: never free
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+-- The engine's game rules (`common/game_rules`), by the triggers each refers to: the planner shows
+-- a hand-written note on a rule only while the rule still exists and still uses its trigger.
+DROP TABLE IF EXISTS game_rule;
+CREATE TABLE game_rule (
+    key        TEXT PRIMARY KEY,   -- e.g. "can_excavate_outside_borders"
+    uses_json  TEXT NOT NULL       -- every key used in it, sorted (["has_research_agreement", …])
 );
 -- Galactic Community resolutions by category and group (the dashboard names them; a
 -- resolution's effects are the static_modifier of the same key), and the names of subject
@@ -1544,6 +2137,9 @@ CREATE TABLE federation_law (
 DROP TABLE IF EXISTS resolution;
 DROP TABLE IF EXISTS resolution_category;
 DROP TABLE IF EXISTS resolution_group;
+DROP TABLE IF EXISTS specialist_perk;
+DROP TABLE IF EXISTS specialist_level;
+DROP TABLE IF EXISTS specialist_type;
 DROP TABLE IF EXISTS agreement_term_value;
 DROP TABLE IF EXISTS agreement_term;
 DROP TABLE IF EXISTS agreement_preset;
@@ -1585,6 +2181,30 @@ CREATE TABLE agreement_term_value (
     term_key   TEXT,
     name       TEXT,                       -- "Integration Prohibited"
     sort_order INTEGER NOT NULL DEFAULT 0
+);
+-- Subject specialisations (`common/specialist_subject_types`, `…_perks`): each type's levels, the
+-- experience to the next one and the perks it brings — the empire dashboard's subjects tab.
+CREATE TABLE specialist_type (
+    key             TEXT PRIMARY KEY,      -- e.g. "specialist_bulwark"
+    name            TEXT,                  -- "Bulwark"
+    preferred_ethic TEXT,                  -- "ethic_militarist": converts faster
+    sort_order      INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE specialist_level (
+    type_key   TEXT NOT NULL,
+    level      INTEGER NOT NULL,           -- 1, 2, 3
+    xp_next    REAL,                       -- experience needed for the next level; NULL at the top
+    perks_json TEXT,                       -- ["bulwark_1_modifier", …]
+    PRIMARY KEY (type_key, level)
+);
+CREATE TABLE specialist_perk (
+    key            TEXT PRIMARY KEY,       -- e.g. "bulwark_1_overlord_modifier"
+    name           TEXT,                   -- "Bulwark Advisory"
+    description    TEXT,                   -- `<key>_desc`, when the localisation has one
+    main_perk      INTEGER NOT NULL DEFAULT 0,
+    subject_json   TEXT,                   -- subject_modifier: {"ship_armor_hardening_add": 0.05}
+    overlord_json  TEXT,                   -- overlord_modifier (and overlord_relay_network_modifier)
+    sort_order     INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE agreement_preset (
     key        TEXT PRIMARY KEY,           -- e.g. "preset_protectorate"
@@ -1654,5 +2274,226 @@ CREATE TABLE deed (
     description TEXT,
     attunement  REAL,                      -- towards its patron (+), away for the opposite (−)
     sort_order  INTEGER NOT NULL DEFAULT 0
+);
+-- Ambitions (the game's keys say "crisis"): the paths an ascension perk starts
+-- (`activate_crisis_progression`), their levels in order with the currency each needs, the
+-- requirements as the game words them and the menace perks granted, and the objectives that earn
+-- the currency. For the dashboard, which reads a country's path and level from saves by key.
+DROP TABLE IF EXISTS ideology_building;
+DROP TABLE IF EXISTS ideology_concept;
+DROP TABLE IF EXISTS tenet_unlock;
+DROP TABLE IF EXISTS tenet_council_bypass;
+DROP TABLE IF EXISTS tenet_tier_modifier;
+DROP TABLE IF EXISTS tenet_tier;
+DROP TABLE IF EXISTS tenet_swap;
+DROP TABLE IF EXISTS tenet;
+DROP TABLE IF EXISTS ideology_strength_source;
+DROP TABLE IF EXISTS ideology_modifier;
+DROP TABLE IF EXISTS ideology_strength_level;
+DROP TABLE IF EXISTS ideology;
+DROP TABLE IF EXISTS crisis_path_level;
+DROP TABLE IF EXISTS crisis_path_objective;
+DROP TABLE IF EXISTS crisis_path_perk;
+DROP TABLE IF EXISTS crisis_path;
+DROP TABLE IF EXISTS crisis_level_perk;
+DROP TABLE IF EXISTS crisis_level;
+DROP TABLE IF EXISTS crisis_objective;
+DROP TABLE IF EXISTS menace_perk_modifier;
+DROP TABLE IF EXISTS menace_perk;
+DROP TABLE IF EXISTS specimen_resource;
+DROP TABLE IF EXISTS specimen_modifier;
+DROP TABLE IF EXISTS specimen;
+CREATE TABLE crisis_path (
+    key         TEXT PRIMARY KEY,          -- e.g. "nemesis_path"
+    currency    TEXT,                      -- the resource earned: menace, integrity, feral_insight, …
+    name        TEXT,                      -- "Galactic Nemesis"
+    description TEXT,
+    sort_order  INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE crisis_path_perk (
+    path_key TEXT NOT NULL,
+    perk_key TEXT NOT NULL                 -- the ascension perk that starts it, e.g. "ap_become_the_crisis"
+);
+CREATE TABLE crisis_path_level (
+    path_key   TEXT NOT NULL,
+    level_key  TEXT NOT NULL,              -- crisis_level.key
+    level      INTEGER NOT NULL,           -- 1-based, the order they unlock in
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE crisis_path_objective (
+    path_key      TEXT NOT NULL,
+    objective_key TEXT NOT NULL,           -- crisis_objective.key
+    sort_order    INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE crisis_level (
+    key               TEXT PRIMARY KEY,    -- e.g. "crisis_level_2"
+    name              TEXT,                -- "Concern"
+    required_currency REAL,                -- the path's currency needed
+    requirements_json TEXT NOT NULL,       -- ["Has completed the first … Special Project"]: the allow's tooltips
+    allow_json        TEXT,                -- `allow`, normalised; NULL = none
+    sort_order        INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE crisis_level_perk (
+    level_key  TEXT NOT NULL,
+    perk_key   TEXT NOT NULL,              -- menace_perk.key
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE crisis_objective (
+    key            TEXT PRIMARY KEY,       -- e.g. "crisobj_destroy_empires"
+    name           TEXT,
+    description    TEXT,
+    reward_json    TEXT NOT NULL,          -- steps in file order: [{"op":"base","value":700},
+                                           -- {"op":"subtract","by":"count_playable_country","mult":25},
+                                           -- {"op":"round_to","value":50},{"op":"min","value":100}]
+    recurring      INTEGER NOT NULL DEFAULT 0, -- 0/1: paid again each time (yearly, monthly)
+    potential_json TEXT,                   -- who may pursue it (country scope); NULL = everyone
+    sort_order     INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE menace_perk (
+    key         TEXT PRIMARY KEY,          -- e.g. "menp_crisis_corvette"
+    name        TEXT,
+    description TEXT,
+    sort_order  INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE menace_perk_modifier (
+    perk_key       TEXT NOT NULL,
+    scope          TEXT NOT NULL,          -- country, federation
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    sort_order     INTEGER NOT NULL DEFAULT 0
+);
+-- Grand Archive specimens (common/specimens). Their modifiers apply while the specimen is in an
+-- active exhibit, each × its category's value:<category>_specimens_modifiers_mult (1 + the
+-- category's and the general specimens_produces_mult); resources likewise.
+CREATE TABLE specimen (
+    key        TEXT PRIMARY KEY,           -- e.g. "acidic_spores"
+    name       TEXT,                       -- "Acidic Spores"
+    category   TEXT,                       -- aesthetic_wonder, historical_item, xeno_geology
+    rarity     TEXT,                       -- common, rare, epic, exceptional
+    tradable   INTEGER NOT NULL DEFAULT 1, -- 0: is_tradable = no
+    sellable   INTEGER NOT NULL DEFAULT 1, -- 0: is_sellable = no
+    icon       TEXT,                       -- GFX_specimen_*
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE specimen_modifier (
+    specimen_key   TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    condition      TEXT,                   -- the block's potential, as precursor_relic_modifier's
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (specimen_key) REFERENCES specimen(key)
+);
+CREATE TABLE specimen_resource (
+    specimen_key TEXT NOT NULL,
+    resource     TEXT NOT NULL,            -- produced a month, e.g. unity
+    amount       REAL NOT NULL,
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (specimen_key) REFERENCES specimen(key)
+);
+-- Ideologies (4.6, common/ideologies): one type per ethic (xenophobe twice, picked by the
+-- empire's secondary ethic), what adopting one gives at each strength level, where Ideological
+-- Strength comes from, and the tenets codified for it. Which strength level opens which tenet
+-- slot is engine logic, in no file.
+CREATE TABLE ideology (
+    key                     TEXT PRIMARY KEY,  -- e.g. "xenophobe_militarist"
+    ethic                   TEXT,              -- "ethic_xenophobe" (the file names the fanatic one)
+    secondary_ethic         TEXT,              -- xenophobe variants: the ethic that favours this one
+    opposed_secondary_ethic TEXT,              -- … and the one that rules it out
+    faction                 TEXT,              -- pop faction type that represents it: "supremacist"
+    faction_name            TEXT,              -- "Supremacist Faction"
+    reach                   TEXT,              -- ideology_reach_type key: default_reach, militarist_reach
+    type_name               TEXT,              -- what the game calls it: "Ideology", "Religion"
+    sort_order              INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE ideology_strength_level (
+    ideology_key TEXT NOT NULL,
+    level        INTEGER NOT NULL,             -- 0-based, as the trigger adopted_ideology_level
+    start_value  REAL,
+    end_value    REAL,                         -- 250, 500, 750, 1000
+    FOREIGN KEY (ideology_key) REFERENCES ideology(key)
+);
+CREATE TABLE ideology_modifier (
+    ideology_key   TEXT NOT NULL,
+    scope          TEXT NOT NULL,              -- country (the adopter), system (in its reach), pop_group (followers)
+    level          INTEGER,                    -- strength level the block is gated on; NULL = any
+    header         TEXT,                       -- the tooltip header it shows under: "Inside Reach:"
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    scaled_by      TEXT,                       -- `mult` the running game knows: "value:adopted_ideology_ethic_attraction"
+    potential_json TEXT,                       -- the block's potential, normalised
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (ideology_key) REFERENCES ideology(key)
+);
+CREATE TABLE ideology_strength_source (
+    category       TEXT,                       -- "From Galactic Strength", …; NULL = outside the categories
+    label          TEXT,                       -- "Base Galactic Strength"
+    op             TEXT,                       -- add, subtract, mult, set
+    value          REAL,                       -- NULL when only the running game knows it
+    value_ref      TEXT,                       -- then what it is: "value:advocate_bonus"
+    condition_json TEXT,                       -- when it counts (country scope), normalised
+    sort_order     INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE tenet (
+    key            TEXT PRIMARY KEY,           -- e.g. "tenet_idolism"
+    name           TEXT,
+    description    TEXT,
+    ethics_json    TEXT NOT NULL,              -- ["ethic_authoritarian"]; [] = any ideology
+    priority       TEXT NOT NULL,              -- high (always offered), default, low (only when nothing else is)
+    source_civic   TEXT,                       -- the origin or civic it comes from
+    potential_json TEXT,                       -- who may get it (country scope), normalised
+    first_tier     INTEGER,
+    unlock_text    TEXT,                       -- on_unlock's tooltips
+    lock_text      TEXT,                       -- on_lock's
+    sort_order     INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE tenet_swap (
+    tenet_key    TEXT NOT NULL,
+    trigger_json TEXT,                         -- e.g. is_hive_empire = yes
+    name         TEXT,                         -- NULL = the tenet's own
+    description  TEXT,
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (tenet_key) REFERENCES tenet(key)
+);
+CREATE TABLE tenet_tier (
+    tenet_key   TEXT NOT NULL,
+    tier        INTEGER NOT NULL,              -- Intensity, 1-3
+    effect_text TEXT,                          -- the tier's custom tooltips (effects not written as modifiers)
+    FOREIGN KEY (tenet_key) REFERENCES tenet(key)
+);
+CREATE TABLE tenet_tier_modifier (
+    tenet_key      TEXT NOT NULL,
+    tier           INTEGER NOT NULL,
+    scope          TEXT NOT NULL,              -- country, colony, system, pop_group, leader
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    potential_json TEXT,                       -- who it applies to (e.g. is_gestalt = no)
+    possible_json  TEXT,                       -- shown always, active only while this holds
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (tenet_key) REFERENCES tenet(key)
+);
+CREATE TABLE tenet_unlock (
+    tenet_key  TEXT NOT NULL,
+    tier       INTEGER,                        -- NULL = on codifying it; else from that tier
+    kind       TEXT NOT NULL,                  -- edict, policy, agenda, decision, … (the loc link's type)
+    target_key TEXT NOT NULL,                  -- e.g. "broadcasting_authoritarian"
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (tenet_key) REFERENCES tenet(key)
+);
+CREATE TABLE tenet_council_bypass (
+    tenet_key    TEXT NOT NULL,                -- while active, this leader class of this ethic
+    leader_class TEXT,                         -- may occupy any non-enclave council position
+    ethic        TEXT,                         -- (game rule can_leader_bypass_councilor_conditions)
+    FOREIGN KEY (tenet_key) REFERENCES tenet(key)
+);
+CREATE TABLE ideology_concept (
+    key        TEXT PRIMARY KEY,               -- e.g. "concept_ideological_strength_sources"
+    name       TEXT,
+    text       TEXT,                           -- its tooltip, @variables filled in
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE ideology_building (
+    building_key   TEXT NOT NULL,              -- building.key, e.g. "building_ideological_church"
+    potential_json TEXT,                       -- its potential, which tests the owner's ideology
+    sort_order     INTEGER NOT NULL DEFAULT 0
 );
 """

@@ -301,8 +301,11 @@ def _entry_years(m: dict, variables: dict[str, float]) -> int | None:
     return None
 
 
-def _resolve_static_modifier(name: str, static_mods: dict) -> list[tuple[str, float]]:
-    """A static modifier name → its numeric (modifier_key, value) effects."""
+def _resolve_static_modifier(name: str, static_mods: dict,
+                             variables: dict[str, float] | None = None) -> list[tuple[str, float]]:
+    """A static modifier name → its numeric (modifier_key, value) effects; an `@variable` value
+    resolved from `variables` (common/scripted_variables: the leaders' `skill_*` governor effects
+    are `@planet_job_mult` …), else left out."""
     block = static_mods.get(name)
     if isinstance(block, list):
         merged: dict = {}
@@ -322,13 +325,15 @@ def _resolve_static_modifier(name: str, static_mods: dict) -> list[tuple[str, fl
         if mod_key in _NON_MODIFIER_KEYS:
             continue
         value = _resolve_modifier_float(mod_val)
+        if value is None and variables:
+            value = _resolve_var(mod_val, variables)
         if value is not None:
             out.append((mod_key, value))
     return out
 
 
 def extract_static_modifiers(static_mods: dict, loc: dict[str, str], w: Writer,
-                             verbose: bool) -> None:
+                             verbose: bool, scripted_vars: dict[str, float] | None = None) -> None:
     """Every static modifier (common/static_modifiers) with its name, description and numeric
     effects — for the empire dashboard, which lists those a save puts on the empire
     (`country.timed_modifier`). A `show_only_custom_tooltip` one keeps no effects (the game hides
@@ -343,7 +348,7 @@ def extract_static_modifiers(static_mods: dict, loc: dict[str, str], w: Writer,
         tooltip = _clean_loc(loc[tip_key], loc) if isinstance(tip_key, str) and tip_key in loc else None
         w.execute("INSERT OR REPLACE INTO static_modifier (key, name, description, tooltip) VALUES (?, ?, ?, ?)",
                   (key, name, desc, tooltip))
-        for order, (mod_key, value) in enumerate(_resolve_static_modifier(key, static_mods)):
+        for order, (mod_key, value) in enumerate(_resolve_static_modifier(key, static_mods, scripted_vars)):
             w.execute("""INSERT OR REPLACE INTO static_modifier_modifier
                          (static_key, modifier_key, modifier_value, sort_order) VALUES (?, ?, ?, ?)""",
                       (key, mod_key, value, order))
@@ -535,18 +540,64 @@ def _homeworld_reward_rows(event: dict, variables: dict[str, float]
     return rows
 
 
-def extract_precursors(precursor_civ: dict, relics: dict, static_mods: dict,
-                       events_index: dict, buildings: dict, technologies: dict,
-                       inline_scripts_dir, scripted_vars: dict[str, float],
-                       loc: dict[str, str], w: Writer, verbose: bool):
-    # @variables for resolving relic costs/cooldowns: this file's own top-level
-    # @defs plus the global scripted_variables (where @activation_cost etc. live).
-    relic_vars: dict[str, float] = dict(scripted_vars)
+def _relic_vars(relics: dict, scripted_vars: dict[str, float]) -> dict[str, float]:
+    """@variables for relic costs and cooldowns: the relics file's own top-level @defs plus the
+    global scripted_variables (where @activation_cost etc. live)."""
+    out = dict(scripted_vars)
     for vk, vv in relics.items():
         if vk.startswith('@'):
             f = _resolve_modifier_float(vv)
             if f is not None:
-                relic_vars[vk] = f
+                out[vk] = f
+    return out
+
+
+def _relic_block(relic) -> dict | None:
+    """A relic's definition: of duplicates the parser promoted to a list, the later (load order)."""
+    if isinstance(relic, list):
+        relic = next((b for b in reversed(relic) if isinstance(b, dict)), None)
+    return relic if isinstance(relic, dict) else None
+
+
+def extract_relics(relics: dict, static_mods: dict, events_index: dict,
+                   scripted_vars: dict[str, float], loc: dict[str, str], w: Writer) -> int:
+    """`relic` and its `relic_modifier`, `relic_active_modifier`, `relic_passive_text`: every relic, not only a precursor's — the
+    empire dashboard names what an event's relic does (C.A.R.E.'s Defragmentor)."""
+    variables = _relic_vars(relics, scripted_vars)
+    n = 0
+    for order, key in enumerate(sorted(k for k in relics if not k.startswith('@'))):
+        relic = _relic_block(relics[key])
+        if relic is None:
+            continue
+        active_mods, active_detail, _ = _relic_active_outcomes(relic, events_index, static_mods, variables, loc)
+        w.execute("INSERT OR REPLACE INTO relic (key, name, description, active_effect, active_detail, "
+                  "triumph_cooldown_days, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                  (key, _clean_loc(loc[key], loc) if key in loc else None,
+                   _clean_loc(loc[key + '_desc'], loc) if key + '_desc' in loc else None,
+                   _relic_active_text(relic, loc), active_detail,
+                   _relic_cooldown(relic, variables), order))
+        for r_order, (mod_key, value, condition) in enumerate(_relic_passive_rows(relic)):
+            w.execute("INSERT OR IGNORE INTO relic_modifier (relic_key, modifier_key, modifier_value, "
+                      "condition, sort_order) VALUES (?, ?, ?, ?, ?)",
+                      (key, mod_key, value, condition, r_order))
+            _write_modifier_label(w, loc, mod_key)
+        for a_order, (mod_key, value, group_label) in enumerate(active_mods):
+            w.execute("INSERT OR IGNORE INTO relic_active_modifier (relic_key, modifier_key, modifier_value, "
+                      "group_label, sort_order) VALUES (?, ?, ?, ?, ?)",
+                      (key, mod_key, value, group_label, a_order))
+            _write_modifier_label(w, loc, mod_key)
+        for t_order, (text, condition) in enumerate(_relic_passive_texts(relic, loc)):
+            w.execute("INSERT OR IGNORE INTO relic_passive_text (relic_key, text, condition, sort_order) "
+                      "VALUES (?, ?, ?, ?)", (key, text, condition, t_order))
+        n += 1
+    return n
+
+
+def extract_precursors(precursor_civ: dict, relics: dict, static_mods: dict,
+                       events_index: dict, buildings: dict, technologies: dict,
+                       inline_scripts_dir, scripted_vars: dict[str, float],
+                       loc: dict[str, str], w: Writer, verbose: bool):
+    relic_vars = _relic_vars(relics, scripted_vars)
 
     for order, p in enumerate(PRECURSORS):
         key = p['key']
@@ -566,10 +617,8 @@ def extract_precursors(precursor_civ: dict, relics: dict, static_mods: dict,
         # --- relic (0..1) ---
         relic_key = p['relic']
         if relic_key:
-            relic = relics.get(relic_key)
-            if isinstance(relic, list):
-                relic = next((b for b in reversed(relic) if isinstance(b, dict)), None)
-            if not isinstance(relic, dict):
+            relic = _relic_block(relics.get(relic_key))
+            if relic is None:
                 print(f"  WARNING: relic {relic_key} not found for {key}", file=sys.stderr)
             else:
                 score = None
@@ -827,6 +876,13 @@ def _primary_resource_block(blocks: list, signals, default_overclocks: set[str])
     return next((b for b in dicts if signals(b['trigger'])[0] & want), None)
 
 
+def _clear_time(raw, variables: dict[str, float]) -> int | None:
+    """A blocker's `time` in days: a literal, or an `@variable` (4.6.1's Deprecated Cryo-Pods,
+    `@deep_sleep_cryo_pod_clear_days`)."""
+    value = _resolve_var(raw, variables)
+    return int(value) if value is not None else None
+
+
 def extract_deposits(data: dict, source_file: str, loc: dict[str, str],
                      variables: dict[str, float], signals, default_overclocks: set[str],
                      w: Writer, verbose: bool):
@@ -843,11 +899,7 @@ def extract_deposits(data: dict, source_file: str, loc: dict[str, str],
         # Category can be top-level (blockers) or inside the resources block.
         category = d.get('category') or resources.get('category')
         is_blocker = 1 if (isinstance(category, str) and 'blocker' in category) else 0
-        clear_time = None
-        try:
-            clear_time = int(d.get('time')) if d.get('time') is not None else None
-        except (ValueError, TypeError):
-            pass
+        clear_time = _clear_time(d.get('time'), variables)
 
         # technologies a blocker needs before it can be cleared (12 blockers in 4.5.2)
         prerequisites = ','.join(str(t).strip('"') for t in _to_list(d.get('prerequisites'))) or None

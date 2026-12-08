@@ -1,6 +1,7 @@
 """Extraction: building reference data and building effect helpers."""
 
 from pathlib import Path
+import json
 import re
 import sys
 from .clausewitz import parse_file
@@ -10,9 +11,11 @@ from .localisation import _clean_loc
 from .modifiers import _write_modifier_label
 from .politics import expand_inline
 from .situations import outcomes_json
-from .triggers import _scripted_trigger_index
-from .values import _as_blocks, _flatten_text, _resolve_modifier_float, _resolve_var
+from .traditions import dumps
+from .triggers import _scripted_trigger_index, dlc_trigger_map, empire_trigger, normalize_trigger
+from .values import _as_blocks, _flatten_text, _resolve_modifier_float, _resolve_var, _to_list
 from .writer import Writer
+from .textrefs import write_description_refs
 
 
 def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
@@ -28,6 +31,7 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
         print(f"  WARNING: {bdir} not found", file=sys.stderr)
         return
     triggers = _scripted_trigger_index(install_dir)
+    dlc = dlc_trigger_map(triggers)
     order = 0
     for f in sorted(bdir.glob('*.txt')):
         try:
@@ -49,12 +53,18 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
                 continue  # skip un-named/internal building entries
             name = _clean_loc(raw_name, loc)
             raw_desc = loc.get(key + '_desc')
-            desc = _clean_loc(raw_desc, loc, keep_newlines=True) if raw_desc else None
+            refs: list[tuple[str, str]] = []
+            desc = _clean_loc(raw_desc, loc, keep_newlines=True, refs=refs) if raw_desc else None
+            write_description_refs(w, 'building', key, [desc], refs, loc, variables)
             category = bdef.get('category')
             category = category if isinstance(category, str) else None
+            owner_type = bdef.get('owner_type')
+            owner_type = owner_type if owner_type in OWNER_TYPES else None
+            req = owned_requirements(bdef, dlc, variables) if owner_type else (None,) * 4
+            potential = None if owner_type else dumps(empire_trigger(bdef.get('potential'), dlc, variables))
             w.execute(
-                "INSERT OR REPLACE INTO building (key, name, category, description, sort_order) VALUES (?, ?, ?, ?, ?)",
-                (key, name, category, desc, order))
+                "INSERT OR REPLACE INTO building (key, name, category, description, owner_type, owner_trigger_json, host_trigger_json, allow_json, prerequisites_json, potential_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (key, name, category, desc, owner_type, *req, potential, order))
             order += 1
             for r_order, (kind, resource, amt) in enumerate(
                     _building_resources(bdef, variables, script_loader(inline_scripts_dir))):
@@ -62,6 +72,8 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
                     """INSERT OR IGNORE INTO building_resource
                            (building_key, kind, resource, amount, sort_order) VALUES (?, ?, ?, ?, ?)""",
                     (key, kind, resource, amt, r_order))
+            _write_variants(w, 'building_resource', key,
+                            resource_variants(bdef, variables, script_loader(inline_scripts_dir), dlc))
             _write_build_time(w, key, bdef, variables)
             for j_order, (jk, amt) in enumerate(_building_inline_jobs(bdef, variables, inline_scripts_dir)):
                 job = re.sub(r'^job_', '', re.sub(r'_add$', '', jk))
@@ -69,7 +81,7 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
                     "INSERT OR IGNORE INTO building_job (building_key, job, amount, sort_order) VALUES (?, ?, ?, ?)",
                     (key, job, amt, j_order))
             # Jobs are building_job rows already; the rest are the building's effects.
-            mods = [m for m in _building_modifiers(bdef, variables)
+            mods = [m for m in _building_modifiers(bdef, variables, script_loader(inline_scripts_dir))
                     if not re.fullmatch(r'job_\w+_add', m[1])]
             for m_order, (scope, mk, base, _ae, cond) in enumerate(mods):
                 w.execute(
@@ -78,6 +90,15 @@ def extract_buildings_ref(install_dir: Path, loc: dict[str, str],
                        VALUES (?, ?, ?, ?, ?, ?)""",
                     (key, scope, mk, base, cond, m_order))
                 _write_modifier_label(w, loc, mk)
+            if owner_type:
+                for c_order, (scope, mk, val, civic, cond) in enumerate(
+                        conditional_modifiers(bdef, variables)):
+                    w.execute(
+                        """INSERT OR IGNORE INTO building_conditional_modifier
+                               (building_key, scope, modifier_key, value, owner_civic, condition, sort_order)
+                           VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                        (key, scope, mk, val, civic, cond, c_order))
+                    _write_modifier_label(w, loc, mk)
             for owner in building_unlocks(bdef, triggers):
                 w.execute("INSERT OR IGNORE INTO building_unlock (owner_key, building_key) VALUES (?, ?)",
                           (owner, key))
@@ -103,6 +124,7 @@ def extract_resources(directory: Path, table: str, scripted_vars: dict[str, floa
     `@variables` resolve per file (4.5.2 `@base_cost`: 300 in rural districts, 30 in wilderness
     ones)."""
     n = 0
+    dlc = dlc_trigger_map(_scripted_trigger_index(directory.parents[1]))
     for f in sorted(directory.glob('*.txt')):
         try:
             data = parse_file(f)
@@ -122,6 +144,8 @@ def extract_resources(directory: Path, table: str, scripted_vars: dict[str, floa
                 w.execute(f"INSERT OR REPLACE INTO {table} (key, kind, resource, amount) VALUES (?, ?, ?, ?)",
                           (key, kind, resource, amt))
                 n += 1
+            _write_variants(w, table, key,
+                            resource_variants(ddef, variables, script_loader(inline_scripts_dir), dlc))
             _write_build_time(w, key, ddef, variables)
             if jobs_table:
                 for jk, amt in _building_inline_jobs(ddef, variables, inline_scripts_dir):
@@ -131,6 +155,15 @@ def extract_resources(directory: Path, table: str, scripted_vars: dict[str, floa
     w.commit()
     if verbose:
         print(f"  {table}: {n} rows")
+
+
+def _write_variants(w: Writer, source: str, key: str,
+                    rows: list[tuple[str, int, str, float, str | None]]) -> None:
+    """`resource_variants` rows of one definition → resource_variant, under its `*_resource`
+    table's name."""
+    for order, (kind, block, resource, amt, trig) in enumerate(rows):
+        w.execute("INSERT OR REPLACE INTO resource_variant (source, key, kind, block, resource, amount, trigger_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                  (source, key, kind, block, resource, amt, trig, order))
 
 
 def _write_build_time(w: Writer, key: str, ddef: dict, variables: dict[str, float]) -> None:
@@ -168,10 +201,7 @@ def _building_resources(bdef: dict, variables: dict[str, float], load_script=Non
         res = next((b for b in reversed(res) if isinstance(b, dict)), None)
     if not isinstance(res, dict):
         return rows
-    inlined = [expand_inline(text, {k: str(v).strip('"') for k, v in ref.items() if k != 'script'})
-               for ref in _as_blocks(res.get('inline_script'))
-               if load_script and isinstance(ref.get('script'), str)
-               for text in [load_script(ref['script'].strip('"'))] if text]
+    inlined = _expand_inline_refs(res, load_script)
     for kind in ('cost', 'upkeep', 'produces'):
         blocks = [b for src in (res, *inlined) for b in _as_blocks(src.get(kind)) if isinstance(b, dict)]
         block = next((b for b in blocks if 'trigger' not in b), blocks[0] if blocks else None)
@@ -183,6 +213,39 @@ def _building_resources(bdef: dict, variables: dict[str, float], load_script=Non
             amt = _resolve_var(raw, variables)
             if amt is not None:
                 rows.append((kind, resource, amt))
+    return rows
+
+
+def resource_variants(bdef: dict, variables: dict[str, float], load_script=None,
+                      dlc: dict[str, str] | None = None
+                      ) -> list[tuple[str, int, str, float, str | None]]:
+    """Every block of a kind (cost, upkeep, produces) that has a triggered block, each on its own:
+    [(kind, block, resource, amount, trigger_json)], `block` numbering the kind's blocks in file
+    order (inline scripts after the definition's own), the amount times the block's `mult`. The
+    game sums every block whose trigger holds; an untriggered one (trigger_json NULL) always
+    applies. A kind whose blocks are all untriggered is left out: its `*_resource` row is all
+    there is (4.6: the Augmentation Center's minerals for a settled empire, rare crystals ×0.1 for
+    a nomad)."""
+    res = bdef.get('resources')
+    if isinstance(res, list):
+        res = next((b for b in reversed(res) if isinstance(b, dict)), None)
+    if not isinstance(res, dict):
+        return []
+    inlined = _expand_inline_refs(res, load_script)
+    rows: list[tuple[str, int, str, float, str | None]] = []
+    for kind in ('cost', 'upkeep', 'produces'):
+        blocks = [b for src in (res, *inlined) for b in _as_blocks(src.get(kind)) if isinstance(b, dict)]
+        if not any('trigger' in b for b in blocks):
+            continue
+        for i, block in enumerate(blocks):
+            mult = _resolve_var(block.get('mult'), variables) if 'mult' in block else 1.0
+            trig = dumps(empire_trigger(block.get('trigger'), dlc, variables))
+            for resource, raw in block.items():
+                if resource in ('category', 'trigger', 'mult'):
+                    continue
+                amt = _resolve_var(raw, variables)
+                if amt is not None and mult is not None:
+                    rows.append((kind, i, resource, round(amt * mult, 6), trig))
     return rows
 
 
@@ -201,6 +264,63 @@ _BUILDING_MOD_SKIP = frozenset({'potential', 'trigger', 'multiplier', 'mult', 'c
 
 
 _AE_PERK = 'ap_archaeoengineers'
+
+# Buildings someone else owns on a colony: a MegaCorp's branch office buildings (`corporate`) and
+# an overlord's holdings on a subject (`subject_holding`). Others have no owner_type.
+OWNER_TYPES = frozenset({'corporate', 'subject_holding'})
+
+
+def conditional_modifiers(bdef: dict, variables: dict[str, float]
+                          ) -> list[tuple[str, str, float, str | None, str | None]]:
+    """Every modifier block of a branch office building or holding, each block on its own:
+    [(scope, key, value, owner_civic, condition)] in file order, jobs included. `scope` is
+    'planet' (the host colony) or 'country' — for a branch office the corporate owner's (4.5.2
+    `megacorp_civic_branch_office_building_effect`: "+200 Trader jobs to our Capital"). A block
+    gated only on the owner's civic (`branch_office_owner = { has_valid_civic = X }`) names it in
+    `owner_civic`; any other gate is `condition`, its trigger as flat text; `always = yes` or no
+    gate is neither. Unlike `_building_modifiers`, nothing is summed across gates."""
+    rows = []
+    for scope, field in (('planet', 'planet_modifier'), ('country', 'country_modifier'),
+                         ('planet', 'triggered_planet_modifier'),
+                         ('country', 'triggered_country_modifier')):
+        for block in _as_blocks(bdef.get(field)):
+            civic, cond = _owner_gate(block.get('potential'))
+            for key, raw in block.items():
+                if key in _BUILDING_MOD_SKIP:
+                    continue
+                val = _resolve_var(raw, variables)
+                if val is not None:
+                    rows.append((scope, key, val, civic, cond))
+    return rows
+
+
+def owned_requirements(bdef: dict, dlc: dict[str, str], variables: dict[str, float]
+                       ) -> tuple[str | None, str | None, str | None, str | None]:
+    """An owned building's build requirements as JSON: (owner trigger, host trigger, allow,
+    prerequisites). The owner's are the `branch_office_owner = {…}` blocks of `potential` (4.5.2:
+    `is_legit_or_legal_criminal`, a civic, an origin …, kept as leaves); the host colony's are the
+    rest of it but `has_branch_office`. NULL where there is none."""
+    pot = bdef.get('potential') if isinstance(bdef.get('potential'), dict) else {}
+    owner = [b for b in _as_blocks(pot.get('branch_office_owner'))]
+    host = {k: v for k, v in pot.items() if k not in ('branch_office_owner', 'has_branch_office')}
+    allow = bdef.get('allow') if isinstance(bdef.get('allow'), dict) else {}
+    if allow == {'always': 'yes'}:
+        allow = {}
+    techs = sorted({t.strip('"') for t in _to_list(bdef.get('prerequisites')) if isinstance(t, str)})
+    trig = lambda b: normalize_trigger(b, dlc, variables) if b else None
+    return (dumps(trig({'AND': owner} if len(owner) > 1 else owner[0]) if owner else None),
+            dumps(trig(host)), dumps(trig(allow)), json.dumps(techs) if techs else None)
+
+
+def _owner_gate(potential) -> tuple[str | None, str | None]:
+    """A triggered block's gate as (owner_civic, condition): see `conditional_modifiers`."""
+    if not isinstance(potential, dict) or not potential or potential == {'always': 'yes'}:
+        return None, None
+    owner = potential.get('branch_office_owner')
+    if (len(potential) == 1 and isinstance(owner, dict) and len(owner) == 1
+            and isinstance(owner.get('has_valid_civic'), str)):
+        return owner['has_valid_civic'], None
+    return None, _flatten_text(potential)
 
 
 def building_unlocks(bdef: dict, triggers: dict[str, dict]) -> list[str]:
@@ -229,10 +349,27 @@ def _perk_gate(block: dict) -> tuple[str, bool] | None:
     return (m.group(1), negated)
 
 
-def _building_modifiers(bdef: dict, variables: dict[str, float]
+def _expand_inline_refs(block: dict, load_script, only: frozenset[str] | None = None) -> list[dict]:
+    """The `inline_script`s a block names (those in `only`, when given), their `$PARAM$`s filled
+    in and parsed; [] without a `load_script` (name → text or None)."""
+    return [expand_inline(text, {k: str(v).strip('"') for k, v in ref.items() if k != 'script'})
+            for ref in _as_blocks(block.get('inline_script'))
+            if load_script and isinstance(ref.get('script'), str)
+            and (only is None or ref['script'].strip('"') in only)
+            for text in [load_script(ref['script'].strip('"'))] if text]
+
+
+# The building-level inline scripts whose modifiers count. Only these: the others (capital,
+# wilderness, jobs/*_add, …) were never read, and reading them changes 4.5.2's values too.
+_MODIFIER_SCRIPTS = frozenset({'jobs/fe_automation'})
+
+
+def _building_modifiers(bdef: dict, variables: dict[str, float], load_script=None
                         ) -> list[tuple[str, str, float, float | None, str | None]]:
     """A building's modifiers, aggregated per (scope, key) into
-    [(scope, key, base_value, ae_value, condition)].
+    [(scope, key, base_value, ae_value, condition)]. Blocks from the `_MODIFIER_SCRIPTS` the
+    building inlines count too (`load_script` as for `_building_resources`): 4.5.3 moved the
+    Fallen Empire buildings' job automation into `jobs/fe_automation`.
 
     base_value is the value with no ascension perks; ae_value is the *total* with
     Archaeo-Engineers (None when unchanged). A block gated `NOT archaeoengineers`
@@ -247,8 +384,9 @@ def _building_modifiers(bdef: dict, variables: dict[str, float]
         return acc.setdefault((scope, key),
                               {'base': 0.0, 'ae': 0.0, 'ae_seen': False, 'other': {}})
 
+    sources = (bdef, *_expand_inline_refs(bdef, load_script, _MODIFIER_SCRIPTS))
     for scope, field, triggered in _BUILDING_MOD_FIELDS:
-        for block in _as_blocks(bdef.get(field)):
+        for block in (b for src in sources for b in _as_blocks(src.get(field))):
             gate = _perk_gate(block) if triggered else None
             for key, raw in block.items():
                 if key in _BUILDING_MOD_SKIP:
@@ -284,13 +422,28 @@ def _building_inline_jobs(bdef: dict, variables: dict[str, float], inline_script
 
     Each jobs script branches by empire type; the first triggered_planet_modifier
     is the regular-empire variant (gestalt/FE empires get calculator/archivist
-    equivalents of the same count). The building supplies the count as `AMOUNT`."""
+    equivalents of the same count). The building supplies the count as `AMOUNT`, or as
+    `COUNT` for `jobs/culture_workers_add` (4.6: monuments and memorials, 100/200/300).
+    A plain `inline_script = buildings/<x>` holding part of the building's body is followed one
+    level (4.6: the ideological buildings' `ideological_building_<n>_common_effects`)."""
     rows: list[tuple[str, float]] = []
-    for ref in _as_blocks(bdef.get('inline_script')):
+    refs = bdef.get('inline_script')
+    for name in (refs if isinstance(refs, list) else [refs]):
+        if isinstance(name, str) and name.strip('"').startswith('buildings/'):
+            path = inline_scripts_dir / (name.strip('"') + '.txt')
+            if path.exists():
+                try:
+                    body = parse_file(path)
+                except Exception:
+                    continue
+                if 'inline_script' in body:
+                    rows += _building_inline_jobs({'inline_script': body['inline_script']},
+                                                  variables, inline_scripts_dir)
+    for ref in _as_blocks(refs):
         script = ref.get('script')
         if not isinstance(script, str) or not script.startswith('jobs/'):
             continue
-        amount = _resolve_var(ref.get('AMOUNT'), variables)
+        amount = _resolve_var(ref.get('AMOUNT', ref.get('COUNT')), variables)
         if amount is None:
             continue
         path = inline_scripts_dir / (script + '.txt')
@@ -318,11 +471,11 @@ def _district_color(install_dir: Path, key: str, ddef: dict) -> str | None:
     return hex_color(dds_pixel(path.read_bytes(), 0, 0)) if path.exists() else None
 
 
-def extract_district_zone_names(install_dir: Path, districts: dict, zones: dict, loc: dict[str, str],
-                                w: Writer, verbose: bool) -> None:
-    """Display names of districts and zones (district specialisations), for the empire
-    dashboard's colony view: `district_city` → "City District", `zone_research_unity` →
-    "Archives". Keys without localisation keep a NULL name. Districts also get their colour."""
+def extract_district_names(install_dir: Path, districts: dict, loc: dict[str, str],
+                           w: Writer, verbose: bool) -> None:
+    """Display names of districts, for the empire dashboard's colony view: `district_city` →
+    "City District" (zones: `zones.extract_zones`). Keys without localisation keep a NULL name.
+    Districts also get their colour."""
     blocks = lambda data: sorted((k, v) for k, v in data.items() if isinstance(v, dict) and not k.startswith('@'))
     for key, ddef in blocks(districts):
         name = _clean_loc(loc[key], loc) if key in loc else None
@@ -330,15 +483,11 @@ def extract_district_zone_names(install_dir: Path, districts: dict, zones: dict,
         w.execute("INSERT OR REPLACE INTO district (key, name, color) VALUES (?, ?, ?)", (key, name, color))
         if verbose:
             print(f"  district: {key} = {name} {color}")
-    for key, _ in blocks(zones):
-        name = _clean_loc(loc[key], loc) if key in loc else None
-        w.execute("INSERT OR REPLACE INTO zone (key, name) VALUES (?, ?)", (key, name))
-        if verbose:
-            print(f"  zone: {key} = {name}")
     w.commit()
 
 
-def extract_anomaly_levels(categories: dict, loc: dict[str, str], w: Writer, verbose: bool) -> None:
+def extract_anomaly_levels(categories: dict, loc: dict[str, str], w: Writer, verbose: bool,
+                           title=None) -> None:
     """Anomaly categories (common/anomalies) with their `level` (with the scientist's level it picks
     the research time from SCIENCE_SHIP_ANOMALY_RESEARCH_DAYS), name and outcome events — for the
     empire dashboard."""
@@ -355,7 +504,7 @@ def extract_anomaly_levels(categories: dict, loc: dict[str, str], w: Writer, ver
                VALUES (?, ?, ?, ?, ?)""",
             (key, level, _clean_loc(raw_name, loc) if raw_name else None,
              _clean_loc(raw_desc, loc, keep_newlines=True) if raw_desc else None,
-             outcomes_json(cat.get('on_success'), loc)))
+             outcomes_json(cat.get('on_success'), loc, title)))
         if verbose:
             print(f"  anomaly_category: {key} level={level}")
     w.commit()

@@ -5,32 +5,54 @@ import argparse
 import json
 import sqlite3
 import sys
+import tempfile
 from . import __version__
-from .buildings import (extract_anomaly_levels, extract_buildings_ref, extract_district_zone_names,
+from .buildings import (extract_anomaly_levels, script_loader, extract_buildings_ref, extract_district_names,
                         extract_resources)
-from .clausewitz import parse_file
+from .clausewitz import parse_file, prune_cache, use_cache
 from .colony_types import extract_colony_types
+from .cooldowns import extract_action_timers
 from .empires import extract_flag_assets, extract_flag_colors, extract_initializers, extract_prescripted_empires, extract_rooms
 from .diplomacy import extract_diplomacy
+from .setup import extract_setup_scenarios
 from .federations import extract_federations
 from .shroud import extract_shroud
+from .specimens import extract_specimens
+from .ambitions import extract_ambitions
+from .ideologies import extract_ideologies
 from .economy import extract_economy
+from .ships import extract_ship_designs, extract_starbase_parts
 from .focus import extract_focus
+from .game_start import extract_game_start
 from .government import _custom_empire_initializers, compute_ascension_restrictions, extract_authorities, extract_civics, extract_council_positions, extract_ethics, extract_government_types, extract_origins, extract_policy_restrictions
 from .jobs import extract_job_swaps, extract_jobs
 from .leaders import extract_leader_traits
-from .localisation import _LOC_ENTRY, _LOC_REF, load_localisation, scripted_loc_jobs, set_scripted_loc
-from .misc import extract_dlc, extract_prescripted_names, host_checks, random_name_keys, extract_named_colors, extract_planet_classes
+from .megastructures import extract_megastructures
+from .localisation import (_LOC_ENTRY, _LOC_REF, concept_objects, concept_overrides,
+                           load_localisation, scripted_loc_jobs, set_scripted_loc)
+from .mods import descriptor, overlay, unpack
+from .misc import (extract_dlc, extract_prescripted_names, host_checks, param_name_keys, random_name_keys,
+                   set_name_keys, set_name_params, species_name_keys,
+                   extract_named_colors, extract_planet_classes, extract_graphical_cultures)
 from .modifiers import _load_scaling_values, _load_scripted_modifier_meta, _load_scripted_variables
 from .politics import extract_politics
-from .precursors import _default_overclocks, extract_deposits, extract_precursor_systems, extract_precursors, extract_static_modifiers
+from .precursors import _default_overclocks, extract_deposits, extract_precursor_systems, extract_precursors, extract_relics, extract_static_modifiers
 from .rights import extract_species_rights
-from .situations import extract_situations
+from .situations import extract_event_chains, extract_situations
+from .outcomes import extract_outcomes, load_outcomes
+from .contracts import extract_contracts
+from .system_events import extract_system_entry_events
+from .steam import mod_output_refusal, release_output_refusal, steam_branch
 from .species import _ROBOT_BASE_TRAIT, extract_portrait_sets, extract_species_archetypes, extract_species_classes
-from .tech import extract_fallen_empire_techs, extract_repeatable_techs, extract_techs
+from .tech_unlocks import extract_tech_unlocks
+from .tech import (extract_fallen_empire_techs, extract_repeatable_techs, extract_techs,
+                   prerequisite_blocks)
 from .traditions import extract_edicts_agendas, extract_traditions
+from .textrefs import set_concepts
+from .planet_routes import extract_planet_routes
 from .traits import TRAIT_CATEGORIES, extract_trait_categories, extract_trait_modifiers, extract_traits, is_species_trait_file
 from .triggers import _scripted_trigger_index, _signals, dlc_trigger_map, extract_scripted_triggers
+from .zones import extract_zones
 from .values import _as_blocks, _resolve_modifier_float
 from .writer import Writer
 
@@ -58,6 +80,12 @@ def _merge_dir(d: Path, progress) -> dict:
 
 
 def main():
+    # Windows writes a redirected stdout/stderr in the locale's code page (cp1252), which has no
+    # '→': the extraction ended at its first such progress line (the dashboard 0.2.1 on Windows, a
+    # player's report of 2026-11-28). The SQL on stdout wants UTF-8 anyway.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser(
         description=f'Stellaris Data Extractor v{__version__} -> SQL / SQLite',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -82,6 +110,12 @@ Examples:
                     help='Write SQL statements to this file')
     ap.add_argument('--sqlite', metavar='FILE', default=None,
                     help='Write directly to this SQLite database')
+    ap.add_argument('--mod', action='append', default=[], metavar='DIR',
+                    help="A mod's folder (its descriptor's path) or zip (an older mod's archive), loaded "
+                         "over the game; repeat in load order")
+    ap.add_argument('--cache', metavar='DIR', default=None,
+                    help='Keep parsed game and mod files in this folder: a later run parses only '
+                         'files it has not seen (another set of mods, a mod update)')
     ap.add_argument('--verbose', '-v', action='store_true',
                     help='Verbose output')
     ap.add_argument('--version', action='version', version=f'%(prog)s {__version__}')
@@ -92,6 +126,50 @@ Examples:
         print(f"ERROR: directory not found: {install_dir}", file=sys.stderr)
         sys.exit(1)
 
+    species_dir = install_dir / 'common' / 'species_classes'
+    if not species_dir.exists():
+        print(f"ERROR: {species_dir} not found -- is this really the Stellaris directory?",
+              file=sys.stderr)
+        sys.exit(1)
+
+    sql_path    = args.out
+    sqlite_path = args.sqlite
+    stdout_mode = not sql_path and not sqlite_path
+
+    branch = steam_branch(install_dir)
+    refusal = (release_output_refusal((sql_path, sqlite_path), branch)
+               or (mod_output_refusal((sql_path, sqlite_path)) if args.mod else None))
+    if refusal:
+        print(f"ERROR: {refusal}", file=sys.stderr)
+        sys.exit(1)
+
+    use_cache(Path(args.cache) if args.cache else None)
+    mods = [Path(m) for m in args.mod]
+    missing = [m for m in mods if not (m.is_dir() or (m.is_file() and m.suffix.lower() == '.zip'))]
+    if missing:
+        print(f"ERROR: mod folder or zip not found: {', '.join(map(str, missing))}", file=sys.stderr)
+        sys.exit(1)
+    if mods:
+        with tempfile.TemporaryDirectory(prefix='stellaris-mods-') as work:
+            # a zipped mod is read from a folder of its own; meta names the zip
+            # absolute: the merged folder links to them (`--mod ../x` dangled, 2026-11-20)
+            folders = [unpack(m, Path(work, 'zips', str(i))) if m.is_file() else m.resolve()
+                       for i, m in enumerate(mods)]
+            merged = Path(work, 'merged')
+            merged.mkdir()
+            overrides = overlay(install_dir.resolve(), folders, merged)
+            mod_meta = json.dumps([{'name': str(descriptor(f).get('name') or (m.name if m.is_dir() else m.stem)).strip('"'),
+                                    'version': str(descriptor(f).get('version') or '').strip('"') or None,
+                                    'path': str(m), 'overrides': overrides[str(f)]}
+                                   for m, f in zip(mods, folders)],
+                                  separators=(',', ':'), ensure_ascii=False)
+            _extract(merged, args, sql_path, sqlite_path, stdout_mode, branch, mod_meta)
+    else:
+        _extract(install_dir, args, sql_path, sqlite_path, stdout_mode, branch, None)
+    prune_cache()
+
+
+def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch, mod_meta):
     dlc_info       = install_dir / 'dlc_metadata' / 'dlc_info.txt'
     species_dir    = install_dir / 'common' / 'species_classes'
     archetypes_dir = install_dir / 'common' / 'species_archetypes'
@@ -113,15 +191,6 @@ Examples:
     planet_class_dir = install_dir / 'common' / 'planet_classes'
     prescripted_dir = install_dir / 'prescripted_countries'
     loc_dir        = install_dir / 'localisation' / 'english'
-
-    if not species_dir.exists():
-        print(f"ERROR: {species_dir} not found -- is this really the Stellaris directory?",
-              file=sys.stderr)
-        sys.exit(1)
-
-    sql_path    = args.out
-    sqlite_path = args.sqlite
-    stdout_mode = not sql_path and not sqlite_path
 
     # In stdout mode progress goes to stderr so SQL output stays clean
     progress = sys.stderr if stdout_mode else sys.stdout
@@ -146,6 +215,14 @@ Examples:
             print(f"  Game version: {ls.get('version')}", file=progress)
         except Exception as e:
             print(f"  WARNING: failed to read launcher-settings.json: {e}", file=sys.stderr)
+    if branch:
+        w.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", ('steam_branch', branch))
+        w.commit()
+    if mod_meta:
+        w.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", ('mods', mod_meta))
+        w.commit()
+        print(f"  Mods: {mod_meta}", file=progress)
+        print(f"  Steam branch: {branch}", file=progress)
 
     # --- DLC metadata ---
     print(f"\n[0/5] DLC metadata", file=progress)
@@ -241,7 +318,7 @@ Examples:
     po_files = sorted(policies_dir.glob('*.txt')) if policies_dir.exists() else []
     print(f"\n[7/7] policies: {len(po_files)} file(s)", file=progress)
     for f, data in _iter_parsed(po_files, progress, announce=True):
-        extract_policy_restrictions(data, f.name, loc, w, args.verbose)
+        extract_policy_restrictions(data, f.name, loc, w, args.verbose, trait_idx)
 
     # --- precursors ---
     print(f"\n[8/8] precursors", file=progress)
@@ -308,6 +385,8 @@ Examples:
           f"{len(events_index)} events loaded", file=progress)
     extract_precursors(precursor_civ, relics, static_mods, events_index, buildings,
                        technologies, inline_scripts_dir, scripted_vars, loc, w, args.verbose)
+    print(f"  {extract_relics(relics, static_mods, events_index, scripted_vars, loc, w)} relics",
+          file=progress)
 
     # --- deposits (dictionary for home-system planet deposits) ---
     dep_files = sorted(deposits_dir.glob('*.txt')) if deposits_dir.exists() else []
@@ -332,6 +411,10 @@ Examples:
                    ('02_gestalt_civics.txt', 'gestalt'), ('03_corporate_civics.txt', 'corporate'))
     print(f"\n[civics] {civics_dir}", file=progress)
     ascension = compute_ascension_restrictions(install_dir)
+    # concepts the effect texts name, whose tooltip is a game object's (description_ref)
+    concept_defs = _merge_dir(install_dir / 'common' / 'game_concepts', progress)
+    set_concepts(concept_overrides(concept_defs), concept_objects(concept_defs))
+    dlc_triggers = dlc_trigger_map(trait_idx)
     civic_order = 0
     for fn, ctype in civic_files:
         f = civics_dir / fn
@@ -339,7 +422,8 @@ Examples:
             continue
         try:
             civic_order = extract_civics(parse_file(f), ctype, loc, scripted_vars, w,
-                                         civic_order, args.verbose, ascension)
+                                         civic_order, args.verbose, ascension,
+                                         dlc_triggers)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -369,7 +453,8 @@ Examples:
             continue
         try:
             origin_order = extract_origins(parse_file(f), nonsel, loc, scripted_vars, w,
-                                           origin_order, args.verbose, ascension, init_custom)
+                                           origin_order, args.verbose, ascension, init_custom,
+                                           dlc_triggers)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -378,6 +463,13 @@ Examples:
     planet_classes = _merge_dir(planet_class_dir, progress)
     if planet_classes:
         extract_planet_classes(planet_classes, loc, w, args.verbose)
+    # how the special worlds are reached: terraforming, decisions, megastructures
+    extract_planet_routes(install_dir, loc, scripted_vars, dlc_triggers, w)
+
+    # --- shipsets and the ship kinds they build ---
+    print(f"\n[shipsets] {install_dir / 'common' / 'graphical_culture'}", file=progress)
+    extract_graphical_cultures(_merge_dir(install_dir / 'common' / 'graphical_culture', progress),
+                               w, args.verbose)
 
     # --- prescripted (predefined) empires ---
     print(f"\n[empires] {prescripted_dir}", file=progress)
@@ -406,33 +498,59 @@ Examples:
     print(f"\n[buildings-ref] {install_dir / 'common' / 'buildings'}", file=progress)
     extract_buildings_ref(install_dir, loc, scripted_vars, inline_scripts_dir, w, args.verbose)
     print(f"\n[district-zone-names] {install_dir / 'common' / 'districts'}, zones", file=progress)
-    extract_district_zone_names(install_dir, _merge_dir(install_dir / 'common' / 'districts', progress),
-                                _merge_dir(install_dir / 'common' / 'zones', progress),
-                                loc, w, args.verbose)
+    districts = _merge_dir(install_dir / 'common' / 'districts', progress)
+    zones = _merge_dir(install_dir / 'common' / 'zones', progress)
+    extract_district_names(install_dir, districts, loc, w, args.verbose)
+    print(f"\n[zones] {install_dir / 'common' / 'zones'}, zone_slots", file=progress)
+    extract_zones(install_dir, zones, _merge_dir(install_dir / 'common' / 'zone_slots', progress),
+                  districts, loc, scripted_vars, inline_scripts_dir,
+                  dlc_trigger_map(_scripted_trigger_index(install_dir)), w, args.verbose)
     extract_resources(install_dir / 'common' / 'districts', 'district_resource', scripted_vars,
                       inline_scripts_dir, w, args.verbose, jobs_table='district_job')
+    print(f"\n[game-start] {install_dir / 'common' / 'inline_scripts' / 'game_start'}", file=progress)
+    extract_game_start(install_dir, inline_scripts_dir, w, args.verbose)
     print(f"\n[ship-sizes] {install_dir / 'common' / 'ship_sizes'}", file=progress)
     extract_resources(install_dir / 'common' / 'ship_sizes', 'ship_size_resource', scripted_vars,
                       inline_scripts_dir, w, args.verbose)
+    print(f"\n[megastructures] {install_dir / 'common' / 'megastructures'}", file=progress)
+    extract_megastructures(install_dir / 'common' / 'megastructures', scripted_vars,
+                           inline_scripts_dir, w, args.verbose)
     for folder, table in (('starbase_modules', 'starbase_module_resource'),
                           ('starbase_buildings', 'starbase_building_resource')):
         print(f"\n[{folder}] {install_dir / 'common' / folder}", file=progress)
         extract_resources(install_dir / 'common' / folder, table, scripted_vars,
                           inline_scripts_dir, w, args.verbose)
-    extract_anomaly_levels(_merge_dir(install_dir / 'common' / 'anomalies', progress), loc, w, args.verbose)
+    outcomes = load_outcomes(install_dir, loc, scripted_vars, script_loader(inline_scripts_dir))
+    extract_anomaly_levels(_merge_dir(install_dir / 'common' / 'anomalies', progress), loc, w, args.verbose,
+                           outcomes.title)
     print(f"\n[static-modifiers] {static_mod_dir}", file=progress)
-    extract_static_modifiers(static_mods, loc, w, args.verbose)
+    extract_static_modifiers(static_mods, loc, w, args.verbose, scripted_vars)
     print(f"\n[job-swaps] {install_dir / 'common' / 'pop_jobs'}", file=progress)
     extract_job_swaps(install_dir, loc, scripted_vars, inline_scripts_dir, w, args.verbose)
 
     # --- technologies (non-repeatable, with base cost) ---
     print(f"\n[techs] {technology_dir}", file=progress)
+    prereq_blocks: dict = {}
+    for f in sorted(technology_dir.glob('*.txt')) if technology_dir.exists() else []:
+        prereq_blocks.update(prerequisite_blocks(f.read_text(encoding='utf-8-sig', errors='replace')))
     extract_techs(technologies, loc, scripted_vars, w, args.verbose,
-                  dlc_trigger_map(_scripted_trigger_index(install_dir)))
+                  dlc_trigger_map(_scripted_trigger_index(install_dir)), prereq_blocks)
+
+    # --- what each tech unlocks (the research card's lines) ---
+    print(f"\n[tech-unlocks] {technology_dir}", file=progress)
+    unlock_dirs = {'building': [buildings_dir], 'district': [install_dir / 'common' / 'districts'],
+                   'component': [install_dir / 'common' / 'component_templates'],
+                   'ship': [install_dir / 'common' / 'ship_sizes'],
+                   'army': [install_dir / 'common' / 'armies']}
+    # per file: component templates repeat one top-level key in every file, which a merge loses
+    unlock_sources = {kind: [data for d in dirs if d.exists()
+                             for _, data in _iter_parsed(sorted(d.glob('*.txt')), progress)]
+                      for kind, dirs in unlock_dirs.items()}
+    extract_tech_unlocks(technologies, unlock_sources, loc, w, args.verbose)
 
     # --- repeatable technologies ---
     print(f"\n[repeatable-techs] {technology_dir}", file=progress)
-    extract_repeatable_techs(technologies, loc, scripted_vars, w, args.verbose)
+    extract_repeatable_techs(technologies, loc, scripted_vars, w, args.verbose, prereq_blocks)
 
     # --- fallen empire technologies ---
     # Build a raw-loc mapping (before $KEY$ resolution) for the fallen empire loc file so
@@ -459,24 +577,63 @@ Examples:
     name_keys: set[str] = set()
     for f in sorted((install_dir / 'common' / 'random_names').rglob('*.txt')):
         name_keys |= random_name_keys(f.read_text(encoding='utf-8-sig', errors='replace'))
+    for f in sorted((install_dir / 'common' / 'species_names').glob('*.txt')):
+        name_keys |= species_name_keys(f.read_text(encoding='utf-8-sig', errors='replace'))
+    script_files = sorted([*(install_dir / 'events').glob('*.txt'), *(install_dir / 'common').rglob('*.txt')])
+    renames: dict[str, set[str]] = {}  # effects that `set_name = $P$` (a mod's own renames)
+    for f in sorted((install_dir / 'common' / 'scripted_effects').glob('*.txt')):
+        for k, v in set_name_params(f.read_text(encoding='utf-8-sig', errors='replace')).items():
+            renames.setdefault(k, set()).update(v)
+    for f in script_files:
+        text = f.read_text(encoding='utf-8-sig', errors='replace')
+        name_keys |= set_name_keys(text)
+        if renames:
+            name_keys |= param_name_keys(text, renames, loc)
     extract_prescripted_names(loc, name_keys, w)
     extract_scripted_triggers(install_dir, w)
     print(f"\n[species rights] {install_dir / 'common' / 'species_rights'}", file=progress)
-    extract_species_rights(install_dir, loc, w, progress)
+    extract_species_rights(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[leader traits] {install_dir / 'common' / 'traits'}", file=progress)
     extract_leader_traits(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[empire focus] {install_dir / 'common' / 'country_focus'}", file=progress)
     extract_focus(install_dir, loc, w, progress)
     print(f"\n[situations + special projects] {install_dir / 'common' / 'situations'}", file=progress)
-    extract_situations(install_dir, loc, w, progress)
+    extract_situations(install_dir, loc, w, progress, scripted_vars, outcomes.title,
+                       script_loader(inline_scripts_dir), outcomes.events)
+    print(f"\n[event chains] {install_dir / 'common' / 'event_chains'}", file=progress)
+    extract_event_chains(install_dir, loc, w, progress)
+    print(f"\n[outcomes] anomalies, special projects, dig sites → events → effects", file=progress)
+    extract_outcomes(install_dir, outcomes, w, progress)
+    print(f"\n[contracts] {install_dir / 'common' / 'missions'}", file=progress)
+    extract_contracts(install_dir, loc, script_loader(inline_scripts_dir), w, progress, scripted_vars)
+    print(f"\n[system entry events] {install_dir / 'common' / 'on_actions'}", file=progress)
+    extract_system_entry_events(install_dir, loc, w, progress)
+    print(f"\n[action timers] decisions, artifact and astral actions, relics, diplomatic actions, federation laws, enclave deals", file=progress)
+    extract_action_timers(install_dir, loc, scripted_vars, script_loader(inline_scripts_dir), w, progress)
     print(f"\n[federations] {install_dir / 'common' / 'federation_types'}", file=progress)
     extract_federations(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[resolutions + agreement terms] {install_dir / 'common' / 'resolutions'}", file=progress)
     extract_diplomacy(install_dir, loc, scripted_vars, w, progress)
+    print(f"\n[setup scenarios] {install_dir / 'map' / 'setup_scenarios'}", file=progress)
+    extract_setup_scenarios(install_dir, w, progress)
     print(f"\n[shroud] {install_dir / 'common' / 'patrons'}", file=progress)
     extract_shroud(install_dir, loc, scripted_vars, w, progress)
+    print(f"\n[specimens] {install_dir / 'common' / 'specimens'}", file=progress)
+    extract_specimens(install_dir, loc, w, progress)
+    print(f"\n[ambitions] {install_dir / 'common' / 'crisis_paths'}", file=progress)
+    extract_ambitions(install_dir, loc, scripted_vars, w, progress)
+    print(f"\n[ideologies] {install_dir / 'common' / 'ideologies'}", file=progress)
+    extract_ideologies(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[economy] {install_dir / 'common' / 'strategic_resources'}, personalities, …", file=progress)
     extract_economy(install_dir, loc, scripted_vars, w, progress)
+    print(f"\n[starbase parts] {install_dir / 'common' / 'starbase_modules'}, starbase_buildings", file=progress)
+    extract_starbase_parts(install_dir, loc, scripted_vars, w, progress)
+    print(f"\n[ship designs] {install_dir / 'common' / 'ship_sizes'}, section_templates, component_templates", file=progress)
+    extract_ship_designs(install_dir, loc, scripted_vars, w, progress)
+
+    # description_ref: a name whose object no table has (a job only named in a text, `priest`)
+    # gets none, so the planner shows its plain tooltip instead of an empty card.
+    w.execute("UPDATE description_ref SET object = NULL WHERE NOT (object LIKE 'jobs:%' OR substr(object, instr(object, ':') + 1) IN (SELECT key FROM job WHERE object LIKE 'job:%' UNION ALL SELECT key FROM building WHERE object LIKE 'building:%' UNION ALL SELECT key FROM technology WHERE object LIKE 'technology:%' UNION ALL SELECT key FROM trait WHERE object LIKE 'trait:%'))")
 
     w.close()
 
@@ -529,6 +686,7 @@ Examples:
         n_term_values   = tmp.execute("SELECT COUNT(*) FROM agreement_term_value").fetchone()[0]
         n_patrons       = tmp.execute("SELECT COUNT(*) FROM patron").fetchone()[0]
         n_deeds         = tmp.execute("SELECT COUNT(*) FROM deed").fetchone()[0]
+        n_specimens     = tmp.execute("SELECT COUNT(*) FROM specimen").fetchone()[0]
         tmp.close()
         print(f"""
 +------------------------------------------+
@@ -580,6 +738,7 @@ Examples:
 |  Agreement term values: {n_term_values:<18}|
 |  Shroud patrons     : {n_patrons:<20}|
 |  Shroud deeds       : {n_deeds:<20}|
+|  Specimens          : {n_specimens:<20}|
 +------------------------------------------+""", file=progress)
     elif sql_path:
         sql_size = Path(sql_path).stat().st_size
