@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.32] - 2026-12-08
+
 ### Added
 
 - `description_ref`: the names a civic's or origin's effect text shows (concepts, traits,
