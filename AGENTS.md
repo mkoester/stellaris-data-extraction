@@ -208,3 +208,11 @@ species adjectives "Human $1$". The dashboard fills each `$k$` from the save's n
 the same. **A scope command stays as a placeholder** (2026-11-21): `[fotd_country.GetSpeciesName]
 Commune` is stored as "$fotd_country.GetSpeciesName$ Commune" — the save names the value under that
 same key ("Fellnoll Commune"); `_clean_loc` alone dropped it, leaving "Commune".
+
+**Unresolved loc leaves a gap, not an error** (2026-12-07): a `[scope.GetName…]` command the
+cleaner cannot resolve is stripped, so "Job Efficiency for $WORKERS_NO_ICON$" read "Job Efficiency
+for" in ~400 rows until pop categories (`pop_cat_*`) were resolved like jobs. Find what is left with
+`SELECT modifier_key, label FROM modifier_label WHERE label LIKE '% for' OR label LIKE '%  %'`.
+Still open: `ship_cultural_envoy_consumer_goods_upkeep_mult` ("Consumer Goods Upkeep for"), whose
+ship name is a per-ethic scripted loc (`[GetCulturalEnvoyNamePlural]`; default
+`cultural_envoy_default_plural`, "Cultural Envoys"), which `scripted_loc_jobs` takes for jobs only.

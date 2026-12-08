@@ -283,6 +283,7 @@ CREATE TABLE ethic_policy_restriction (
 -- special). `selectable` is 0 for civics gated to non-player country types (fallen
 -- empires, etc.). `description` is the cleaned effects tooltip; the numeric effects
 -- live in civic_modifier and the eligibility rules in civic_requirement.
+DROP TABLE IF EXISTS description_ref;
 DROP TABLE IF EXISTS granted_trait;
 DROP TABLE IF EXISTS civic_requirement;
 DROP TABLE IF EXISTS civic_modifier;
@@ -302,6 +303,21 @@ CREATE TABLE civic (
     icon         TEXT,
     sort_order   INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
+);
+
+-- What a civic's or origin's effect text names, with the game's tooltip for it: each
+-- concept tag (`['concept_robot_assembly_plant', …]`, `['trait:…']`) and job (£job_x£ icon,
+-- [x.GetName]) whose name the cleaned `description` contains. The tooltip is the concept's
+-- `_desc`, or the object's its `tooltip_override` names (common/game_concepts), or the job's
+-- effect text.
+CREATE TABLE description_ref (
+    source     TEXT NOT NULL,     -- 'civic' | 'origin'
+    source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
+    label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
+    ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
+    tooltip    TEXT,              -- cleaned, one rule per line
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (source, source_key, label)
 );
 
 -- Council seats (common/governments/councilors): the base ones, the ruler's per authority, and

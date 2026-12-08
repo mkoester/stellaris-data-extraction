@@ -28,7 +28,8 @@ from .government import _custom_empire_initializers, compute_ascension_restricti
 from .jobs import extract_job_swaps, extract_jobs
 from .leaders import extract_leader_traits
 from .megastructures import extract_megastructures
-from .localisation import _LOC_ENTRY, _LOC_REF, load_localisation, scripted_loc_jobs, set_scripted_loc
+from .localisation import (_LOC_ENTRY, _LOC_REF, concept_overrides, load_localisation,
+                           scripted_loc_jobs, set_scripted_loc)
 from .mods import descriptor, overlay, unpack
 from .misc import (extract_dlc, extract_prescripted_names, host_checks, param_name_keys, random_name_keys,
                    set_name_keys, set_name_params, species_name_keys,
@@ -408,6 +409,8 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
                    ('02_gestalt_civics.txt', 'gestalt'), ('03_corporate_civics.txt', 'corporate'))
     print(f"\n[civics] {civics_dir}", file=progress)
     ascension = compute_ascension_restrictions(install_dir)
+    # concepts the effect texts name, whose tooltip is a game object's (description_ref)
+    concepts = concept_overrides(_merge_dir(install_dir / 'common' / 'game_concepts', progress))
     dlc_triggers = dlc_trigger_map(trait_idx)
     civic_order = 0
     for fn, ctype in civic_files:
@@ -417,7 +420,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             civic_order = extract_civics(parse_file(f), ctype, loc, scripted_vars, w,
                                          civic_order, args.verbose, ascension,
-                                         dlc_triggers)
+                                         dlc_triggers, concepts)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -448,7 +451,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             origin_order = extract_origins(parse_file(f), nonsel, loc, scripted_vars, w,
                                            origin_order, args.verbose, ascension, init_custom,
-                                           dlc_triggers)
+                                           dlc_triggers, concepts)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 

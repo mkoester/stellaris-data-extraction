@@ -6,8 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `description_ref`: the names a civic's or origin's effect text shows (concepts, traits,
+  buildings, technologies, jobs), each with the game's tooltip for it.
+
 ### Fixed
 
+- Effect texts no longer turn the icon in front of a name into words: "Additional Starting
+  Technologies: Engineering Research Powered Exoskeletons" reads "… Powered Exoskeletons", and
+  Mechanist's "Jobs Robotic Produces Robot Pops" reads "Robot Pops".
+- An indented line is folded into the line above only when that line heads it (ends in ":", or
+  is a label like "Mechanical Pops"): Mechanist's "Robot Pops: 800, Mechanical Trait: Adaptive
+  Frames" is two lines again, and "Gain access to the Cybernetics tradition tree., Requires an
+  available Tradition slot" (four ascension perks) too.
 - Texts that name a pop category with a scope command (`[pop_cat_worker.GetNamePlural]`, 4.6's
   `$WORKERS_NO_ICON$`) lost the name: "Job Efficiency for" (Egalitarian's, Authoritarian's) now
   reads "Job Efficiency for Specialists" / "… Workers", and ~400 modifier labels, tooltips and

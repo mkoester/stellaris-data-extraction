@@ -278,6 +278,7 @@ CREATE TABLE ethic_policy_restriction (
 -- special). `selectable` is 0 for civics gated to non-player country types (fallen
 -- empires, etc.). `description` is the cleaned effects tooltip; the numeric effects
 -- live in civic_modifier and the eligibility rules in civic_requirement.
+DROP TABLE IF EXISTS description_ref;
 DROP TABLE IF EXISTS granted_trait;
 DROP TABLE IF EXISTS civic_requirement;
 DROP TABLE IF EXISTS civic_modifier;
@@ -297,6 +298,21 @@ CREATE TABLE civic (
     icon         TEXT,
     sort_order   INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
+);
+
+-- What a civic's or origin's effect text names, with the game's tooltip for it: each
+-- concept tag (`['concept_robot_assembly_plant', …]`, `['trait:…']`) and job (£job_x£ icon,
+-- [x.GetName]) whose name the cleaned `description` contains. The tooltip is the concept's
+-- `_desc`, or the object's its `tooltip_override` names (common/game_concepts), or the job's
+-- effect text.
+CREATE TABLE description_ref (
+    source     TEXT NOT NULL,     -- 'civic' | 'origin'
+    source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
+    label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
+    ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
+    tooltip    TEXT,              -- cleaned, one rule per line
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (source, source_key, label)
 );
 
 -- Council seats (common/governments/councilors): the base ones, the ruler's per authority, and
@@ -21138,6 +21154,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corvee_system', 'civic', 'forbid', 'civic_free_haven', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_imperial_cult', 'Priest', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21228,6 +21245,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_beacon_of_liberty', 'civic', 'forbid', 'civic_crusader_spirit', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_exalted_priesthood', 'Politician', 'job:politician', 'Politicians turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_exalted_priesthood', 'High Priests', 'job:high_priest', 'High Priests turn Consumer Goods into Unity and Amenities', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21259,6 +21278,9 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_exalted_priesthood', 'ethic', 'require_any', 'ethic_absolute_spiritualist', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_philosopher_king', 'Govern', 'concept_governor', 'A Governor is a Leader overseeing a Colony or Sector. A Leader assigned to a sector capital also serves as the sector Governor.
+Their Leader Class and Leader Traits determine the bonuses or penalties provided.
+Governors are assigned in the Colony View or Interface Colonies and Sectors View.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21358,6 +21380,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_citizen_service', 'civic', 'forbid', 'civic_tankbound', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_technocracy', 'Politician', 'job:politician', 'Politicians turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_technocracy', 'Science Directors', 'job:head_researcher', 'Science Directors turn Consumer Goods into Amenities and Physics Society Engineering Research', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21504,6 +21528,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_idealistic_foundation', 'ethic', 'require_any', 'ethic_absolute_egalitarian', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmentalist', 'Ranger Lodge', 'building:building_ranger_lodge', 'The first step to live more in tune with nature is to ensure that nature is still around. Making sure none of the colonists impact the natural beauty is essential. The world must remain pure.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21689,6 +21714,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_inwards_perfection', 'origin', 'forbid', 'origin_fear_of_the_dark', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warrior_culture', 'Entertainer', 'job:entertainer', 'Entertainers turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warrior_culture', 'Duelist', 'job:duelist', 'Entertainers turn Alloys into Unity, Amenities, and Naval Capacity', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warrior_culture', 'Duelists', 'job:duelist', 'Entertainers turn Alloys into Unity, Amenities, and Naval Capacity', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warrior_culture', 'Conserved Fauna', 'job:xeno_zoo_animal', 'Conserved Fauna consume Food (or Minerals) and provide Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warrior_culture', 'Gladiatorial Beast', 'job:xeno_zoo_beast', 'Gladiatorial Beasts consume Food (or Minerals) and provide Amenities', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -21876,6 +21906,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_dominion', 'ethic', 'forbid', 'ethic_absolute_xenophobe', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_agrarian_idyll', 'Farmers', 'job:farmer', 'Farmers produce Food', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22061,6 +22092,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_parliamentary_system', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_efficient_bureaucracy', 'Bureaucrats', 'job:bureaucrat', 'Bureaucrats turn Consumer Goods into Unity', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_efficient_bureaucracy', 'Priests', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22123,6 +22156,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_nationalistic_zeal', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_functional_architecture', 'District Specializations', 'concept_district_specializations', 'District Specializations determine the Jobs provided by each District, and most add space for additional Buildings.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22148,6 +22182,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_functional_architecture', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_aristocratic_elite', 'Politician', 'job:politician', 'Politicians turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_aristocratic_elite', 'Noble', 'job:noble', 'Nobles turn Consumer Goods into Unity, Amenities, and Stability', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22443,6 +22479,9 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_byzantine_bureaucracy', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_merchant_guilds', 'Politician', 'job:politician', 'Politicians turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_merchant_guilds', 'Merchant', 'job:merchant', 'Merchants turn Consumer Goods into Unity, Amenities, and Trade', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_merchant_guilds', 'Merchants', 'job:merchant', 'Merchants turn Consumer Goods into Unity, Amenities, and Trade', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22459,6 +22498,10 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_merchant_guilds', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_reanimated_armies', 'Dread Encampment', 'building:building_dread_encampment', 'It is best to shield the activities of the necromancers from the tender view of the public as they raise undead hordes to fight in our armies.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_reanimated_armies', 'Dread Outpost', 'building:holding_dread_outpost', 'The Dread Outpost is an arcane structure that produces unholy reanimated armies while sending back insidious data to this planet''s Overlord.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_reanimated_armies', 'Soldiers', 'job:soldier', 'Soldiers increase Naval Capacity, Stability, and spawn Defense Army Defense Armies', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_reanimated_armies', 'Necromancers', 'job:necromancer', 'Necromancers turn Consumer Goods into Physics Research, Society Research and Naval Capacity, and spawn Defense Army Undead Defense Armies', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22559,6 +22602,14 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_diplomatic_corps', 'civic', 'forbid', 'civic_scorched_earth', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult', 'Sacrificial Temple', 'building:building_sacrificial_temple_1', 'A revered site in which solemn preachers and dedicated pupils pray and work towards each prosperous yet bloody cycle.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult', 'Sacrificial Shrine', 'building:holding_sacrificial_shrine', 'The great study of the cycle should not be limited to the Overlord; the turning of life and death must be explored through the Vassal as well.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult', 'Sacrifice Edicts', 'concept_sacrifice_edicts', 'Sacrifice Edicts provide empire-wide bonuses whenever Mortal Initiates are sacrificed.
+Sacrifice: Togetherness
+Sacrifice: Harmony
+Sacrifice: Bounty', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult', 'Priests', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult', 'Death Priests', 'job:death_priest', 'Death Priests turn Consumer Goods into Unity, Society Research and Amenities', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22600,6 +22651,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_death_cult', 'origin', 'forbid', 'origin_necrophage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_memorialist', 'Death Chroniclers turn Consumer Goods into Unity and Stability, and inherit the Ethics-based modifiers of Civilians', 'job:death_chronicler_simple_effect_desc', NULL, 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22632,6 +22684,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_memorialist', 'civic', 'forbid', 'civic_corporate_relentless_industrialists', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_catalytic_processing', 'Metallurgists', 'job:foundry', 'Metallurgists turn Minerals into Alloys', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_catalytic_processing', 'Catalytic Technicians', 'job:catalytic_technician', 'Catalytic Technicians turn Food into Alloys', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22652,6 +22706,9 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_catalytic_processing', 'planet_class', 'forbid', 'pc_volcanic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_crafters', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_crafters', 'Artificers', 'job:artificer', 'Artificers turn Minerals into Consumer Goods and Trade', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_crafters', 'Artificers turn Minerals into Consumer Goods and Trade', 'job:artificer_effect_desc', NULL, 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22668,6 +22725,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_crafters', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pleasure_seekers', 'Decadent Lifestyle', 'concept_decadent_lifestyle', 'Pops have +20% Happiness, unless there is a Consumer Goods deficit.
+Civilians provide Pop Growth (or Assembly) Speed scaling with their percentage of the Colony population. This requires free Housing and Amenities, and no Consumer Goods deficit.
+We deserve only the best. They must serve, we must rejoice.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pleasure_seekers', 'Civilian Industries', 'building:building_factory_1', 'A wide collection of civilian industries and manufactories where a variety of consumer goods are produced.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pleasure_seekers', 'Holo-Theatres', 'building:building_holo_theatres', 'The latest in holographic entertainment. Entire worlds built out of photons and energy fields.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pleasure_seekers', 'Hedonists', 'concept_hedonists', NULL, 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22756,6 +22819,10 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_idyllic_bloom', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_anglers', 'Farmers', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_anglers', 'Anglers', 'job:angler', 'Hook and line are things of the past, but sustainably growing and hauling food out of nature takes equal patience, much planning, and great care.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_anglers', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_anglers', 'Pearl Divers', 'job:pearl_diver', 'Artisans turn Food and Minerals into Consumer Goods and Trade', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22794,6 +22861,10 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_anglers', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_anglers', 'trait_aquatic');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_anglers', 'Farmers', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_anglers', 'Anglers', 'job:angler', 'Hook and line are things of the past, but sustainably growing and hauling food out of nature takes equal patience, much planning, and great care.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_anglers', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_anglers', 'Pearl Divers', 'job:pearl_diver', 'Artisans turn Food and Minerals into Consumer Goods and Trade', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -22883,6 +22954,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_pompous_purists', 'origin', 'forbid', 'origin_scion', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_toxic_baths', 'Mutagenic Spas', 'building:building_toxic_bath', 'Though Mutagenic Spas are highly advanced therapeutic centers with well-documented health benefits, to some, the methods employed remain disgusting. Each drop of bath liquid is more mutagenic than most banned substances in the galaxy.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23217,6 +23289,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hyperspace_specialty', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_dimensional_worship', 'Dimensional Shrine', 'starbase_building:dimensional_shrine', NULL, 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23275,6 +23348,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_heroic_tales', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_dystopian_society', 'Holo-Theatres', 'building_holo_theatres', 'The latest in holographic entertainment. Entire worlds built out of photons and energy fields.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_dystopian_society', 'Enforcers', 'job:enforcer', 'Enforcers decrease Crime and spawn Defense Army Defense Armies', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23333,6 +23408,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_dystopian_society', 'civic', 'forbid', 'civic_environmentalist', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_selective_kinship', 'Species Class', 'concept_species_class', 'Species Classes describe a broad category of Species type. Examples include Avian, Reptilian, Fungoid, etc.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23388,10 +23464,15 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_selective_kinship', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_dark_consortium', 'Dark Matter Drawing', 'technology:tech_mine_dark_matter', 'This exotic substance has many properties that seemingly defy the laws of physics. Harvestable concentrations can only be found near Black Holes or in certain nebulas.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_dark_consortium', 'Dark Matter Edicts', 'concept_dark_matter_edicts', 'Baryonic Insight
+Dark Matter Forging
+Dark Matter Unravelling
+Shadow Matrix', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_dark_consortium', 'Dark Consortium', 'Additional Starting Technologies: Physics Dark Matter Drawing
+               VALUES ('civic_dark_consortium', 'Dark Consortium', 'Additional Starting Technologies: Dark Matter Drawing
 Access to Dark Matter Edicts
 Has access to the Dark Matter Breakthrough Council Agenda.', 'normal', 'Astral Planes', 1, 0, NULL, NULL, NULL, 55);
 INSERT OR IGNORE INTO civic_requirement
@@ -23403,6 +23484,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_dark_consortium', 'civic', 'forbid', 'civic_corporate_dark_consortium', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_natural_design', 'Genomic Services Center', 'concept_transcendental_retreat', 'This advanced medical center studies and provides services that preserve the perfection of nature''s ideal genetic code.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23634,6 +23716,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_guided_sapience', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_toxic_baths_individual_machine', 'Hyper Lubrication Basin', 'building:building_toxic_bath_machine', 'Hyper Lubrication Basins are the most logical answer to emerging problems of friction, over-heating, and static electricity during the maintenance process of complex units.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23744,6 +23827,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_individual_machine_warbots', 'civic', 'forbid', 'civic_machine_obsessional_directive', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_astrometeorology', 'Astrometeorology Observatory', 'building:building_astrometeorology_observation_center', 'With delicate sensors, this observation center studies diverse environmental conditions to better our understanding of the natural universe.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23756,6 +23840,10 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_astrometeorology', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers', 'Storm Summoning Theater', 'building:building_storm_summoning_theater', 'A merriment of art and technology, the excited gyrations of our Storm Dancers help to entice cosmic storms.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers', 'Storm Touched', 'trait:trait_storm_touched', 'Being inside a cosmic storm fills the Storm Touched with devotional aspiration.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers', 'Entertainer', 'job:entertainer', 'Entertainers turn Consumer Goods into Unity and Amenities', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers', 'Storm Dancer', 'job:storm_dancer', 'Entertainers turn Consumer Goods into Unity and Amenities', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23782,6 +23870,21 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_storm_callers', 'origin', 'forbid', 'origin_unplugged', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_storm_callers', 'trait_storm_touched');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects', 'Natural Blockers', 'concept_natural_blockers', 'Blockers are a type of Planetary Feature consisting of:
+Blocker Deep Sinkhole
+Blocker Quicksand Basin
+Blocker Active Volcano
+Blocker Impassable Mountains
+Blocker Dangerous Wildlife
+Blocker Dense Jungle
+Blocker Toxic Kelp
+Blocker Noxious Swamp
+Blocker Massive Glacier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects', 'Ascension Perk', 'concept_ascension_perk', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects', 'Decision', 'concept_decision', 'A Decision is a colony action used to address specific Colony needs. It can add Districts, remove Blockers, or modify colony attributes.
+Some require an activation cost or specific conditions to be enacted.
+Decisions are managed in the Interface Colony View.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects', 'Planets', 'concept_planets', NULL, 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -23880,10 +23983,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_environmental_architects', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galactic_curators', 'Galactic Archivism', 'technology:tech_galactic_archivism', 'The history of our galaxy warrants proper preservation in order to learn from those who came before us. An archive on the grandest scale would fit such a purpose.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galactic_curators', 'Specimens', 'concept_specimen', 'Specimens are artifacts found while exploring the galaxy.
+They can be exhibited in a Grand Archive to provide empire-wide bonuses.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galactic_curators', 'Researcher', 'job:researcher', 'Researchers turn Consumer Goods into Physics Society Engineering Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galactic_curators', 'Entertainer', 'job:entertainer', 'Entertainers turn Consumer Goods into Unity and Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galactic_curators', 'Museum Curator', 'job:curator', 'Categorizes and contextualizes the most extraordinary specimens in order to gain a greater understanding of important galactic events.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_galactic_curators', 'Galactic Curators', 'Guaranteed Research Options: Society Research Galactic Archivism
+               VALUES ('civic_galactic_curators', 'Galactic Curators', 'Guaranteed Research Options: Galactic Archivism
 Initial Specimens: One Common of each Collection Category
 Gain Unity each time you find a Specimen or complete an Archaeological Site
 Purchases from the Curator Enclave: -25%
@@ -23923,10 +24032,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_galactic_curators', 'civic', 'forbid', 'civic_corporate_galactic_curators', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_beastmasters', 'Gravity Snares', 'technology:tech_gravity_wells', 'Localized concentrations of quantum mass can be used to create short bursts of extreme gravity. If manipulated correctly, such a gravitational force could theoretically capture and contain a creature of any size without harm.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_beastmasters', 'Artificial Breeding', 'technology:tech_alien_cloning', 'In a carefully controlled environment, we can incubate the Genetic Material collected from culled Space Fauna and produce new members of each species under our command.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_beastmasters', 'Beastports', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_beastmasters', 'Beastport', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_beastmasters', 'Genetic Material', 'concept_dna', 'Genetic Material allows us to clone spaceborne organisms for use as military fleets. Higher grade genetic material unlocks the cloning of higher grade Space Fauna at Beastports.
+Genetic Material can be collected in the wild with Physics Gravity Snares and by breeding in the Vivarium.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_beastmasters', 'Beastmasters', 'Additional Starting Technologies: Physics Gravity Snares, Society Artificial Breeding
+               VALUES ('civic_beastmasters', 'Beastmasters', 'Additional Starting Technologies: Gravity Snares, Artificial Breeding
 Available Starbase Buildings: Beastports
 Home System: Start with a Beastport
 Starting Military Ships are replaced with Space Amoebas
@@ -24089,6 +24204,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_crowdsourcing', 'civic', 'forbid', 'civic_secret_societies_corporate', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_civil_education', 'Enforcers', 'concept_enforcer', 'Enforcers reduce Crime and spawn Defense Army Defense Armies.
+Law enforcement officers are responsible for upholding the law and maintaining peace.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_civil_education', 'Educators', 'concept_educator', 'Educators produce Unity, reduce Crime, increase Governing Ethics Attraction, and spawn Defense Army Defense Armies.
+Dedicated to preparing the youth, these tireless champions of knowledge perform the irreplaceable service of ensuring that every citizen is ready to face the galaxy.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_civil_education', 'Precinct Houses', 'building:building_precinct_house', 'Monuments to law and order. Enforcers are based here.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_civil_education', 'State Academy', 'building:building_state_academy', 'Here the fundamentals deemed necessary for a healthy society are taught.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24111,6 +24232,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_civil_education', 'civic', 'forbid', 'civic_dystopian_society', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers', 'Energy Drain', 'edict:energy_drain', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers', 'Sanguine Council', 'edict:sanguine_council', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers', 'Convergence of Will', 'edict:psychic_feast', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers', 'Leeching Tower', 'building:building_lifecrypt_1', 'These monumental devices are capable of draining excess energies from dedicated populations in close proximity. Assigned individuals wear specialized equipment which funnel their life force into a central conduit where it can then be redistributed to those of higher status.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers', 'Psychic', 'concept_leader_trait_psionic', 'Leader Trait
+This leader channels their energy into additional beneficial effects based on their role.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24184,6 +24311,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_entropy_drinkers', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'Priests', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'Spirit Mediums', 'job:superstitious_beliefs_priest', 'Spirit Mediums turn Consumer Goods into Unity and Stability', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'High Priests', 'job:high_priest', 'High Priests turn Consumer Goods into Unity and Amenities', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'High Astrologists', 'job:superstitious_beliefs_high_priest', 'High Astrologists turn Consumer Goods into Unity and Stability', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'Galactic Dowsing', 'edict:galactic_dowsing', NULL, 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_superstitious_beliefs', 'Cycle', 'concept_sb_cycle', NULL, 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24212,6 +24345,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_superstitious_beliefs', 'origin', 'forbid', 'origin_cybernetic_creed', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters', 'Experimental Testing', 'concept_experimental_testing', 'Grants a random Physics Society Engineering technology insight upon completion.
+By gathering imprisoned and subjecting them to scientific experiments, we can significantly increase the pace of our technological advancement.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters', 'Experimentation Chambers', 'building:building_experimentation_chambers_1', 'A top-secret facility for experimenting on incorrigible lawbreakers, mostly comprising prison cells and research laboratories.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters', 'Orderlies', 'concept_slave_orderly', 'Orderlies increase Researchers Output and produce Amenities
+These workers are responsible for the day-to-day care of those subjected to experimental procedures that often render them unable to care for themselves.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters', 'Slave Army', 'concept_slave_army', 'Slave Armies require Neural Implants Technology.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24259,6 +24398,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_twisted_experimenters', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies', 'Factions', 'concept_ss_factions', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies', 'Proxy Wars', 'concept_proxy_wars', 'Proxy Wars can be initiated through Diplomacy. To start a Proxy War, you must have sufficient Trust or Infiltration.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies', 'First Contact', 'concept_first_contact', 'A First Contact marks the initial encounter between previously unacquainted civilizations. These moments of revelation can lead to Diplomacy, suspicion, or conflict, depending on the nature and disposition of those involved.
+The First Contact process involves deciphering alien communications, managing potential incidents, and determining an empire''s posture toward the unknown.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies', 'Bureaucrats', 'job:bureaucrat', 'Bureaucrats turn Consumer Goods into Unity', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24324,6 +24468,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_secret_societies', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_chosen', 'Psionic Aura', 'technology:tech_psionic_aura', 'Psionic emanations from the Shroud bring an entity''s favor into corporeal reality. An empire attuned to a Shroud patron will emit a Psionic Aura from where their psionic populations are concentrated.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24379,6 +24524,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_chosen', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound', 'Generator Districts', 'concept_generator_district', 'Housing: +200
+Technicians Jobs: +200
+Rows of massive power plants that generate large amounts of energy which can then be used or converted into energy credits.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound', 'Tankbound', 'trait:trait_tankbound', 'This species lives out its existence suspended in a vat of specialized bio-fluids. As such, they are heavily reliant on assistive equipment and incapable of engaging directly in physical work.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound', 'Colonist', 'concept_colonist', 'Colonists produce a small amount of Food (or Minerals) and Amenities, and spawn Defense Army Defense Armies.
+The settling of a new world is no easy undertaking.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound', 'Production Overseers', 'job:production_overseer', 'Production Overseers turn Consumer Goods into Unity and Amenities', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24464,6 +24616,7 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_tankbound', 'species_class', 'require_any', 'INF', 1);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_tankbound', 'trait_tankbound');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_scorched_earth', 'Thermophile', 'trait:trait_infernal', 'This species evolved tissues of metallic alloys to grow and thrive on hot planets where traditional organics would cook. These alloyed cells are slower to degrade and are replaced infrequently, delaying the onset of age-related diseases. They also conduct cold temperatures, which can threaten their health in colder climates.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24617,6 +24770,19 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_scorched_earth', 'species_class', 'require', 'INF', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_world_forgers', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_world_forgers', 'Volcanic Forge', 'concept_volcanic_forge', 'Turns the planet into a Volcanic World.
+Monthly Progress: +0.1
+Monthly Progress per 100 Miners: +0.05
+Monthly Progress per 100 Metallurgists: +0.05', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_world_forgers', 'Thermotechnic Mentors', 'concept_polytechnic_mentor', 'Extra resources produced per 100 Pops
+(Limit: 4000 Jobs per category):
+Mining Jobs: +0.05 Unity
+Technician Jobs: +0.05 Physics Research
+Metallurgist Jobs: +0.05 Engineering Research
+Artisan Jobs: +0.05 Society Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_world_forgers', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24668,6 +24834,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_world_forgers', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pyrolatry', 'Scourge of the Volcano', 'concept_fire_cult', 'Their members promote spiritualist values, praising hardship and the ability to suffer through it. Physical trials play a significant role in their society.
+The only way to attain divine unity is to survive the hardest of crucibles.
+Spiritualist Ethos', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pyrolatry', 'Fire Cult Priesthood', 'concept_fire_cult_jobs', 'Priests are replaced by Fire Dancers
+Politicians are replaced by Fire Oracles on planets with Habitability 50% or less', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_pyrolatry', 'Blazing Scourge Blockers', 'concept_dec_blazing_scourge', 'Adds up to 5 Blockers to the planet: Each gradually decreases the Planet Habitability by 20%., Grants Unity and Amenities., Some grant Volatile Motes and Exotic Gases if the tech is researched.
+It is time for us to truly embrace the flames and test our mettle. Set the whole planet on fire!', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24708,6 +24881,22 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_pyrolatry', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Living Metal', 'technology:tech_mine_living_metal', 'Mining and processing the rare living metals is exceedingly difficult, but successful application of the mutable alloys yields incomparable advantages.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Living Metal Mass', 'concept_d_galvanic_living_metal', 'A Living Metal deposit. Species evolving in constant contact with this fascinating resource, are set on unique biological and scientific trajectories.
+Produces Living Metal: +1', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Centrifugal Siphoning', 'concept_inf_lm_cs_edict', 'Alloys from Metallurgists: -0.5
+Living Metal from Metallurgists: +1', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Modular Growth Compounds', 'concept_inf_lm_mgc_edict', 'Pop Growth (or Assembly) Speed: +10%', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Regenerative Armor', 'concept_inf_lm_armor', 'Bonuses per Armor Component:
+Energy Weapon Fire Rate: +2%
+Hull Regen Rating: +1
+Armor Regen Rating: +1
+Adds Regenerative versions of common armor components for ships. Their Alloys cost is replaced with Living Metal.
+Includes unlocked components of the following Engineering Research technologies: Nanocomposite Materials, Ceramo-Metal Materials, Plasteel Materials, Durasteel Materials, Neutronium Materials', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Reshaping Projectile Accelerator', 'concept_inf_lm_weapon', 'A stronger version of the Kinetic Artillery, with the Alloys cost replaced by Living Metal.
+Unlocked after researching Engineering Research Kinetic Artillery.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Offworld Expedition Hub', 'concept_offworld_expedition_hub', 'This center coordinates freelance expeditions to a nearby Molten World, where enterprising prospectors may uncover valuable Volatile Motes and Living Metal.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_galvanic_symbiosis', 'Offworld Prospector', 'concept_offworld_prospector', 'Offworld Prospectors turn Energy Credits into Living Metal and Volatile Motes', 8);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24738,6 +24927,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_galvanic_symbiosis', 'species_class', 'require', 'INF', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_caravan_masters', 'Improved Wayline Logistics', 'technology:tech_waystation_2', 'Our Waystations are no longer simple markers along the stars. Improved logistics allow them to store greater reserves and transfer resources more efficiently along established Waylines.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24777,6 +24967,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_caravan_masters', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_deep_sleep', 'Blocker Deprecated Cryo-Pods', 'concept_deep_sleep_cryo_pods', 'Blocker
+Time to Clear: Resource Time 360
+Cost to Clear: Energy 1000 Alloys 1000
+Planet Modifier: Housing: -200, Cryo-Sleeper Jobs: +1000
+On Clearing: Add Renewed Cryo-Pods
+Surplus cryogenic storage littering the Arkship. Some might still house forgotten occupants.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_deep_sleep', 'Install Cryo-Pods', 'concept_install_cryo_pods', 'Cost: Alloys 1500
+Renewed Cryo-Pods Added: 3', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_deep_sleep', 'Prepare the Deep Sleep', 'concept_prepare_deep_sleep', 'Cost: Influence 100
+Deep Sleep modifier added for 5 Years: Upkeep from Jobs: -15%, Cryo-Sleeper Jobs from Renewed Cryo-Pods: +233', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24854,6 +25054,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_void_reavers', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_flight_schools', 'Carrier Operations', 'technology:tech_strike_craft_1', 'These manned strike craft are launched from a mothership and rely on their speed and small size to survive long enough to punch through enemy defenses.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24905,6 +25106,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hired_guns', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_star_seekers', 'Celebration', 'concept_nomad_festival', 'Unique Approach for Operational Reserves.
+Spends Operational Reserves to gain powerful, productivity benefits.
+Requires 50 Star Journal Progress.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_star_seekers', 'Star Journal', 'concept_journey_tracker', 'Tracks Unique Encounters throughout the galaxy.
+Tracked encounters improve the effects of Celebration.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24924,6 +25130,24 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_star_seekers', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers', 'Civilian Economy', 'policy:economic_policy:economic_policy_civilian', 'The needs of the populace must come before the business of war. Economic might, not military prowess, is what our empire will be founded on.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers', 'Economic Policy', 'policy:economic_policy', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers', 'Defect Filtering', 'concept_defect_filtering', 'Defect Filtering ensures that weaknesses are identified and discarded at the earliest opportunity, in the interest of a higher quality society overall.
+Pops have +5% Happiness and +10% Job Efficiency, unless there is a Consumer Goods deficit. They are also subject to -10% Pop Growth (or Assembly) Speed and additional Pop Effects.
+Natural selection lacks a strong presence in developed societies. We aim to fix that.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers', 'Military Strata', 'concept_military_strata', 'Civilians are replaced by Reserves
+Workers are replaced by Enlisted
+Specialists are replaced by Officers
+Elites are replaced by High Command
+Pops within Military Strata provide the same effects as those within normal Strata, along with additional effects (per 100 Pops):
+Reserves: Defense Army Defense Armies: +1
+Enlisted: Metallurgists Output: +0.5%
+Officers: Stability: +0.25
+High Command: Navy Size Naval Capacity: +3', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers', 'Wartime Modifiers', 'concept_wartime_modifiers', 'Moderate Engagement against Equivalent Fleet Power
+Major Engagement against Superior Fleet Power
+Test of Might against Overwhelming Fleet Power
+Gained at the start of war and reset after every Fleet Battle with the opposing side. Lasts 2 years.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -24960,6 +25184,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_warmongers', 'origin', 'forbid', 'origin_necrophage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_open_stars_sovereignty', 'Immigration Bureau', 'concept_immigration_bureau', 'A bustling administrative hub for welcoming newly arrived immigrants and managing their settlement.
+Effects:
+Attracts Pops from known neighboring empires and automatically settles them on our colonies.
+Increases Ideological Strength when bordering another Empire.
+Must be built in a system bordering a known empire.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_open_stars_sovereignty', 'First Contact', 'concept_first_contact', 'A First Contact marks the initial encounter between previously unacquainted civilizations. These moments of revelation can lead to Diplomacy, suspicion, or conflict, depending on the nature and disposition of those involved.
+The First Contact process involves deciphering alien communications, managing potential incidents, and determining an empire''s posture toward the unknown.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -25003,6 +25234,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_open_stars_sovereignty', 'origin', 'forbid', 'origin_fear_of_the_dark', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_path_of_the_self', 'Spirit Cultivation', 'concept_spirit_cultivation', 'Each time the Spirit Cultivation Situation is completed, one of the following effects can be selected for addition to the empire-wide Spirit Cultivation modifier: Monthly Unity increase, Pop Happiness increase, Stability increase, Effective Councilor Skill increase, Leader Upkeep reduction, Leader Lifespan increase', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -25036,6 +25268,15 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_path_of_the_self', 'ethic', 'require_any', 'ethic_absolute_spiritualist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord', 'Genocidal', 'concept_genocidal_civics', 'Genocidal Civics consist of
+Fanatic Purifiers
+Devouring Swarm
+Determined Exterminator
+Scorched World Heralds', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord', 'Militarist', 'concept_militarist', 'Militarist empires are those with some degree of Militarist Ethics: Militarist, Fanatic Militarist, or Absolute Militarist.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord', 'Sow Peace', 'concept_sow_peace_action', 'This Diplomatic Action applies pressure to the target empire until they agree to end their wars of aggression.
+Each pressure for peace costs Influence, applies Peace Sown to the target, and reduces the target''s Opinion of the source empire by 25.
+When the target ends their wars of aggression, the source empire gains Influence and Unity (amount increased by each pressure for peace).', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -25066,10 +25307,19 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_social_concord', 'ethic', 'require_any', 'ethic_absolute_pacifist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_megacity_architects', 'Anti-Gravity Engineering', 'technology:tech_housing_2', 'With directional gravity technology, buildings on the surface of planets can reach higher than ever before without risking structural collapse. The sky is the limit!', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_megacity_architects', 'Urban Expansion Framework', 'concept_urban_expansion_frame', 'Effects:
+Prepares a colony for enacting the Arcology Project Decision, which no longer requires all district slots to be filled with City Districts
+Removes the Max Districts limit for Rural Districts
+Allows Urban Specializations for Rural Districts
+Modifiers:
+Max Districts (Ecumenopolis): +3
+Build Queue Capacity: +1
+The distinction between city and country is profitless. With the right planning and infrastructure, any buildable land can be urbanized, turning it to whatever function we need.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_megacity_architects', 'Megacity Architects', 'Guaranteed Research Options: Engineering Research Anti-Gravity Engineering
+               VALUES ('civic_megacity_architects', 'Megacity Architects', 'Guaranteed Research Options: Anti-Gravity Engineering
 Has access to Decision: Urban Expansion Framework', 'normal', 'Willpower', 1, 0, NULL, NULL, NULL, 91);
 INSERT OR IGNORE INTO civic_modifier
                            (civic_key, modifier_key, modifier_value, sort_order)
@@ -25754,6 +26004,7 @@ INSERT OR REPLACE INTO civic
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_caravaneer_fleet3', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_memory_optimization', 'Memory Core', 'building:building_memory_core', 'These facilities house powerful data processors that boost the capacities of the planet''s research units.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26155,6 +26406,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_empath', 'origin', 'forbid', 'origin_necrophage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_memorialist', 'Chronicle Drones turn Energy Credits (or Food) into Unity and Stability', 'job:chronicle_drone_effect_desc', NULL, 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26186,6 +26438,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_memorialist', 'origin', 'forbid', 'origin_wilderness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_catalytic_processing', 'Foundry Drones', 'job:alloy_drone', 'Foundry Drones turn Minerals into Alloys', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_catalytic_processing', 'Catalytic Drones', 'job:catalytic_drone', 'Catalytic Drones turn Food into Alloys', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26247,6 +26501,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_idyllic_bloom', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_toxic_baths', 'Mutagenic Permutation Pool', 'building:building_toxic_bath_hive', 'Mutagenic Permutation Pools are the perfect expression of the heights that a hive mind can achieve when utterly focused on the goal of maintaining the ever-expanding consciousness.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26303,6 +26558,8 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_ascensionists', 'authority', 'require', 'auth_hive_mind', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_cordyceptic_drones', 'Genetic Material', 'concept_dna', 'Genetic Material allows us to clone spaceborne organisms for use as military fleets. Higher grade genetic material unlocks the cloning of higher grade Space Fauna at Beastports.
+Genetic Material can be collected in the wild with Physics Gravity Snares and by breeding in the Vivarium.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26558,6 +26815,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_sovereign_guardianship', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_natural_design', 'Genomic Safeguard Warren', 'concept_hive_transcendental_retreat', 'This advanced medical warren is committed to understanding and nurturing the flawless essence of nature''s ideal genetic code.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26634,10 +26892,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_guided_sapience', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_beastmasters', 'Gravity Snares', 'technology:tech_gravity_wells', 'Localized concentrations of quantum mass can be used to create short bursts of extreme gravity. If manipulated correctly, such a gravitational force could theoretically capture and contain a creature of any size without harm.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_beastmasters', 'Artificial Breeding', 'technology:tech_alien_cloning', 'In a carefully controlled environment, we can incubate the Genetic Material collected from culled Space Fauna and produce new members of each species under our command.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_beastmasters', 'Beastports', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_beastmasters', 'Beastport', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_beastmasters', 'Genetic Material', 'concept_dna', 'Genetic Material allows us to clone spaceborne organisms for use as military fleets. Higher grade genetic material unlocks the cloning of higher grade Space Fauna at Beastports.
+Genetic Material can be collected in the wild with Physics Gravity Snares and by breeding in the Vivarium.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_hive_beastmasters', 'Wild Swarm', 'Additional Starting Technologies: Physics Gravity Snares, Society Artificial Breeding
+               VALUES ('civic_hive_beastmasters', 'Wild Swarm', 'Additional Starting Technologies: Gravity Snares, Artificial Breeding
 Available Starbase Buildings: Beastports
 Home System: Start with a Beastport
 Starting Military Ships are replaced with Space Amoebas
@@ -26687,6 +26951,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_beastmasters', 'origin', 'forbid', 'origin_cosmic_dawn', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_astrometeorology_hive', 'Astrometeorology Observatory', 'building:building_astrometeorology_observation_center', 'With delicate sensors, this observation center studies diverse environmental conditions to better our understanding of the natural universe.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26704,6 +26969,21 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_astrometeorology_hive', 'origin', 'forbid', 'origin_wilderness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_hive', 'Natural Blockers', 'concept_natural_blockers', 'Blockers are a type of Planetary Feature consisting of:
+Blocker Deep Sinkhole
+Blocker Quicksand Basin
+Blocker Active Volcano
+Blocker Impassable Mountains
+Blocker Dangerous Wildlife
+Blocker Dense Jungle
+Blocker Toxic Kelp
+Blocker Noxious Swamp
+Blocker Massive Glacier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_hive', 'Ascension Perk', 'concept_ascension_perk', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_hive', 'Decision', 'concept_decision', 'A Decision is a colony action used to address specific Colony needs. It can add Districts, remove Blockers, or modify colony attributes.
+Some require an activation cost or specific conditions to be enacted.
+Decisions are managed in the Interface Colony View.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_hive', 'Planets', 'concept_planets', NULL, 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26771,10 +27051,14 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_environmental_architects_hive', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galactic_curators', 'Galactic Archivism', 'technology:tech_galactic_archivism', 'The history of our galaxy warrants proper preservation in order to learn from those who came before us. An archive on the grandest scale would fit such a purpose.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galactic_curators', 'Specimens', 'concept_specimen', 'Specimens are artifacts found while exploring the galaxy.
+They can be exhibited in a Grand Archive to provide empire-wide bonuses.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galactic_curators', 'Researcher', 'job:researcher', 'Researchers turn Consumer Goods into Physics Society Engineering Research', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_hive_galactic_curators', 'Caretaker Network', 'Guaranteed Research Options: Society Research Galactic Archivism
+               VALUES ('civic_hive_galactic_curators', 'Caretaker Network', 'Guaranteed Research Options: Galactic Archivism
 Initial Specimens: One Common of each Collection Category
 Gain Unity each time you find a Specimen or complete an Archaeological Site
 Purchases from the Curator Enclave: -25%
@@ -26905,6 +27189,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_aerospace_adaptation', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_bodysnatcher', 'Prepare Invasion', 'concept_operation_bodysnatcher_prepare_invasion', 'An operation where assimilated Pops of the target species infiltrate the empire, preparing for mass sabotage once war breaks out.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_bodysnatcher', 'Smuggle Population', 'concept_operation_smuggle_pops', 'An operation to abduct Pops from the target.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26942,6 +27228,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_bodysnatcher', 'origin', 'forbid', 'origin_forever_cruise', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_hive_mind', 'Energy Drain', 'edict:energy_drain', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_hive_mind', 'Sanguine Council', 'edict:sanguine_council', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_hive_mind', 'Convergence of Will', 'edict:psychic_feast', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_hive_mind', 'Leeching Tower', 'building:building_lifecrypt_hive_mind_1', 'These monumental devices are capable of draining excess energies from dedicated drones in close proximity. Assigned workers wear specialized equipment which funnel their life force into a central conduit where it can then be redistributed to those of higher caste.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_hive_mind', 'Psychic', 'concept_leader_trait_psionic', 'Leader Trait
+This leader channels their energy into additional beneficial effects based on their role.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -26996,6 +27288,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_entropy_drinkers_hive_mind', 'origin', 'forbid', 'origin_wilderness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_superstitious_beliefs', 'Galactic Dowsing', 'edict:galactic_dowsing', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_superstitious_beliefs', 'Cycle', 'concept_sb_cycle', NULL, 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27010,6 +27304,9 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_superstitious_beliefs', 'authority', 'require', 'auth_hive_mind', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_hive_mind', 'Experimental Testing', 'concept_experimental_testing_hive_mind', 'Grants a random Physics Society Engineering technology insight upon completion.
+By gathering imprisoned and subjecting them to scientific experiments, we can significantly increase the pace of our technological advancement.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_hive_mind', 'Experimentation Chambers', 'building:building_experimentation_chambers_1', 'A top-secret facility for experimenting on incorrigible lawbreakers, mostly comprising prison cells and research laboratories.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27034,6 +27331,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_twisted_experimenters_hive_mind', 'origin', 'forbid', 'origin_wilderness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_chosen', 'Psionic Aura', 'technology:tech_psionic_aura', 'Psionic emanations from the Shroud bring an entity''s favor into corporeal reality. An empire attuned to a Shroud patron will emit a Psionic Aura from where their psionic populations are concentrated.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27061,6 +27359,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_chosen', 'origin', 'forbid', 'origin_wilderness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_scorched_earth', 'Thermophile', 'trait:trait_infernal', 'This species evolved tissues of metallic alloys to grow and thrive on hot planets where traditional organics would cook. These alloyed cells are slower to degrade and are replaced infrequently, delaying the onset of age-related diseases. They also conduct cold temperatures, which can threaten their health in colder climates.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27183,6 +27482,19 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_scorched_earth', 'species_class', 'require', 'INF', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_world_forgers', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_world_forgers', 'Volcanic Forge', 'concept_volcanic_forge', 'Turns the planet into a Volcanic World.
+Monthly Progress: +0.1
+Monthly Progress per 100 Miners: +0.05
+Monthly Progress per 100 Metallurgists: +0.05', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_world_forgers', 'Pyroclastic Drones', 'concept_polytechnic_drone', 'Extra resources produced per 100 Pops
+(Limit: 4000 Jobs per category):
+Mining Jobs: +0.05 Unity
+Technician Jobs: +0.05 Physics Research
+Metallurgist Jobs: +0.05 Engineering Research
+Artisan Jobs: +0.05 Society Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_world_forgers', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27218,6 +27530,22 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_world_forgers', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Living Metal', 'technology:tech_mine_living_metal', 'Mining and processing the rare living metals is exceedingly difficult, but successful application of the mutable alloys yields incomparable advantages.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Living Metal Mass', 'concept_d_galvanic_living_metal', 'A Living Metal deposit. Species evolving in constant contact with this fascinating resource, are set on unique biological and scientific trajectories.
+Produces Living Metal: +1', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Centrifugal Siphoning', 'concept_inf_lm_cs_edict', 'Alloys from Metallurgists: -0.5
+Living Metal from Metallurgists: +1', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Modular Growth Compounds', 'concept_inf_lm_mgc_edict', 'Pop Growth (or Assembly) Speed: +10%', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Regenerative Armor', 'concept_inf_lm_armor', 'Bonuses per Armor Component:
+Energy Weapon Fire Rate: +2%
+Hull Regen Rating: +1
+Armor Regen Rating: +1
+Adds Regenerative versions of common armor components for ships. Their Alloys cost is replaced with Living Metal.
+Includes unlocked components of the following Engineering Research technologies: Nanocomposite Materials, Ceramo-Metal Materials, Plasteel Materials, Durasteel Materials, Neutronium Materials', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Reshaping Projectile Accelerator', 'concept_inf_lm_weapon', 'A stronger version of the Kinetic Artillery, with the Alloys cost replaced by Living Metal.
+Unlocked after researching Engineering Research Kinetic Artillery.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Offworld Expedition Hub', 'concept_offworld_expedition_hub', 'This center coordinates freelance expeditions to a nearby Molten World, where enterprising prospectors may uncover valuable Volatile Motes and Living Metal.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_galvanic_symbiosis', 'Offworld Prospector Drone', 'concept_offworld_prospector_drone', 'Offworld Prospectors Drones turn Energy Credits into Living Metal and Volatile Motes', 8);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27253,6 +27581,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_galvanic_symbiosis', 'species_class', 'require', 'INF', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_deep_sleep', 'Blocker Deprecated Cryo-Pods', 'concept_deep_sleep_cryo_pods', 'Blocker
+Time to Clear: Resource Time 360
+Cost to Clear: Energy 1000 Alloys 1000
+Planet Modifier: Housing: -200, Cryo-Sleeper Jobs: +1000
+On Clearing: Add Renewed Cryo-Pods
+Surplus cryogenic storage littering the Arkship. Some might still house forgotten occupants.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_deep_sleep', 'Install Cryo-Pods', 'concept_install_cryo_pods', 'Cost: Alloys 1500
+Renewed Cryo-Pods Added: 3', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_deep_sleep', 'Prepare the Deep Sleep', 'concept_prepare_deep_sleep', 'Cost: Influence 100
+Deep Sleep modifier added for 5 Years: Upkeep from Jobs: -15%, Cryo-Sleeper Jobs from Renewed Cryo-Pods: +233', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27275,6 +27613,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_deep_sleep', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_star_seekers', 'Celebration', 'concept_nomad_festival', 'Unique Approach for Operational Reserves.
+Spends Operational Reserves to gain powerful, productivity benefits.
+Requires 50 Star Journal Progress.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_hive_star_seekers', 'Star Journal', 'concept_journey_tracker', 'Tracks Unique Encounters throughout the galaxy.
+Tracked encounters improve the effects of Celebration.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27296,6 +27639,9 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_hive_star_seekers', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_servitor', 'Organic Sanctuary', 'building:building_organic_sanctuary', 'This sanctuary provides a sealed environment where organics can thrive in a safe and above all controlled manner. The organics within have their housing needs completely fulfilled.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_servitor', 'Organic Haven', 'building:holding_organic_sanctuary', 'Although the care facilities on this planet are more limited in scope than those found on the Overlord''s worlds, the bio-trophies inside still enjoy a much more comfortable standard of living than they are used to.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_servitor', 'Bio-Trophy', 'job:bio_trophy', 'Bio-Trophies turn Consumer Goods into Unity and increase Job Efficiency for Complex Drones', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27455,6 +27801,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_assimilator', 'origin', 'forbid', 'origin_forever_cruise', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_builder', 'District Specializations', 'concept_district_specializations', 'District Specializations determine the Jobs provided by each District, and most add space for additional Buildings.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27781,6 +28128,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_maintenance_protocols', 'authority', 'require', 'auth_machine_intelligence', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_memorialist', 'Chronicle Drones turn Energy Credits (or Food) into Unity and Stability', 'job:chronicle_drone_effect_desc', NULL, 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27809,6 +28157,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_memorialist', 'civic', 'forbid', 'civic_entropy_drinkers_machine', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_catalytic_processing', 'Fabricators', 'job:fabricator', 'Fabricators turn Minerals into Alloys', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_catalytic_processing', 'Catalytic Drones', 'job:catalytic_drone', 'Catalytic Drones turn Food into Alloys', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -27830,6 +28180,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_catalytic_processing', 'origin', 'forbid', 'origin_machine', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_toxic_baths', 'Hyper Lubrication Basin', 'building:building_toxic_bath_machine', 'Hyper Lubrication Basins are the most logical answer to emerging problems of friction, over-heating, and static electricity during the maintenance process of complex units.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28133,6 +28484,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_diplomatic_protocols', 'civic', 'forbid', 'civic_machine_terminator', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_tactical_algorithms', 'Tactical Insights', 'concept_military_academy', 'Each Commander stationed outside of our empire grants:
+Evasion +2%
+Tracking +1%
+Shield Penetration +5%
+Armor Penetration +5%
+Each Mercenary Enclave under our Patronage grants:
+Shield Hardening +10%', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28258,10 +28616,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_astromining_drones', 'origin', 'forbid', 'origin_machine', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_beastmasters', 'Gravity Snares', 'technology:tech_gravity_wells', 'Localized concentrations of quantum mass can be used to create short bursts of extreme gravity. If manipulated correctly, such a gravitational force could theoretically capture and contain a creature of any size without harm.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_beastmasters', 'Artificial Breeding', 'technology:tech_alien_cloning', 'In a carefully controlled environment, we can incubate the Genetic Material collected from culled Space Fauna and produce new members of each species under our command.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_beastmasters', 'Beastports', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_beastmasters', 'Beastport', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_beastmasters', 'Genetic Material', 'concept_dna', 'Genetic Material allows us to clone spaceborne organisms for use as military fleets. Higher grade genetic material unlocks the cloning of higher grade Space Fauna at Beastports.
+Genetic Material can be collected in the wild with Physics Gravity Snares and by breeding in the Vivarium.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_machine_beastmasters', 'Biodrones', 'Additional Starting Technologies: Physics Gravity Snares, Society Artificial Breeding
+               VALUES ('civic_machine_beastmasters', 'Biodrones', 'Additional Starting Technologies: Gravity Snares, Artificial Breeding
 Available Starbase Buildings: Beastports
 Home System: Start with a Beastport
 Starting Military Ships are replaced with Space Amoebas
@@ -28306,6 +28670,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_beastmasters', 'origin', 'forbid', 'origin_cosmic_dawn', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_astrometeorology_machine', 'Astrometeorology Observatory', 'building:building_astrometeorology_observation_center', 'With delicate sensors, this observation center studies diverse environmental conditions to better our understanding of the natural universe.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28320,6 +28685,21 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_astrometeorology_machine', 'authority', 'require', 'auth_machine_intelligence', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_machine', 'Natural Blockers', 'concept_natural_blockers', 'Blockers are a type of Planetary Feature consisting of:
+Blocker Deep Sinkhole
+Blocker Quicksand Basin
+Blocker Active Volcano
+Blocker Impassable Mountains
+Blocker Dangerous Wildlife
+Blocker Dense Jungle
+Blocker Toxic Kelp
+Blocker Noxious Swamp
+Blocker Massive Glacier', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_machine', 'Ascension Perk', 'concept_ascension_perk', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_machine', 'Decision', 'concept_decision', 'A Decision is a colony action used to address specific Colony needs. It can add Districts, remove Blockers, or modify colony attributes.
+Some require an activation cost or specific conditions to be enacted.
+Decisions are managed in the Interface Colony View.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_machine', 'Planets', 'concept_planets', NULL, 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28384,10 +28764,14 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_environmental_architects_machine', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galactic_curators', 'Galactic Archivism', 'technology:tech_galactic_archivism', 'The history of our galaxy warrants proper preservation in order to learn from those who came before us. An archive on the grandest scale would fit such a purpose.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galactic_curators', 'Specimens', 'concept_specimen', 'Specimens are artifacts found while exploring the galaxy.
+They can be exhibited in a Grand Archive to provide empire-wide bonuses.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galactic_curators', 'Researcher', 'job:researcher', 'Researchers turn Consumer Goods into Physics Society Engineering Research', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_machine_galactic_curators', 'Caretaker Network', 'Guaranteed Research Options: Society Research Galactic Archivism
+               VALUES ('civic_machine_galactic_curators', 'Caretaker Network', 'Guaranteed Research Options: Galactic Archivism
 Initial Specimens: One Common of each Collection Category
 Gain Unity each time you find a Specimen or complete an Archaeological Site
 Purchases from the Curator Enclave: -25%
@@ -28465,6 +28849,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_stalwart_network', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_machine', 'Energy Drain', 'edict:energy_drain', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_machine', 'Nexus Charge', 'edict:sanguine_council_machine', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_machine', 'Convergence of Will', 'edict:psychic_feast', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_machine', 'Siphon Battery', 'building:building_lifecrypt_machine_1', 'These monumental devices are capable of draining excess processing energy from dedicated drones in close proximity. Assigned workers wear specialized equipment which funnel their batteries into a central conduit where it can then be redistributed to those of higher purpose.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_machine', 'Psychic', 'concept_leader_trait_psionic', 'Leader Trait
+This leader channels their energy into additional beneficial effects based on their role.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28510,6 +28900,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_entropy_drinkers_machine', 'civic', 'forbid', 'civic_machine_memorialist', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_superstitious_beliefs', 'Galactic Dowsing', 'edict:galactic_dowsing', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_superstitious_beliefs', 'Cycle', 'concept_sb_cycle', NULL, 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28524,6 +28916,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_superstitious_beliefs', 'authority', 'require', 'auth_machine_intelligence', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_chosen', 'Psionic Aura', 'technology:tech_psionic_aura', 'Psionic emanations from the Shroud bring an entity''s favor into corporeal reality. An empire attuned to a Shroud patron will emit a Psionic Aura from where their psionic populations are concentrated.', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28545,6 +28938,19 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_chosen', 'origin', 'forbid', 'origin_shroud_forged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_world_forgers', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_world_forgers', 'Volcanic Forge', 'concept_volcanic_forge', 'Turns the planet into a Volcanic World.
+Monthly Progress: +0.1
+Monthly Progress per 100 Miners: +0.05
+Monthly Progress per 100 Metallurgists: +0.05', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_world_forgers', 'Pyroclastic Drones', 'concept_polytechnic_drone', 'Extra resources produced per 100 Pops
+(Limit: 4000 Jobs per category):
+Mining Jobs: +0.05 Unity
+Technician Jobs: +0.05 Physics Research
+Metallurgist Jobs: +0.05 Engineering Research
+Artisan Jobs: +0.05 Society Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_world_forgers', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28580,6 +28986,22 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_world_forgers', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Living Metal', 'technology:tech_mine_living_metal', 'Mining and processing the rare living metals is exceedingly difficult, but successful application of the mutable alloys yields incomparable advantages.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Living Metal Mass', 'concept_d_galvanic_living_metal', 'A Living Metal deposit. Species evolving in constant contact with this fascinating resource, are set on unique biological and scientific trajectories.
+Produces Living Metal: +1', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Centrifugal Siphoning', 'concept_inf_lm_cs_edict', 'Alloys from Metallurgists: -0.5
+Living Metal from Metallurgists: +1', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Modular Growth Compounds', 'concept_inf_lm_mgc_edict', 'Pop Growth (or Assembly) Speed: +10%', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Regenerative Armor', 'concept_inf_lm_armor', 'Bonuses per Armor Component:
+Energy Weapon Fire Rate: +2%
+Hull Regen Rating: +1
+Armor Regen Rating: +1
+Adds Regenerative versions of common armor components for ships. Their Alloys cost is replaced with Living Metal.
+Includes unlocked components of the following Engineering Research technologies: Nanocomposite Materials, Ceramo-Metal Materials, Plasteel Materials, Durasteel Materials, Neutronium Materials', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Reshaping Projectile Accelerator', 'concept_inf_lm_weapon', 'A stronger version of the Kinetic Artillery, with the Alloys cost replaced by Living Metal.
+Unlocked after researching Engineering Research Kinetic Artillery.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Offworld Expedition Hub', 'concept_offworld_expedition_hub', 'This center coordinates freelance expeditions to a nearby Molten World, where enterprising prospectors may uncover valuable Volatile Motes and Living Metal.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_galvanic_symbiosis', 'Offworld Prospector Drone', 'concept_offworld_prospector_drone', 'Offworld Prospectors Drones turn Energy Credits into Living Metal and Volatile Motes', 8);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28609,6 +29031,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_galvanic_symbiosis', 'origin', 'forbid', 'origin_synthetic_fertility', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_deep_sleep', 'Blocker Deprecated Cryo-Pods', 'concept_deep_sleep_cryo_pods', 'Blocker
+Time to Clear: Resource Time 360
+Cost to Clear: Energy 1000 Alloys 1000
+Planet Modifier: Housing: -200, Cryo-Sleeper Jobs: +1000
+On Clearing: Add Renewed Cryo-Pods
+Surplus cryogenic storage littering the Arkship. Some might still house forgotten occupants.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_deep_sleep', 'Install Cryo-Pods', 'concept_install_cryo_pods', 'Cost: Alloys 1500
+Renewed Cryo-Pods Added: 3', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_deep_sleep', 'Prepare the Deep Sleep', 'concept_prepare_deep_sleep', 'Cost: Influence 100
+Deep Sleep modifier added for 5 Years: Upkeep from Jobs: -15%, Cryo-Sleeper Jobs from Renewed Cryo-Pods: +233', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28631,6 +29063,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_deep_sleep', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_star_seekers', 'Celebration', 'concept_nomad_festival', 'Unique Approach for Operational Reserves.
+Spends Operational Reserves to gain powerful, productivity benefits.
+Requires 50 Star Journal Progress.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_machine_star_seekers', 'Star Journal', 'concept_journey_tracker', 'Tracks Unique Encounters throughout the galaxy.
+Tracked encounters improve the effects of Celebration.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28652,6 +29089,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_machine_star_seekers', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_franchising', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28669,6 +29107,7 @@ INSERT OR IGNORE INTO civic_modifier
                        VALUES ('civic_franchising', 'add_attunement_the_instrument_of_desire', '60.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('add_attunement_the_instrument_of_desire', 'Add Attunement with The Instrument Of Desire', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_trading_posts', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28691,6 +29130,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_trading_posts', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_media_conglomerate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28738,6 +29178,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_media_conglomerate', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_naval_contractors', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28778,6 +29219,7 @@ INSERT OR IGNORE INTO civic_modifier
                        VALUES ('civic_free_traders', 'planet_traders_trade_produces_add', '2.0', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('planet_traders_trade_produces_add', 'Trade Produced per 100 Traders', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_private_prospectors', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28842,6 +29284,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_gospel_of_the_masses', 'ethic', 'require_any', 'ethic_absolute_spiritualist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_ruthless_competition', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28896,6 +29339,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_criminal_heritage', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_private_military_companies', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28940,6 +29384,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_private_military_companies', 'civic', 'forbid', 'civic_tankbound_corporate', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_indentured_assets', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -28980,6 +29425,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_indentured_assets', 'civic', 'forbid', 'civic_tankbound_corporate', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_brand_loyalty', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29002,6 +29448,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_brand_loyalty', 'civic', 'forbid', 'civic_beacon_of_liberty', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_public_relations_specialists', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29032,6 +29479,15 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_public_relations_specialists', 'civic', 'forbid', 'civic_diplomatic_corps', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Sacrificial Temple', 'building:building_sacrificial_temple_1', 'A revered site in which solemn preachers and dedicated pupils pray and work towards each prosperous yet bloody cycle.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Sacrificial Shrine', 'building:holding_sacrificial_shrine', 'The great study of the cycle should not be limited to the Overlord; the turning of life and death must be explored through the Vassal as well.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Sacrifice Edicts', 'concept_sacrifice_edicts', 'Sacrifice Edicts provide empire-wide bonuses whenever Mortal Initiates are sacrificed.
+Sacrifice: Togetherness
+Sacrifice: Harmony
+Sacrifice: Bounty', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Priests', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Death Priests', 'job:death_priest', 'Death Priests turn Consumer Goods into Unity, Society Research and Amenities', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_death_cult_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29062,6 +29518,9 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_death_cult_corporate', 'origin', 'forbid', 'origin_necrophage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_catalytic_processing', 'Metallurgists', 'job:foundry', 'Metallurgists turn Minerals into Alloys', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_catalytic_processing', 'Catalytic Technicians', 'job:catalytic_technician', 'Catalytic Technicians turn Food into Alloys', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_catalytic_processing', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29082,6 +29541,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_catalytic_processing', 'planet_class', 'forbid', 'pc_volcanic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hedonism', 'Decadent Lifestyle', 'concept_decadent_lifestyle', 'Pops have +20% Happiness, unless there is a Consumer Goods deficit.
+Civilians provide Pop Growth (or Assembly) Speed scaling with their percentage of the Colony population. This requires free Housing and Amenities, and no Consumer Goods deficit.
+We deserve only the best. They must serve, we must rejoice.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hedonism', 'Civilian Industries', 'building:building_factory_1', 'A wide collection of civilian industries and manufactories where a variety of consumer goods are produced.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hedonism', 'Holo-Theatres', 'building:building_holo_theatres', 'The latest in holographic entertainment. Entire worlds built out of photons and energy fields.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hedonism', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hedonism', 'Hedonists', 'concept_hedonists', NULL, 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29106,6 +29572,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_hedonism', 'civic', 'forbid', 'civic_slaver_guilds', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_anglers', 'Farmers', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_anglers', 'Anglers', 'job:angler', 'Hook and line are things of the past, but sustainably growing and hauling food out of nature takes equal patience, much planning, and great care.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_anglers', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_anglers', 'Pearl Divers', 'job:pearl_diver', 'Artisans turn Food and Minerals into Consumer Goods and Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_anglers', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29145,6 +29616,11 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_anglers', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_corporate_anglers', 'trait_aquatic');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_machine_anglers', 'Farmers', 'job:farmer', 'Farmers produce Food', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_machine_anglers', 'Anglers', 'job:angler', 'Hook and line are things of the past, but sustainably growing and hauling food out of nature takes equal patience, much planning, and great care.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_machine_anglers', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_machine_anglers', 'Pearl Divers', 'job:pearl_diver', 'Artisans turn Food and Minerals into Consumer Goods and Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_machine_anglers', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29172,6 +29648,10 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_machine_anglers', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_corporate_machine_anglers', 'trait_robot_aquatic');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_crafters', 'Artisans', 'job:artisan', 'Artisans turn Minerals into Consumer Goods', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_crafters', 'Artificers', 'job:artificer', 'Artificers turn Minerals into Consumer Goods and Trade', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_crafters', 'Artificers turn Minerals into Consumer Goods and Trade', 'job:artificer_effect_desc', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_crafters', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29186,6 +29666,8 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_crafters', 'civic', 'forbid', 'civic_crafters', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_permanent_employment', 'Reassigners turn Consumer Goods and Food (or equivalent) into Monthly Organic Pop Growth. All assembled Pops have the Zombie trait.', 'job:reassigner_effect_desc', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_permanent_employment', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29229,6 +29711,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_permanent_employment', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_relentless_industrialists', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29281,6 +29764,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_relentless_industrialists', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_toxic_baths', 'Mutagenic Spas', 'building:building_toxic_bath', 'Though Mutagenic Spas are highly advanced therapeutic centers with well-documented health benefits, to some, the methods employed remain disgusting. Each drop of bath liquid is more mutagenic than most banned substances in the galaxy.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_toxic_baths', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29302,6 +29787,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_toxic_baths', 'origin', 'forbid', 'origin_life_seeded', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_scavengers', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29326,6 +29812,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_scavengers', 'civic', 'forbid', 'civic_scavengers', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_ascensionists', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29363,6 +29850,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_ascensionists', 'civic', 'forbid', 'civic_ascensionists', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_privatized_exploration', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29458,6 +29946,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_privatized_exploration', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hyperspace_specialty', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29502,6 +29991,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_hyperspace_specialty', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_dimensional_worship', 'Dimensional Shrine', 'starbase_building:dimensional_shrine', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_dimensional_worship', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29530,6 +30021,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_dimensional_worship', 'ethic', 'require_any', 'ethic_absolute_spiritualist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_crusader_spirit_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29571,6 +30063,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_crusader_spirit_corporate', 'ethic', 'require_any', 'ethic_absolute_authoritarian', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_task_delegation_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29593,6 +30086,9 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_task_delegation_corporate', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_private_healthcare_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_private_healthcare_corporate', 'Medical Worker', 'job:healthcare', 'Medical Workers turn Consumer Goods into Amenities, Pop Growth Speed, and Monthly Organic Pop Growth Multiplier', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_private_healthcare_corporate', 'Medical Workers', 'job:healthcare', 'Medical Workers turn Consumer Goods into Amenities, Pop Growth Speed, and Monthly Organic Pop Growth Multiplier', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29628,6 +30124,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_private_healthcare_corporate', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_memory_vault_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29655,6 +30152,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_memory_vault_corporate', 'civic', 'forbid', 'civic_memory_vault', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_worker_coop', 'Mutual Aid', 'concept_trade_mutual_aid', 'By reinvesting our surplus back into the cooperative, we ensure that all our members may thrive according to their needs and shared aspirations.
+75% each of our collected Trade earns us Energy Credits, Minerals, Food, and Unity. Every Trade 1 earns us Energy 0.27, Minerals 0.27, Food 0.27, and Unity 0.1.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_worker_coop', 'Steward', 'concept_steward', 'Stewards turn Consumer Goods into Unity, Trade, and Amenities
+These democratically-elected volunteers ensure the smooth running of our cooperative society, for the benefit of all its members.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_worker_coop', 'Executive', 'job:executive', 'Executives turn Consumer Goods into Unity, Amenities and Trade', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_worker_coop', 'Manager', 'job:manager', 'Managers turn Consumer Goods into Unity and Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_worker_coop', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29711,10 +30215,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_worker_coop', 'civic', 'forbid', 'civic_police_state', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_dark_consortium', 'Dark Matter Drawing', 'technology:tech_mine_dark_matter', 'This exotic substance has many properties that seemingly defy the laws of physics. Harvestable concentrations can only be found near Black Holes or in certain nebulas.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_dark_consortium', 'Dark Matter Edicts', 'concept_dark_matter_edicts', 'Baryonic Insight
+Dark Matter Forging
+Dark Matter Unravelling
+Shadow Matrix', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_dark_consortium', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_corporate_dark_consortium', 'Shadow Corporation', 'Additional Starting Technologies: Physics Dark Matter Drawing
+               VALUES ('civic_corporate_dark_consortium', 'Shadow Corporation', 'Additional Starting Technologies: Dark Matter Drawing
 Access to Dark Matter Edicts
 Has access to the Dark Matter Breakthrough Council Agenda.
 The Private Research Enterprises Corporate Building generates additional Trade and adds +200 Trader jobs to our Capital.', 'corporate', 'Astral Planes', 1, 0, NULL, NULL, NULL, 262);
@@ -29724,6 +30234,18 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_dark_consortium', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_augmentation_bazaars', 'Universal Augmentations Traits', 'concept_universal_augmentations_traits', 'Universal Augmentations Traits are Species Traits that can be auto-modded by the Universal Augmentations trait.
+Compliance Filters
+Trading Algorithms
+Logic Engines
+Power Drills
+Harvesters
+Superconductive
+Embellished Augments', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_augmentation_bazaars', 'Augmentation Bazaar', 'concept_augmentation_bazaars', 'A neon-lit maze of corridors, implant vendors and underground hardware clinics catering to all cybernetic implant needs - both over and under the counter.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_augmentation_bazaars', 'Offworld Implant Hub', 'concept_augmentation_bazaars_branch', 'Need to be faster, jump higher, think better, last longer? Exotic imports from all across the galaxy are now available for purchase at your local Implant Hub.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_augmentation_bazaars', 'Executives', 'job:executive', 'Executives turn Consumer Goods into Unity, Amenities and Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_augmentation_bazaars', 'Augmentation Merchants', 'job:augmentation_merchant', 'Who could possibly guide our empire but the ones who offer self-improvement at such an affordable cost and with an extended warranty on top.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29860,6 +30382,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_sovereign_guardianship', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_guided_sapience', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29919,6 +30442,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_guided_sapience', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_toxic_baths_individual_machine', 'Hyper Lubrication Basin', 'building:building_toxic_bath_machine', 'Hyper Lubrication Basins are the most logical answer to emerging problems of friction, over-heating, and static electricity during the maintenance process of complex units.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_toxic_baths_individual_machine', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29940,6 +30465,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_toxic_baths_individual_machine', 'origin', 'forbid', 'origin_life_seeded', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_astrometeorology_megacorp', 'Astrometeorology Observatory', 'building:building_astrometeorology_observation_center', 'With delicate sensors, this observation center studies diverse environmental conditions to better our understanding of the natural universe.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_astrometeorology_megacorp', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29947,6 +30474,11 @@ INSERT OR REPLACE INTO civic
 Additional Starting Buildings: Astrometeorology Observatory
 Stellar Observatory Output: +50%
 The Private Research Enterprises Corporate Building generates additional Trade and adds +200 Trader jobs to our Capital.', 'corporate', 'Cosmic Storms', 1, 0, NULL, NULL, NULL, 267);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers_megacorp', 'Storm Summoning Theater', 'building:building_storm_summoning_theater', 'A merriment of art and technology, the excited gyrations of our Storm Dancers help to entice cosmic storms.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers_megacorp', 'Storm Touched', 'trait:trait_storm_touched', 'Being inside a cosmic storm fills the Storm Touched with devotional aspiration.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers_megacorp', 'Entertainer', 'job:entertainer', 'Entertainers turn Consumer Goods into Unity and Amenities', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers_megacorp', 'Storm Dancer', 'job:storm_dancer', 'Entertainers turn Consumer Goods into Unity and Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_storm_callers_megacorp', 'Merchant', 'job:merchant', 'Merchants turn Consumer Goods into Unity, Amenities, and Trade', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -29968,6 +30500,22 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_storm_callers_megacorp', 'origin', 'forbid', 'origin_unplugged', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_storm_callers_megacorp', 'trait_storm_touched');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_megacorp', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_megacorp', 'Natural Blockers', 'concept_natural_blockers', 'Blockers are a type of Planetary Feature consisting of:
+Blocker Deep Sinkhole
+Blocker Quicksand Basin
+Blocker Active Volcano
+Blocker Impassable Mountains
+Blocker Dangerous Wildlife
+Blocker Dense Jungle
+Blocker Toxic Kelp
+Blocker Noxious Swamp
+Blocker Massive Glacier', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_megacorp', 'Ascension Perk', 'concept_ascension_perk', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_megacorp', 'Decision', 'concept_decision', 'A Decision is a colony action used to address specific Colony needs. It can add Districts, remove Blockers, or modify colony attributes.
+Some require an activation cost or specific conditions to be enacted.
+Decisions are managed in the Interface Colony View.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_environmental_architects_megacorp', 'Planets', 'concept_planets', NULL, 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30055,10 +30603,17 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_environmental_architects_megacorp', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Galactic Archivism', 'technology:tech_galactic_archivism', 'The history of our galaxy warrants proper preservation in order to learn from those who came before us. An archive on the grandest scale would fit such a purpose.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Specimens', 'concept_specimen', 'Specimens are artifacts found while exploring the galaxy.
+They can be exhibited in a Grand Archive to provide empire-wide bonuses.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Researcher', 'job:researcher', 'Researchers turn Consumer Goods into Physics Society Engineering Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Entertainer', 'job:entertainer', 'Entertainers turn Consumer Goods into Unity and Amenities', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Museum Curator', 'job:curator', 'Categorizes and contextualizes the most extraordinary specimens in order to gain a greater understanding of important galactic events.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galactic_curators', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_corporate_galactic_curators', 'Antiquarian Expertise', 'Guaranteed Research Options: Society Research Galactic Archivism
+               VALUES ('civic_corporate_galactic_curators', 'Antiquarian Expertise', 'Guaranteed Research Options: Galactic Archivism
 Initial Specimens: One Common of each Collection Category
 Gain Unity each time you find a Specimen or complete an Archaeological Site
 Purchases from the Curator Enclave: -25%
@@ -30098,10 +30653,17 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_galactic_curators', 'civic', 'forbid', 'civic_galactic_curators', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Gravity Snares', 'technology:tech_gravity_wells', 'Localized concentrations of quantum mass can be used to create short bursts of extreme gravity. If manipulated correctly, such a gravitational force could theoretically capture and contain a creature of any size without harm.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Artificial Breeding', 'technology:tech_alien_cloning', 'In a carefully controlled environment, we can incubate the Genetic Material collected from culled Space Fauna and produce new members of each species under our command.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Beastports', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Beastport', 'concept_beastport', 'Can build Utility Ships along with cloning Space Fauna using Genetic Material.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Genetic Material', 'concept_dna', 'Genetic Material allows us to clone spaceborne organisms for use as military fleets. Higher grade genetic material unlocks the cloning of higher grade Space Fauna at Beastports.
+Genetic Material can be collected in the wild with Physics Gravity Snares and by breeding in the Vivarium.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_beastmasters', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_corporate_beastmasters', 'Space Ranchers', 'Additional Starting Technologies: Physics Gravity Snares, Society Artificial Breeding
+               VALUES ('civic_corporate_beastmasters', 'Space Ranchers', 'Additional Starting Technologies: Gravity Snares, Artificial Breeding
 Available Starbase Buildings: Beastports
 Home System: Start with a Beastport
 Starting Military Ships are replaced with Space Amoebas
@@ -30144,6 +30706,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_beastmasters', 'origin', 'forbid', 'origin_cosmic_dawn', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_genetic_identification', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30177,6 +30740,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_genetic_identification', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_crowdsourcing', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30254,6 +30818,13 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_crowdsourcing', 'civic', 'forbid', 'civic_secret_societies_corporate', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Energy Drain', 'edict:energy_drain', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Sanguine Council', 'edict:sanguine_council', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Convergence of Will', 'edict:psychic_feast', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Synergy Headquarters', 'building:building_lifecrypt_corporate_1', 'These monumental devices are capable of draining excess energies from dedicated interns in close proximity. Assigned individuals wear specialized equipment which funnel their life force into a central conduit where it can then be redistributed to those in senior positions.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Psychic', 'concept_leader_trait_psionic', 'Leader Trait
+This leader channels their energy into additional beneficial effects based on their role.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_entropy_drinkers_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30325,6 +30896,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_entropy_drinkers_corporate', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'Priests', 'job:priest', 'Priests turn Consumer Goods into Unity and Amenities', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'Fortune Tellers', 'job:superstitious_beliefs_priest_corporate', 'Fortune Tellers turn Consumer Goods into Unity, Trade and Stability', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'High Priests', 'job:high_priest', 'High Priests turn Consumer Goods into Unity and Amenities', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'Fortune Brokers', 'job:superstitious_beliefs_high_priest_corporate', 'Fortune Brokers turn Consumer Goods into Unity, Trade and Stability', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'Galactic Dowsing', 'edict:galactic_dowsing', NULL, 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_superstitious_beliefs', 'Cycle', 'concept_sb_cycle', NULL, 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30347,6 +30924,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_superstitious_beliefs', 'origin', 'forbid', 'origin_cybernetic_creed', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_corporate', 'Experimental Testing', 'concept_experimental_testing_corporate', 'Grants a random Physics Society Engineering technology insight upon completion.
+By gathering imprisoned and subjecting them to scientific experiments, we can significantly increase the pace of our technological advancement.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_corporate', 'Experimentation Chambers', 'building:building_experimentation_chambers_1', 'A top-secret facility for experimenting on incorrigible lawbreakers, mostly comprising prison cells and research laboratories.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_corporate', 'Experimentation Offices', 'concept_building_carceral_test_facility', 'Enforcer Jobs: +1
+Enforcers decrease Crime and spawn Defense Army Defense Armies
+-------------
+A colonial office that promotes franchising opportunities to prospective stakeholders, empowering them to establish their own experimental testing programs. Bring down crime and scale up defense!', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_corporate', 'Orderlies', 'concept_slave_orderly', 'Orderlies increase Researchers Output and produce Amenities
+These workers are responsible for the day-to-day care of those subjected to experimental procedures that often render them unable to care for themselves.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_twisted_experimenters_corporate', 'Slave Army', 'concept_slave_army', 'Slave Armies require Neural Implants Technology.', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30392,6 +30979,12 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_twisted_experimenters_corporate', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies_corporate', 'Factions', 'concept_ss_factions', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies_corporate', 'Proxy Wars', 'concept_proxy_wars', 'Proxy Wars can be initiated through Diplomacy. To start a Proxy War, you must have sufficient Trust or Infiltration.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies_corporate', 'First Contact', 'concept_first_contact', 'A First Contact marks the initial encounter between previously unacquainted civilizations. These moments of revelation can lead to Diplomacy, suspicion, or conflict, depending on the nature and disposition of those involved.
+The First Contact process involves deciphering alien communications, managing potential incidents, and determining an empire''s posture toward the unknown.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies_corporate', 'Bureaucrats', 'job:bureaucrat', 'Bureaucrats turn Consumer Goods into Unity', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_secret_societies_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30449,6 +31042,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_secret_societies_corporate', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_chosen', 'Psionic Aura', 'technology:tech_psionic_aura', 'Psionic emanations from the Shroud bring an entity''s favor into corporeal reality. An empire attuned to a Shroud patron will emit a Psionic Aura from where their psionic populations are concentrated.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_chosen', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30493,6 +31088,14 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_chosen', 'origin', 'forbid', 'origin_unplugged', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound_corporate', 'Generator Districts', 'concept_generator_district', 'Housing: +200
+Technicians Jobs: +200
+Rows of massive power plants that generate large amounts of energy which can then be used or converted into energy credits.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound_corporate', 'Tankbound', 'trait:trait_tankbound', 'This species lives out its existence suspended in a vat of specialized bio-fluids. As such, they are heavily reliant on assistive equipment and incapable of engaging directly in physical work.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound_corporate', 'Colonist', 'concept_colonist', 'Colonists produce a small amount of Food (or Minerals) and Amenities, and spawn Defense Army Defense Armies.
+The settling of a new world is no easy undertaking.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_tankbound_corporate', 'Production Overseers', 'job:production_overseer', 'Production Overseers turn Consumer Goods into Unity and Amenities', 5);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30570,6 +31173,19 @@ INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_tankbound_corporate', 'species_class', 'require_any', 'INF', 1);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('civic_tankbound_corporate', 'trait_tankbound');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_world_forgers', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_world_forgers', 'Volcanic Forge', 'concept_volcanic_forge', 'Turns the planet into a Volcanic World.
+Monthly Progress: +0.1
+Monthly Progress per 100 Miners: +0.05
+Monthly Progress per 100 Metallurgists: +0.05', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_world_forgers', 'Thermotechnic Mentors', 'concept_polytechnic_mentor', 'Extra resources produced per 100 Pops
+(Limit: 4000 Jobs per category):
+Mining Jobs: +0.05 Unity
+Technician Jobs: +0.05 Physics Research
+Metallurgist Jobs: +0.05 Engineering Research
+Artisan Jobs: +0.05 Society Research', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_world_forgers', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30606,6 +31222,22 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_world_forgers', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Living Metal', 'technology:tech_mine_living_metal', 'Mining and processing the rare living metals is exceedingly difficult, but successful application of the mutable alloys yields incomparable advantages.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Living Metal Mass', 'concept_d_galvanic_living_metal', 'A Living Metal deposit. Species evolving in constant contact with this fascinating resource, are set on unique biological and scientific trajectories.
+Produces Living Metal: +1', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Centrifugal Siphoning', 'concept_inf_lm_cs_edict', 'Alloys from Metallurgists: -0.5
+Living Metal from Metallurgists: +1', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Modular Growth Compounds', 'concept_inf_lm_mgc_edict', 'Pop Growth (or Assembly) Speed: +10%', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Regenerative Armor', 'concept_inf_lm_armor', 'Bonuses per Armor Component:
+Energy Weapon Fire Rate: +2%
+Hull Regen Rating: +1
+Armor Regen Rating: +1
+Adds Regenerative versions of common armor components for ships. Their Alloys cost is replaced with Living Metal.
+Includes unlocked components of the following Engineering Research technologies: Nanocomposite Materials, Ceramo-Metal Materials, Plasteel Materials, Durasteel Materials, Neutronium Materials', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Reshaping Projectile Accelerator', 'concept_inf_lm_weapon', 'A stronger version of the Kinetic Artillery, with the Alloys cost replaced by Living Metal.
+Unlocked after researching Engineering Research Kinetic Artillery.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Offworld Expedition Hub', 'concept_offworld_expedition_hub', 'This center coordinates freelance expeditions to a nearby Molten World, where enterprising prospectors may uncover valuable Volatile Motes and Living Metal.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_galvanic_symbiosis', 'Offworld Prospector', 'concept_offworld_prospector', 'Offworld Prospectors turn Energy Credits into Living Metal and Volatile Motes', 8);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30634,6 +31266,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_galvanic_symbiosis', 'species_class', 'require', 'INF', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_caravan_masters_corporate', 'Improved Wayline Logistics', 'technology:tech_waystation_2', 'Our Waystations are no longer simple markers along the stars. Improved logistics allow them to store greater reserves and transfer resources more efficiently along established Waylines.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_caravan_masters_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30671,6 +31305,17 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_caravan_masters_corporate', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_deep_sleep', 'Blocker Deprecated Cryo-Pods', 'concept_deep_sleep_cryo_pods', 'Blocker
+Time to Clear: Resource Time 360
+Cost to Clear: Energy 1000 Alloys 1000
+Planet Modifier: Housing: -200, Cryo-Sleeper Jobs: +1000
+On Clearing: Add Renewed Cryo-Pods
+Surplus cryogenic storage littering the Arkship. Some might still house forgotten occupants.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_deep_sleep', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_deep_sleep', 'Install Cryo-Pods', 'concept_install_cryo_pods', 'Cost: Alloys 1500
+Renewed Cryo-Pods Added: 3', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_deep_sleep', 'Prepare the Deep Sleep', 'concept_prepare_deep_sleep', 'Cost: Influence 100
+Deep Sleep modifier added for 5 Years: Upkeep from Jobs: -15%, Cryo-Sleeper Jobs from Renewed Cryo-Pods: +233', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30687,6 +31332,8 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_deep_sleep', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_flight_schools', 'Carrier Operations', 'technology:tech_strike_craft_1', 'These manned strike craft are launched from a mothership and rely on their speed and small size to survive long enough to punch through enemy defenses.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_flight_schools', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30705,6 +31352,7 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_flight_schools', 'civic', 'forbid', 'civic_flight_schools', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_hired_guns', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30740,6 +31388,11 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_hired_guns', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_star_seekers', 'Celebration', 'concept_nomad_festival', 'Unique Approach for Operational Reserves.
+Spends Operational Reserves to gain powerful, productivity benefits.
+Requires 50 Star Journal Progress.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_star_seekers', 'Star Journal', 'concept_journey_tracker', 'Tracks Unique Encounters throughout the galaxy.
+Tracked encounters improve the effects of Celebration.', 2);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30753,6 +31406,25 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_star_seekers', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Civilian Economy', 'policy:economic_policy:economic_policy_civilian', 'The needs of the populace must come before the business of war. Economic might, not military prowess, is what our empire will be founded on.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Economic Policy', 'policy:economic_policy', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Defect Filtering', 'concept_defect_filtering', 'Defect Filtering ensures that weaknesses are identified and discarded at the earliest opportunity, in the interest of a higher quality society overall.
+Pops have +5% Happiness and +10% Job Efficiency, unless there is a Consumer Goods deficit. They are also subject to -10% Pop Growth (or Assembly) Speed and additional Pop Effects.
+Natural selection lacks a strong presence in developed societies. We aim to fix that.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Military Strata', 'concept_military_strata', 'Civilians are replaced by Reserves
+Workers are replaced by Enlisted
+Specialists are replaced by Officers
+Elites are replaced by High Command
+Pops within Military Strata provide the same effects as those within normal Strata, along with additional effects (per 100 Pops):
+Reserves: Defense Army Defense Armies: +1
+Enlisted: Metallurgists Output: +0.5%
+Officers: Stability: +0.25
+High Command: Navy Size Naval Capacity: +3', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Wartime Modifiers', 'concept_wartime_modifiers', 'Moderate Engagement against Equivalent Fleet Power
+Major Engagement against Superior Fleet Power
+Test of Might against Overwhelming Fleet Power
+Gained at the start of war and reset after every Fleet Battle with the opposing side. Lasts 2 years.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_warmongers_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 6);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30784,6 +31456,14 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_warmongers_corporate', 'origin', 'forbid', 'origin_necrophage', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_open_stars_sovereignty', 'Immigration Bureau', 'concept_immigration_bureau', 'A bustling administrative hub for welcoming newly arrived immigrants and managing their settlement.
+Effects:
+Attracts Pops from known neighboring empires and automatically settles them on our colonies.
+Increases Ideological Strength when bordering another Empire.
+Must be built in a system bordering a known empire.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_open_stars_sovereignty', 'First Contact', 'concept_first_contact', 'A First Contact marks the initial encounter between previously unacquainted civilizations. These moments of revelation can lead to Diplomacy, suspicion, or conflict, depending on the nature and disposition of those involved.
+The First Contact process involves deciphering alien communications, managing potential incidents, and determining an empire''s posture toward the unknown.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_corporate_open_stars_sovereignty', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30822,6 +31502,7 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_corporate_open_stars_sovereignty', 'origin', 'forbid', 'origin_fear_of_the_dark', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_path_of_the_self_corporate', 'Spirit Cultivation', 'concept_spirit_cultivation', 'Each time the Spirit Cultivation Situation is completed, one of the following effects can be selected for addition to the empire-wide Spirit Cultivation modifier: Monthly Unity increase, Pop Happiness increase, Stability increase, Effective Councilor Skill increase, Leader Upkeep reduction, Leader Lifespan increase', 1);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30849,6 +31530,16 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_path_of_the_self_corporate', 'ethic', 'require_any', 'ethic_absolute_spiritualist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord_corporate', 'Genocidal', 'concept_genocidal_civics', 'Genocidal Civics consist of
+Fanatic Purifiers
+Devouring Swarm
+Determined Exterminator
+Scorched World Heralds', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord_corporate', 'Militarist', 'concept_militarist', 'Militarist empires are those with some degree of Militarist Ethics: Militarist, Fanatic Militarist, or Absolute Militarist.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord_corporate', 'Sow Peace', 'concept_sow_peace_action', 'This Diplomatic Action applies pressure to the target empire until they agree to end their wars of aggression.
+Each pressure for peace costs Influence, applies Peace Sown to the target, and reduces the target''s Opinion of the source empire by 25.
+When the target ends their wars of aggression, the source empire gains Influence and Unity (amount increased by each pressure for peace).', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_social_concord_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 4);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
@@ -30874,10 +31565,20 @@ INSERT OR IGNORE INTO civic_requirement
 INSERT OR IGNORE INTO civic_requirement
                        (civic_key, kind, operator, value, group_id)
                    VALUES ('civic_social_concord_corporate', 'ethic', 'require_any', 'ethic_absolute_pacifist', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_megacity_architects_corporate', 'Anti-Gravity Engineering', 'technology:tech_housing_2', 'With directional gravity technology, buildings on the surface of planets can reach higher than ever before without risking structural collapse. The sky is the limit!', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_megacity_architects_corporate', 'Urban Expansion Framework', 'concept_urban_expansion_frame', 'Effects:
+Prepares a colony for enacting the Arcology Project Decision, which no longer requires all district slots to be filled with City Districts
+Removes the Max Districts limit for Rural Districts
+Allows Urban Specializations for Rural Districts
+Modifiers:
+Max Districts (Ecumenopolis): +3
+Build Queue Capacity: +1
+The distinction between city and country is profitless. With the right planning and infrastructure, any buildable land can be urbanized, turning it to whatever function we need.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('civic', 'civic_megacity_architects_corporate', 'Trader', 'job:trader', 'Traders turn Consumer Goods into Trade', 3);
 INSERT OR REPLACE INTO civic
                    (key, name, description, civic_type, required_dlc, selectable, locked,
                     ascension_lock, ascension_blocks, icon, sort_order)
-               VALUES ('civic_megacity_architects_corporate', 'Megacity Industries', 'Guaranteed Research Options: Engineering Research Anti-Gravity Engineering
+               VALUES ('civic_megacity_architects_corporate', 'Megacity Industries', 'Guaranteed Research Options: Anti-Gravity Engineering
 Has access to Decision: Urban Expansion Framework
 The Private Mining Consortium Corporate Building generates additional Trade and adds +200 Trader jobs to our Capital.', 'corporate', 'Willpower', 1, 0, NULL, NULL, NULL, 291);
 INSERT OR IGNORE INTO civic_modifier
@@ -33397,12 +34098,27 @@ INSERT OR IGNORE INTO authority_requirement
 INSERT OR IGNORE INTO authority_requirement
                        (authority_key, kind, operator, value, group_id)
                    VALUES ('auth_corporate', 'ethic', 'forbid', 'ethic_absolute_authoritarian', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_default', 'Agriculture Districts', 'concept_farming_district', 'Housing: +200
+Farmer Jobs: +200
+Land set aside for cultivation, either through the growing of crops or animal husbandry.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_default', 'Generator Districts', 'concept_generator_district', 'Housing: +200
+Technicians Jobs: +200
+Rows of massive power plants that generate large amounts of energy which can then be used or converted into energy credits.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_default', 'Prosperous Unification', 'concept_prosp_uni', 'Happiness: +15%
+Amenities: +25%
+Resources from Jobs: +10%
+Will expire in 20 Years.
+Since Unification Day the economy has been booming!', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_default', 'Societal Unification', 'concept_planetary_unification', 'Upon Research Completed: Grants 12 Months of Unity Production
+Monthly Unity: +2.5%.
+Unlocks Feature: Additional Edicts (Campaigns).
+Ancient warring tribes, historical nations in conflict, now unified in empire. We must not, will not, crumble.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_default', 'Prosperous Unification', 'Initial Pops: +400
 Homeworld: Generator Districts: +1, Agriculture Districts: +1, Colony Modifiers: Prosperous Unification
-Guaranteed Research Options: Society Research Societal Unification', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_default.dds', 0);
+Guaranteed Research Options: Societal Unification', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_default.dds', 0);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33453,6 +34169,13 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_default_nomads', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_golden_generation', 'Event Chain', 'concept_event_chain', 'Event Chains are interconnected sequences of events that unfold over time, often triggered by exploration, Anomaly Anomalies, or empire decisions.
+Event chains may involve scientific discoveries, political intrigue, or galactic mysteries, sometimes leading to powerful rewards or dangerous threats. Careful decision-making is essential, as individual choices can have a lasting impact on an empire''s future. Chains are listed in the Situation Log tab of the Interface Situation Log View.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_golden_generation', 'leaders', 'concept_leaders', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_golden_generation', 'Golden Generation', 'concept_leader_trait_golden_generation', 'This Leader: Effective Leader Skill Level: +3, Does not count towards Leader Capacity
+-------------
+Trained at the prestigious Golden Academy, this leader possesses superior aptitude and decision-making abilities.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_golden_generation', 'Golden Academy', 'building:building_golden_academy', 'An elite educational facility with a challenging curriculum. Its promising young students are trained to be leaders equipped for the interstellar age.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33468,6 +34191,10 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_golden_generation', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lost_makers', 'Subterranean Complex', 'concept_lost_makers_site', 'An underground structure has been identified within our home system. Its design echoes archaic network architectures found on our homeworld, yet no surviving records account for its construction.
+Any connection to our earlier operations remains unverified.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lost_makers', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lost_makers', 'Redundant Module', 'trait:trait_redundant_module', 'The core design of these units includes inactive hardware of an unknown purpose, removal of which causes severe malfunctions. Its presence in the system results in some performance inefficiency.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33504,6 +34231,12 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_lost_makers', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_lost_makers', 'trait_redundant_module');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_sacred_path', 'Consecrated Community', 'concept_zone_ark_sacred_path_pilgrims', 'Politicians are converted into High Pilgrims
+Bureaucrats are converted into Devoted Adepts
+Civilians are converted into Faithful Acolytes', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_sacred_path', 'High Pilgrim', 'concept_job_sacred_path_elite', 'Pilgrims have been the lifeblood of our society since time immemorial. To complete the sacred pilgrimage and be blessed by the deities is our birthright.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_sacred_path', 'Devoted Adept', 'concept_job_sacred_path_specialist', 'These crew members provide goods and services, in devotion to the Pilgrimage.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_sacred_path', 'Faithful Acolyte', 'concept_job_sacred_path_civilian', 'The masses yearn for sacred knowledge. In time they will establish themselves in the faith. And it will nourish them.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33560,6 +34293,21 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_heirs_of_the_khan', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_forever_cruise', 'Passenger Satisfaction', 'concept_situation_passenger_satisfaction', 'This cruise will travel the stars forever by juggling passenger wishes and crew needs. Completing both Passenger or Crew Contracts affect the situation.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_forever_cruise', 'Service District', 'district:district_ark_forever_cruise', 'Luxury on the surface, strain beneath the shine.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_forever_cruise', 'Activity Manager', 'concept_job_cruise_crew_overseer', 'Activity Managers ensure that all crew is working at maximal efficiency to satisfy every minute need of the passengers.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_forever_cruise', 'Forever Cruise District Specializations', 'concept_forever_cruise_district_specializations', 'Fabrication Deck
+Observation Deck
+Utility Deck
+Entertainment Hub
+Operations Center', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_forever_cruise', 'Forever Cruise Buildings', 'concept_forever_cruise_buildings', 'Passenger Estates
+Voyage Hall
+Enrichment Labs
+Indulgence Reprocessors
+Service Workshops
+Crew Coordination Center
+Holo-Production Studios', 5);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33609,6 +34357,8 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_forever_cruise', 'gameplay', 'require', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_red_giant', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33660,6 +34410,11 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_red_giant', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cosmic_dawn', 'Volcanic World', 'concept_pc_volcanic', 'Alloys from Jobs: +5%
+Rocky world with a sulfur rich atmosphere and a partially liquid lithosphere. The ash and basalt covered surface is interspersed with fresh volcanic activity, lava lakes and rivers. Only extremophile life forms can be found, if any.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cosmic_dawn', 'Blocker Ancient Stasis Pods', 'concept_inf_cd_deposit', 'Produces: Society Research 3.0
+On cleared:
+These stasis pods are ancient devices from our lost kin, using advanced cryogenic technology to keep individuals in suspended animation. With the right technology, we may be able to awaken them.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33722,6 +34477,17 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_cosmic_dawn', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroud_forged', 'Shroud-Touched Region', 'concept_shroud_rift_deposit', 'Deviancy: +5%
+Produces: 1 Zro
+Forever scarred by the Shroud.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroud_forged', 'Shroud-Forged Pops', 'concept_shroud_forged_pops', 'Cannot do Menial Drone Jobs
+Increased Complex Drone output
+Increased Crime Deviancy
+Unique Species Rights
+These units have been reshaped by an entity within the Shroud.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroud_forged', 'Zro Distillation', 'technology:tech_mine_zro', 'An extremely rare aerosol of exotic particles. It has been deposited on a number of worlds through meteor impacts, but its true origin is a mystery. If ingested by psionically-gifted individuals, Zro acts as a very potent (and addictive) drug that enhances Psi abilities.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroud_forged', 'Shroud Observation Tower', 'building:building_shroud_observatory_1', 'An observation tower built to research and analyze the Shroud, and the effects it has on living and mechanical beings.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroud_forged', 'Pierce the Shroud', 'concept_pierce_the_shroud', 'By interfacing with the breach near our homeworld, this algorithm extends the Shroud''s influence for a femtosecond, allowing it to physically alter a planet''s terrain. The results are unpredictable.', 5);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33758,6 +34524,8 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_shroud_forged', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mindwardens', 'Starhold', 'technology:tech_starbase_3', 'As space traffic increases, larger and more defensible starbases are needed to maintain control over system spacelanes.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mindwardens', 'Ancient Ward', 'building:building_ancient_ward_1', 'This ancestral structure uses an array of psionic attenuators to insulate the entire planet against mind-invading forces.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33852,6 +34620,13 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_endbringers', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_evolutionary_predators', 'Malleable Genes', 'concept_malleable_genes', 'Species with this Trait cannot be Genetically Modified
+Auto-Modding Traits automatically adjust to better suit the job that a Pop is currently working. Malleable Genes picks modifiers from the Malleable Genes Auto-Mod Trait List', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_evolutionary_predators', 'Adaptive Evolution', 'concept_adaptive_evolution', 'The situation progresses as DNA of other lifeforms is consumed.
+On Complete: Choose a new species trait based on the species recently consumed
+Progressed by: Colonizing new planets, Purging or keeping other species as livestock, Keeping other species within your Empire as slaves or at a higher standard, Employing alien leaders on your Council, Keeping Biological Vassals, Forming Commercial Pacts as a MegaCorp, Encountering alien life through events', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_evolutionary_predators', 'Genetic Soup', 'concept_genetic_soup', 'Monthly Adaptive Evolution Situation Progress: +10
+Since time immemorial this world has produced genetic oddities. There is no end to the variety that inhabits these lands.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33912,12 +34687,28 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_evolutionary_predators', 'archetype', 'forbid', 'MACHINE', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_evolutionary_predators', 'trait_malleable_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Deep Space Citadel I', 'concept_deep_space_bastion', 'The first of three stages of a Deep Space Citadel.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Strange Portal', 'concept_wormhole', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Citadel Uplink', 'building:building_citadel_uplink', 'This advanced logistics center ensures a constant uplink to any Deep Space Citadel in system.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Biological Ship Remains', 'concept_bioship_remains', 'Max Districts: -1
+Habitability: -10%
+Happiness: -5%
+Time to Clear: Time 360 Days
+Cost to Clear: 400 Energy Credits
+The decaying remains of the last biological fleet to test our defenses. The stench of rot carries for kilometers.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Invasion Site', 'concept_invasion_site', 'Max Districts: -1
+Time to Clear: Time 180 Days
+Cost to Clear: 300 Energy Credits, 200 Minerals
+The scarred and blasted remnants of our dwellings and infrastructure, destroyed by a nameless enemy.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_starlit_citadel', 'Deep Space Citadel', 'concept_deep_space_citadel_tech', 'Unlocks Megastructure: Deep Space Citadel
+Deep Space Citadel System Capacity +2
+A Deep Space Citadel is an armored Starbase designed for maximum defense within a stellar gravity well.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_starlit_citadel', 'Starlit Citadel', 'Home System: Deep Space Citadel I at the edge of the gravity well, Strange Portal leading to an unknown system
-Homeworld: Citadel Uplink, Blocker Biological Ship Remains, Blocker Invasion Site: +2
-Additional Starting Technologies: Engineering Research Deep Space Citadel', 'BioGenesis', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origin_starlit_citadel.dds', 14);
+Homeworld: Citadel Uplink, Biological Ship Remains, Invasion Site: +2
+Additional Starting Technologies: Deep Space Citadel', 'BioGenesis', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origin_starlit_citadel.dds', 14);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_starlit_citadel', 'country_megastructure_build_cap_add', '1.0', 0);
@@ -33939,6 +34730,22 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_starlit_citadel', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Wilderness', 'trait:trait_wilderness', 'This species exists as part of a mutualistic entity, made indistiguishable from its environment in its thoughts and productive output.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Buildings', 'concept_buildings', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Districts', 'concept_districts', NULL, 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'District Specialization', 'concept_district_specialization', 'District Specializations determine the Jobs provided by each District, and most add space for additional Buildings.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Terraforming', 'concept_terraforming', 'Terraforming is the process of transforming an Planet within the borders of an Empire into something more habitable.
+This typically requires specific Technologies and a significant investment of Energy Credits.
+With advanced Technologies, even inhabited planets can be terraformed to better suit the preferred climates of the Species living there.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Biomass', 'concept_biomass', 'Biomass is the raw organic potential generated by biological activity across the worlds of Owned Systems.
+It is used for constructing planetary Buildings and Terraforming new Colonies.
+To increase:
+Grow more Pops
+Build Cradle of Rebirth', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_wilderness', 'Scorched Plains', 'concept_scorched_plains', 'Max Districts: -2
+Time to Clear: Time 180 Days
+Cost to Clear: 900 Energy Credits
+This region once teemed with life, until it was devastated by the blast of a stellar superflare.', 7);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -33946,7 +34753,7 @@ INSERT OR REPLACE INTO origin
 Replaces all standard Buildings, Districts, and Zone District Specialization with bespoke ones
 Replaces Colony Ship Colonization with Terraforming
 Unlocks new Resource: Biomass
-Homeworld: Size: Planetsize 18, Blocker Scorched Plains', 'BioGenesis', 1, NULL, 'Psionic', NULL, 0, 'gfx/interface/icons/origins/origins_wilderness.dds', 15);
+Homeworld: Size: Planetsize 18, Scorched Plains', 'BioGenesis', 1, NULL, 'Psionic', NULL, 0, 'gfx/interface/icons/origins/origins_wilderness.dds', 15);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_wilderness', 'planet_building_capacity_add', '5.0', 0);
@@ -34004,6 +34811,13 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_wilderness', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_wilderness', 'trait_wilderness');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_treasure_hunters', 'Celestial Chart', 'r_celestial_chart_0_desc', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_treasure_hunters', 'Adventurous Spirit', 'concept_adventurous_spirit_trait', 'This Leader: Leader Upkeep: -25%, Leader Experience Gain: +10%
+This trait has no effect while Leader is on the Council.
+This leader has a yearning for adventure and an overt distaste for boardroom politics.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_treasure_hunters', 'Buccaneer', 'leader_trait:leader_trait_buccaneer', 'A master of battlefield salvage, this leader is able to extract every ounce of value from even the most damaged wrecks.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_treasure_hunters', 'Trailblazer', 'leader_trait:leader_trait_trailblazer', 'Enthralled by the rewarding prospects of the galactic frontier, this leader hopes to chart the furthest reaches of space.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_treasure_hunters', 'Treasure Hoarder', 'leader_trait:leader_trait_treasure_hoarder', 'No bounty is high enough to satisfy this leader''s ambition. The accumulation of valuable resources is their primary motivation.', 5);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34025,17 +34839,29 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_treasure_hunters', 'civic', 'forbid', 'civic_hive_scorched_earth', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Untamed Wilds', 'concept_untamed_wilds_mod', 'Max Districts: -1
+Unity from Jobs: +15%
+Vast expanses of protected territory where wildlife is left to thrive, providing a sustainable supply of native creatures.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Wildlife Ranch', 'concept_wildlife_ranch', 'Wranglers Jobs: +200
+Can be upgraded.
+We live in partnership with our native creatures, taking the utmost care in the protection of their habitat and the sustainable growth of their species.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Stance', 'concept_primal_calling_stance', 'Based on ethics, choose Wrangler, Rancher, Animal Handler, Trophy Hunter, or equivalent Gestalt Stances Wild Consciousness, Symbiotic Partnership or Hunter Killers.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Genome Mapping', 'technology:tech_genome_mapping', 'Mapping the genome of an individual through the sequencing of their DNA opens up for tailored medical treatments and therapies.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Xenology', 'technology:tech_alien_life_studies', 'Studying the fauna of other worlds gives insight into alien behaviors, allowing us to identify and domesticate docile entities.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Gravity Snares', 'technology:tech_gravity_wells', 'Localized concentrations of quantum mass can be used to create short bursts of extreme gravity. If manipulated correctly, such a gravitational force could theoretically capture and contain a creature of any size without harm.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Artificial Breeding', 'technology:tech_alien_cloning', 'In a carefully controlled environment, we can incubate the Genetic Material collected from culled Space Fauna and produce new members of each species under our command.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_primal_calling', 'Controlled Mutations', 'technology:tech_controlled_mutations', 'We can increase the effectiveness of our Space Fauna Ships by modifying their genomes, allowing us to integrate artificial technology into their biomass.', 8);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_primal_calling', 'Primal Calling', 'Homeworld: Colony Modifiers: Untamed Wilds
 Available Buildings: Wildlife Ranch
 Can choose a special Stance regarding Space Fauna upon First Contact
-Additional Starting Technologies: Society Research Genome Mapping
-Guaranteed Research Options: Society Xenology
-Gain insight on Physics Research Gravity Snares after First Contact with Space Fauna
-Gain insight on Society Research Artificial Breeding after capturing Space Fauna
-Gain insight on Society Research Controlled Mutations after cloning Space Fauna', 'Grand Archive', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_primal_calling.dds', 17);
+Additional Starting Technologies: Genome Mapping
+Guaranteed Research Options: Xenology
+Gain insight on Gravity Snares after First Contact with Space Fauna
+Gain insight on Artificial Breeding after capturing Space Fauna
+Gain insight on Controlled Mutations after cloning Space Fauna', 'Grand Archive', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_primal_calling.dds', 17);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_primal_calling', 'ship_damage_against_space_fauna_mult', '0.15', 0);
@@ -34078,6 +34904,12 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_primal_calling', 'planet_class', 'forbid', 'pc_volcanic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_storm_chasers', 'Storm Rider', 'concept_storm_rider', 'These daredevil leaders live their lives one cosmic storm at a time! Audacious and bold, they enjoy a shorter lifespan and become less effective when put in Council Positions.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_storm_chasers', 'Weather Forecasting Mode', 'concept_weather_forecasting_mode', 'This map mode visualizes any Cosmic Storms in the galaxy, with information on their effects.
+Storm Forecast Map
+To access the weather forecast map mode, click the map icon in the bottom right.
+With advanced technology, it can be upgraded to give increasingly accurate predictions not only of the location and direction of a Cosmic Storm, but also what type of storm to expect.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_storm_chasers', 'Cosmic Weather Models', 'technology:tech_storm_prediction_1', 'Through the use of scientific weather models, we can track the movement and formation of impending Cosmic Storms.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34114,13 +34946,23 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_storm_chasers', 'civic', 'forbid', 'civic_hive_scorched_earth', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cybernetic_creed', 'Creed Infrastructure', 'concept_cybernetic_creed_infrastructure', 'Amphitheater of the Mind
+Forge of the Fellowship
+Battlements of Steel
+Sanctuary of Toil', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cybernetic_creed', 'Cybernetic Creed', 'concept_cybernetic_creed', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cybernetic_creed', 'Ritualistic Implants', 'trait:trait_cyborg_ritualistic_implants', 'The faithful proudly adorn these implants. Their dedication to the divine is an inspiration to all.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cybernetic_creed', 'Integrated Cybernetics', 'concept_integrated_cybernetics', 'Habitability: +5%
+Improving upon basic exoskeletal suits, these integrated cybernetic implants make the user more resistant to harmful environmental effects.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_cybernetic_creed', 'Cybernetic Creed Priesthood', 'concept_cybernetic_creed_jobs', 'Priests are replaced by Haruspex
+High Priests are replaced by Technophants', 5);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_cybernetic_creed', 'Cybernetic Creed', 'Homeworld: Initial buildings replaced by Creed Infrastructure
 Cybernetic Creed factions formed shortly after game start
 Species Traits: Ritualistic Implants
-Guaranteed Research Options: Engineering Integrated Cybernetics
+Guaranteed Research Options: Integrated Cybernetics
 Cybernetic Creed Priesthood Jobs', 'The Machine Age', 1, 'Cybernetic', NULL, NULL, 0, 'gfx/interface/icons/origins/origins_cybernetic_creed.dds', 19);
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
@@ -34164,15 +35006,40 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_cybernetic_creed', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Pathogenic Genes', 'concept_pathogenic_genes', 'Cannot colonize planets or be resettled
+Cannot reproduce naturally
+A novel genetic disease prevents this species from producing offspring. It has resisted all known gene therapy methods.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Abandoned Cities', 'concept_abandoned_cities', 'Max Districts: -1
+Time to Clear: Time 360 Days
+Cost to Clear: 750 Energy Credits, 250 Minerals
+$_abandoned_cities_desc$', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Identity Repository', 'concept_identity_repository', 'Produces: Physics 6.00 Society 6.00 Engineering 6.00 Unity 6.00
+Upkeep: Energy 6.00
+Trade : +6
+This repository houses 300 Identities.
+Each Identity boosts the Repository''s output and upkeep, divided among all Identity Repository on our colonies.
+Before the body expires, the mind is digitized. Safe within, we continue to work for the good of society.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Abandoned Gene Clinic', 'concept_abandoned_gene_clinic', 'Cannot be Demolished, Replaced, or Repaired
+After we lost the ability to procreate naturally, the medical community placed its hope in this state-of-the-art gene clinic. Like so much of our infrastructure, it now stands empty, a constant reminder of our plight and the dire need for new solutions.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Rapid Identity Preservation', 'concept_identity_rescue', 'Rewards technologies that unlock Synthetic Ascension
+We cannot bear offspring, but we can preserve our minds. This process is slow but necessary.
+In time, it may be possible for us to return to the physical world, but doing so will require the development of synthetic replacements.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'AI Technologies', 'concept_synth_ai', 'Powered Exoskeletons
+Administrative AI
+Self-Evolving Logic
+Positronic AI', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_synthetic_fertility', 'Artificial Workforce', 'concept_robotic_workers', 'Unlocks Building: Robot Assembly Plants
+Unlocks Feature: Robot Workers
+These artificial work units are perfect for menial labor tasks. They are hard-working and capable of following simple vocal instructions, but should not be expected to climb stairs.', 7);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_synthetic_fertility', 'Synthetic Fertility', 'Initial Pops: +900
 Species Traits: Pathogenic Genes
-Homeworld: Size: Planetsize 20, Blocker Abandoned Cities: +2, Identity Repository, Abandoned Gene Clinic
+Homeworld: Size: Planetsize 20, Abandoned Cities: +2, Identity Repository, Abandoned Gene Clinic
 Situation: Rapid Identity Preservation
 Additional Starting Technologies: AI Technologies
-Guaranteed Research Options: Engineering Research Artificial Workforce', 'The Machine Age', 1, 'Synthetic', NULL, NULL, 0, 'gfx/interface/icons/origins/origin_synthetic_fertility.dds', 20);
+Guaranteed Research Options: Artificial Workforce', 'The Machine Age', 1, 'Synthetic', NULL, NULL, 0, 'gfx/interface/icons/origins/origin_synthetic_fertility.dds', 20);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_synthetic_fertility', 'category_computing_research_speed_mult', '0.15', 0);
@@ -34266,13 +35133,29 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_synthetic_fertility', 'archetype', 'forbid', 'MACHINE', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_synthetic_fertility', 'trait_pathogenic_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Mining Districts', 'concept_mining_district', 'Housing: +200
+Miner Jobs: +200
+These mining towns and resource extraction centers drill deep into the mantle to access mineral deposits.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Generator Districts', 'concept_generator_district', 'Housing: +200
+Technicians Jobs: +200
+Rows of massive power plants that generate large amounts of energy which can then be used or converted into energy credits.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Arc Furnace: Equatorial Band', 'concept_arc_furnace', 'Effects:
+Effects: Uncovers a Size 1 Minerals deposit on every Planet, Moon and Asteroid in the System, Resources Produced from Mining Stations: +25%
+Utilizing the raw power of a molten planet, the Arc Furnace unlocks otherwise inaccessible minerals and improves system-wide mining operations.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Molten World', 'concept_pc_molten', 'Uninhabitable
+Rocky world that is scorching hot. The atmosphere is thin or non-existent, and lava from the interior flows freely due to constant volcanic eruptions. This type of planet cannot sustain organic life.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Arc Furnace', 'concept_orbital_arc_furnace', 'Unlocks Megastructure: Arc Furnace
+Utilizing the raw power of a molten planet, the Arc Furnace unlocks otherwise inaccessible minerals and improves system-wide mining operations.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_arc_welders', 'Mega-Engineering', 'concept_mega_engineering', 'Resource Storage Capacity: +20000
+Unlocks Feature: Megastructure Restoration
+To complete construction projects of truly staggering scales we must first achieve a fundamental understanding of both the engineering and resource storage requirements for such megastructures.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_arc_welders', 'Arc Welders', 'Homeworld: Initial Mining Districts replaced with Generator Districts
 Home System: Arc Furnace: Equatorial Band constructed around a Molten World
-Additional Starting Technologies: Engineering Research Arc Furnace
-Guaranteed Research Options: Engineering Research Mega-Engineering upon constructing a second Arc Furnace', 'The Machine Age', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origin_arc_welders.dds', 21);
+Additional Starting Technologies: Arc Furnace
+Guaranteed Research Options: Mega-Engineering upon constructing a second Arc Furnace', 'The Machine Age', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origin_arc_welders.dds', 21);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_arc_welders', 'country_megastructure_build_cap_add', '1.0', 0);
@@ -34286,6 +35169,9 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_arc_welders', 'archetype', 'require', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_riftworld', 'Ancient Crater', 'concept_riftworld_digsite', 'Anomalous seismic activity has been detected from deep inside an ancient crater on our homeworld. Underground sonar revealed a previously unknown cavity that can be explored.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_riftworld', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_riftworld', 'Rift Affinity', 'modifier:riftworld_affinity', 'Our societal development under the influence of interdimensional forces drives a fervor for further research.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34303,6 +35189,13 @@ INSERT OR IGNORE INTO origin_modifier
                        VALUES ('origin_riftworld', 'country_astral_rift_fail_mult', '-0.5', 1);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('country_astral_rift_fail_mult', 'Astral Rift Fail Probability', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader', 'Perfected Genes', 'concept_perfected_genes', 'Leader Lifespan: +25
+Leader Experience Gain: -20%
+Millennia of genetic experimentation and war have led to the creation of a highly resilient species.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader', 'Luminary', 'concept_leader_trait_legendary_leader', 'This Leader: Leader Lifespan: +60, Initial Leader Level: +3, Allows selection of unique Luminary Starting Traits
+Empire Effects As Councilor, Stability: +1.5, Unity from Jobs: +3%
+The Luminary grows in power over time.
+The Unification Wars were a brutal affair. In the end, the Luminary brought peace and purpose to us all. The Luminary is the living symbol of what our species can achieve, and an inspiration to all.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34318,6 +35211,13 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_legendary_leader', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_legendary_leader', 'trait_perfected_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_death', 'Perfected Genes', 'concept_perfected_genes', 'Leader Lifespan: +25
+Leader Experience Gain: -20%
+Millennia of genetic experimentation and war have led to the creation of a highly resilient species.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_death', 'Luminary', 'concept_leader_trait_legendary_leader', 'This Leader: Leader Lifespan: +60, Initial Leader Level: +3, Allows selection of unique Luminary Starting Traits
+Empire Effects As Councilor, Stability: +1.5, Unity from Jobs: +3%
+The Luminary grows in power over time.
+The Unification Wars were a brutal affair. In the end, the Luminary brought peace and purpose to us all. The Luminary is the living symbol of what our species can achieve, and an inspiration to all.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34333,6 +35233,13 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_legendary_leader_death', 'origin', 'require_any', 'origin_legendary_leader_imperial', 1);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_legendary_leader_death', 'trait_perfected_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_imperial', 'Perfected Genes', 'concept_perfected_genes', 'Leader Lifespan: +25
+Leader Experience Gain: -20%
+Millennia of genetic experimentation and war have led to the creation of a highly resilient species.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_imperial', 'Luminary', 'concept_leader_trait_legendary_leader', 'This Leader: Leader Lifespan: +60, Initial Leader Level: +3, Allows selection of unique Luminary Starting Traits
+Empire Effects As Councilor, Stability: +1.5, Unity from Jobs: +3%
+The Luminary grows in power over time.
+The Unification Wars were a brutal affair. In the end, the Luminary brought peace and purpose to us all. The Luminary is the living symbol of what our species can achieve, and an inspiration to all.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34348,6 +35255,13 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_legendary_leader_imperial', 'origin', 'require_any', 'origin_legendary_leader_imperial', 1);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_legendary_leader_imperial', 'trait_perfected_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_dictatorial', 'Perfected Genes', 'concept_perfected_genes', 'Leader Lifespan: +25
+Leader Experience Gain: -20%
+Millennia of genetic experimentation and war have led to the creation of a highly resilient species.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_legendary_leader_dictatorial', 'Luminary', 'concept_leader_trait_legendary_leader', 'This Leader: Leader Lifespan: +60, Initial Leader Level: +3, Allows selection of unique Luminary Starting Traits
+Empire Effects As Councilor, Stability: +1.5, Unity from Jobs: +3%
+The Luminary grows in power over time.
+The Unification Wars were a brutal affair. In the end, the Luminary brought peace and purpose to us all. The Luminary is the living symbol of what our species can achieve, and an inspiration to all.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34363,6 +35277,17 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_legendary_leader_dictatorial', 'origin', 'require_any', 'origin_legendary_leader_imperial', 1);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_legendary_leader_dictatorial', 'trait_perfected_genes');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'Advanced Infrastructure', 'concept_advanced_infrastructure', 'Administrative Offices and Commercial Zones replaced by: Gene Clinics, Mineral Purification Plants, Energy Grid', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'Unified Purpose', 'concept_payback_unified_purpose', 'Happiness: +15%
+Amenities: +25%
+Resources from Jobs: +10%
+Unification Officer Jobs: +200
+Will expire in 20 Years
+The arrival of the invaders unified our planet. Now that we have regained control of our destiny, there is work to be done.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'The Aftermath of Battle', 'concept_payback_digsite', 'The warship that once threatened our homeworld still looms over us, a stark reminder of the fate we narrowly escaped. It is time to take back our skies and salvage the technological marvels contained within the wreck.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'Advanced AI Empire', 'concept_advanced_empires', 'Advanced AI Empires start with an initial advantage in resources, technology and population. They do not gain any additional bonuses besides a stronger starting position.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_payback', 'Pre-FTL Civilizations', 'concept_preftl_civilizations', 'Pre-FTL Civilizations are societies that have not yet achieved faster than light space travel. They range in technology from the Stone Age to the Early Space Age, and are generally unaware of the presence of alien life.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34420,6 +35345,20 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_payback', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Pre-FTL Civilizations', 'concept_preftl_civilizations', 'Pre-FTL Civilizations are societies that have not yet achieved faster than light space travel. They range in technology from the Stone Age to the Early Space Age, and are generally unaware of the presence of alien life.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Free at Last', 'concept_free_at_last_broken_shackles', 'Pop Happiness: +20%
+Pop Housing Usage: -25%
+Pop Amenities Usage: -50%
+Unity from Jobs: +100%
+Pop Consumer Goods Upkeep: -50%
+Egalitarian Ethics Attraction: +50%
+Will expire in 20 Years
+The former slaves are finally free from their oppressors.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Crashed Slaver Ship', 'concept_crashed_slaver_ship_broken_shackles', 'Max Scavenger Sites: +6
+While debris from the crash is scattered across a massive area, enough of the ship has survived that scavenging it for parts may be of value.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Spaceship Wreckage', 'concept_broken_shackles_buildings', 'Initial buildings replaced by: Command Center, Administrative Hub, Laboratory Complex, Scrap Refinery, Power Plant, Makeshift Farms', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_broken_shackles', 'Advanced AI Empire', 'concept_advanced_empires', 'Advanced AI Empires start with an initial advantage in resources, technology and population. They do not gain any additional bonuses besides a stronger starting position.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34516,6 +35455,7 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_broken_shackles', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_fear_of_the_dark', 'Pre-FTL Civilization', 'concept_preftl_civilizations', 'Pre-FTL Civilizations are societies that have not yet achieved faster than light space travel. They range in technology from the Stone Age to the Early Space Age, and are generally unaware of the presence of alien life.', 1);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34583,12 +35523,20 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_fear_of_the_dark', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_overtuned', 'Overtuned', 'concept_overtuned_traits', 'Overtuned traits provide greater benefits compared to regular species traits at the cost of reducing leader lifespan.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_overtuned', 'Damn the Consequences', 'concept_damn_the_consequences', 'Positive effects from Overtuned Traits: +100%
+Organic Pop Upkeep: +100%
+This Edict pushes our genetic modifications to the very limit, doubling their effect but also causing an increased amount of terrible side-effects, including sudden catastrophic combustion.
+Damn the Consequences ignores Edict Fund and will always use 80% of your monthly Unity income!', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_overtuned', 'Gene Tailoring', 'concept_gene_tailoring', 'Unlocks Feature: Genetic Modification
+Unlocks Feature: Self-Modification
+Making gene-editing tools widely available is sure to have a positive impact on our development as a species.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_overtuned', 'Overtuned', 'Species Traits: Access to Overtuned Traits
 Overtuned Traits: Can be boosted by the Damn the Consequences Edict, Can be added and removed through Genetic Modification
-Additional Starting Technologies: Society Gene Tailoring', 'Toxoids Species Pack', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_overtuned.dds', 30);
+Additional Starting Technologies: Gene Tailoring', 'Toxoids Species Pack', 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_overtuned.dds', 30);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_overtuned', 'BIOLOGICAL_species_trait_points_add', '2.0', 0);
@@ -34620,10 +35568,30 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_overtuned', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Toxic Planetary Features', 'concept_toxic_features', 'Blocker Pools Most Venemous
+Blocker Pestilential Wasteland
+Blocker Swarms of the Deity
+Blocker A Blight Upon the Land
+Blocker Envenomed Seas', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Orbital Habitat', 'concept_pc_habitat', 'Colony Development Speed: +200%
+Base Habitability: 40%
+An artificial deep-space arcology offering planet-like - if decidedly urban - living conditions. Hydroponics and advanced filtering technologies make it near-self-sustaining, and station-borne facilities can mine the station''s host planet for raw materials.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Order''s Keep', 'building:building_order_keep', 'The seat of the Order is the home of its knights. It boasts vast archives of data, and is filled with trophies collected over its long and illustrious history.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Order''s Demesne', 'concept_orders_demesne', 'Knight Jobs: +50
+The Order shall not be limited to any keep or star base! Nay, only with vast open spaces - worlds and systems bountiful with resources and good hunting - can they truly thrive.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Politician', 'concept_politician', 'Politicians turn Consumer Goods into Unity and Amenities.
+The government of an entire colony is a daunting task that requires dedicated and highly trained individuals.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Knightly Order Jobs', 'concept_order_jobs', 'Lord Commander
+', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Quest for the Toxic God', 'concept_knights_quest', 'Unlocks powerful modifiers for Knight Jobs and Toxic Planetary Features.
+Founded centuries ago by the first ruler of our world, the Order has one purpose: to search tirelessly for the Toxic God. Much has changed since its creation, but the Order lives on as does its Quest, to search from the smallest corner of our home world to the farthest reaches of the galaxy.', 7);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_toxic_knights', 'Order''s Commanderies', 'concept_knight_commandery', 'Naval Capacity: +4
+Overlord Knight Jobs: +100
+This fortified outpost is where our knights collaborate with our vassal in the search for the Toxic God. Our subjects are expected to provide us with resources and data to support the Order''s work.', 8);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
-               VALUES ('origin_toxic_knights', 'Knights of the Toxic God', 'Homeworld: Toxic Planetary Features, Unique Orbital Habitat: Order''s Keep, District Order''s Demesne, Politician Jobs replaced by Knightly Order Jobs
+               VALUES ('origin_toxic_knights', 'Knights of the Toxic God', 'Homeworld: Toxic Planetary Features, Unique Orbital Habitat: Order''s Keep, Order''s Demesne, Politician Jobs replaced by Knightly Order Jobs
 Situation: Quest for the Toxic God
 Policies: Knightly Duties
 Available Holdings: Order''s Commanderies on Subject colonies', 'Toxoids Species Pack', 1, NULL, NULL, NULL, 1, 'gfx/interface/icons/origins/origins_toxic_knights.dds', 31);
@@ -34648,6 +35616,10 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_toxic_knights', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_progenitor_hive', 'Spawning Pools', 'concept_spawning_pools', 'Spawning Drone Jobs: +100
+Tended by the scientific and gentle care of specialists, these pools stimulate our spawn into faster growth.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_progenitor_hive', 'Offspring Nest', 'concept_offspring_nests', 'Offspring Drone Jobs: +100
+This fortified nest safely harbors the local Offspring while also accelerating growth for the rest of the nearby hive.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34683,6 +35655,14 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_progenitor_hive', 'civic', 'forbid', 'civic_hive_beastmasters', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_subterranean', 'Cave Dweller', 'concept_cave_dweller', 'Species Minimum Habitability: 50%
+Job Efficiency for Miners: +15%
+Empire Size from Pops: +10%
+Biological Pop Growth Speed: -10%
+This species thrives under the surface of any planet they can inhabit.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_subterranean', 'Mining Districts', 'concept_mining_district', 'Housing: +200
+Miner Jobs: +200
+These mining towns and resource extraction centers drill deep into the mantle to access mineral deposits.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34732,6 +35712,14 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_subterranean', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_subterranean', 'trait_cave_dweller');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_subterranean_machines', 'Molebots', 'concept_robot_cave_dweller', 'Species Minimum Habitability: 50%
+Job Efficiency for Miners: +15%
+Empire Size from Pops: +10%
+Pop Assembly Speed: -10%
+These machines are masterfully crafted for cave exploration and mineral extraction, showcasing exceptional maneuverability which enables them to effortlessly traverse through underground spaces.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_subterranean_machines', 'Mining Districts', 'concept_mining_district', 'Housing: +200
+Miner Jobs: +200
+These mining towns and resource extraction centers drill deep into the mantle to access mineral deposits.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34781,6 +35769,16 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_subterranean_machines', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_subterranean_machines', 'trait_robot_cave_dweller');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_star_slingshot', 'Quantum Catapult Twin Arrays', 'concept_quantum_catapult_restored_slingshot', 'Range: 450
+Spread: 35
+Time Spent Missing In Action: -20%
+Windup Speed: -30%
+Can be upgraded into an Quantum Catapult
+A Quantum Catapult harnesses the power of a Neutron Star or Pulsar to twist the fabric of space, skipping a fleet across great distances.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_star_slingshot', 'Logs from the Quantum Architect', 'concept_slingshot_digsite', 'We have found the wreckage of a ruined megastructure. The construct is obviously in desperate need of repairs, and we''ve found a wealth of xenological insights in its databanks. While we''re deciding whether to rebuild this ancient technology, our archaeologists have an opportunity to extract and recover clues to the origin of this cosmic device. A series of logs from one of the inventors, the ''Quantum Architect,'' seems especially promising. Recovering files should help us decipher the culture and history of the ancient race that left us this tech.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_star_slingshot', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_star_slingshot', 'Quantic Ambush', 'concept_quantic_ambush', 'Ship Fire Rate: +33% for 120 days
+The instant and unpredictable nature of Quantum Catapult travel allows us to hit foes when they least expect it.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34804,13 +35802,20 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_star_slingshot', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroudwalker_apprentice', 'Latent Psionic', 'concept_latent_psionic', 'Job Efficiency for Research Producing Jobs: +10%
+Job Efficiency for Bureaucrats: +5%
+This species has latent psionic abilities, which are dormant in most of its members. Although quite rare, these powers will manifest in some leaders.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroudwalker_apprentice', 'Shroud Beacon', 'concept_shroud_beacon', 'A psionic Beacon used to spawn a Shroud Tunnel in this system. While the Shroud Beacon may be dismantled (or destroyed), the Tunnel itself cannot be removed.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroudwalker_apprentice', 'Shroudwalker Enclave', 'concept_shroudwalker_enclave', 'A mysterious sect of psionic practitioners, dedicated to exploring The Shroud and its ineffable designs.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shroudwalker_apprentice', 'Psionic Theory', 'concept_psionic_theory', 'Empire Size from Pops: -10%
+The mind is in many ways a reflection of the universe itself, a microcosmos. Not all beings will reach this level of insight, but their minds are tools greater than any other.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_shroudwalker_apprentice', 'Teachers of the Shroud', 'Species Traits: Latent Psionic
 Available Starbase Buildings: Shroud Beacon
 Communications with the Shroudwalker Enclave
-Guaranteed Research Options: Society Psionic Theory.', 'Overlord', 1, 'Psionic', NULL, NULL, 0, 'gfx/interface/icons/origins/origins_shroudwalker_apprentice.dds', 36);
+Guaranteed Research Options: Psionic Theory.', 'Overlord', 1, 'Psionic', NULL, NULL, 0, 'gfx/interface/icons/origins/origins_shroudwalker_apprentice.dds', 36);
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_shroudwalker_apprentice', 'ethic', 'require_any', 'ethic_spiritualist', 1);
@@ -34832,6 +35837,11 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_shroudwalker_apprentice', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_imperial_vassal', 'Advanced AI Empire', 'concept_advanced_empire', NULL, 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_imperial_vassal', 'Specialist Subject', 'concept_specialist_subject', 'Specialist subjects are subject types that have unique perks, unlocked as they gain Subject XP.
+Bulwarks specialize in defensive capabilities, in exchange for weaker resource production.
+Scholarium Scholaria specialize in research, in exchange for weaker military capabilities.
+Prospectorium Prospectoria specialize in mining and strategic resources, in exchange for weaker research production.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34883,10 +35893,26 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_here_be_dragons', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Aquatic', 'trait:trait_aquatic', 'This species is perfectly adapted to living in the depths of the ocean. However, on dry land, it is like a fish out of water.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Ocean World', 'concept_pc_ocean', 'Base Habitability: 0%
+Rocky world with a nitrogen-oxygen atmosphere and a significant hydrosphere. Oceans cover more than 90% of the surface, with scattered islands making up the remaining percentage.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Ocean Paradise', 'concept_ocean_paradise_mod', 'Happiness: +15%
+Pop Growth Speed: +10%
+Resources from Jobs: +5%
+Few worlds boast conditions so fortunate. Its rich, flourishing resources could last an eternity - if properly managed.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Crystal Reef', 'concept_crystal_reef', 'Max Crystal Mines: +2
+Crystal lattices glimmer amongst the rocks and corals of this sandy reef.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_paradise', 'Frozen Worlds', 'concept_pc_frozen', 'Uninhabitable
+Rocky world covered in a thick layer of permanently frozen ice. Low temperatures and a very thin atmosphere preclude the existence of life on the surface.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
-               VALUES ('origin_ocean_paradise', 'Ocean Paradise', 'Species Traits: Aquatic, Homeworld: Ocean World (size: Planetsize 30), Colony Modifiers: Ocean Paradise, Planetary Features: Crystal Reef
+               VALUES ('origin_ocean_paradise', 'Ocean Paradise', 'Species Traits: Aquatic
+Homeworld:
+Ocean World (size: Planetsize 30)
+Colony Modifiers: Ocean Paradise
+Planetary Features: Crystal Reef
 Guaranteed Habitable Worlds: Replaced with Frozen Worlds', 'Aquatics Species Pack', 1, NULL, NULL, 'pc_ocean', 1, 'gfx/interface/icons/origins/origins_ocean_paradise.dds', 39);
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
@@ -34916,10 +35942,27 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_ocean_paradise', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_ocean_paradise', 'trait_aquatic');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Waterproof', 'trait:trait_robot_aquatic', 'Initially designed for exploring the ocean''s depths, these machines face severe limitations when operating on dry land.
+Requires Ocean World homeworld.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Ocean World', 'concept_pc_ocean', 'Base Habitability: 0%
+Rocky world with a nitrogen-oxygen atmosphere and a significant hydrosphere. Oceans cover more than 90% of the surface, with scattered islands making up the remaining percentage.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Ocean Paradise', 'concept_ocean_paradise_mod', 'Happiness: +15%
+Pop Growth Speed: +10%
+Resources from Jobs: +5%
+Few worlds boast conditions so fortunate. Its rich, flourishing resources could last an eternity - if properly managed.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Crystal Reef', 'concept_crystal_reef', 'Max Crystal Mines: +2
+Crystal lattices glimmer amongst the rocks and corals of this sandy reef.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_ocean_machines', 'Frozen Worlds', 'concept_pc_frozen', 'Uninhabitable
+Rocky world covered in a thick layer of permanently frozen ice. Low temperatures and a very thin atmosphere preclude the existence of life on the surface.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
-               VALUES ('origin_ocean_machines', 'Subaquatic Machines', 'Species Traits: Waterproof, Homeworld: Ocean World (size: Planetsize 30), Colony Modifiers: Ocean Paradise, Planetary Features: Crystal Reef
+               VALUES ('origin_ocean_machines', 'Subaquatic Machines', 'Species Traits: Waterproof
+Homeworld:
+Ocean World (size: Planetsize 30)
+Colony Modifiers: Ocean Paradise
+Planetary Features: Crystal Reef
 Guaranteed Habitable Worlds: Replaced with Frozen Worlds', 'Aquatics Species Pack', 1, NULL, NULL, 'pc_ocean', 1, 'gfx/interface/icons/origins/origins_ocean_paradise.dds', 40);
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
@@ -34934,6 +35977,21 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_ocean_machines', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_ocean_machines', 'trait_robot_aquatic');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_necrophage', 'Chamber of Elevation', 'concept_necrophage_elevation_chamber', 'Necrophyte Jobs: +100-300
+Those awaiting transformation practice the rituals in the comfort of the Chamber of Elevation.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_necrophage', 'Necrophage', 'concept_necrophage_trait', 'Leader Lifespan: +80
+Pop Growth Speed: -75%
+Monthly Organic Pop Growth Multiplier: -50%
+Pop Food Upkeep: -50%
+Pop Mineral Upkeep: -50%
+Pop Energy Upkeep: -50%
+Elite Job Efficiency: +5%
+Specialist Job Efficiency: +5%
+Worker Job Efficiency: -10%
+These Pop Output modifiers do not apply to Hive-minded Pops.
+This species of near-immortals procreates by consuming pops of other species.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_necrophage', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_necrophage', 'Pre-FTL Civilizations', 'concept_preftl_civilizations', 'Pre-FTL Civilizations are societies that have not yet achieved faster than light space travel. They range in technology from the Stone Age to the Early Space Age, and are generally unaware of the presence of alien life.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34989,6 +36047,14 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_necrophage', 'archetype', 'forbid', 'MACHINE', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_necrophage', 'trait_necrophage');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_remnants', 'Relic World', 'concept_pc_relic', 'Base Habitability: 80%
+Can be restored by a Colony Decision, unlocking special Arcology Districts
+A city once stretched across this entire world. Only ancient and abandoned ruins remain now, their original inhabitants long since departed.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_remnants', 'Blocker Ruined Arcology', 'concept_ruined_arcology', 'Time to Clear: Time 360 Days
+Cost to Clear: 750 Energy Credits, 250 Minerals
+Max Districts: -1
+On Clearing: 33% Chance of 10 Minor Artifacts, 33% Chance of 30 Minor Artifacts, 33% Chance of 50 Minor Artifacts
+The Arcologies which cover this City-Planet lie in ruins. While the foundations are still solid, much of the decaying structure will need to be cleared before we can rebuild.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -34999,6 +36065,13 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_remnants', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shattered_ring', 'Shattered Ring Segment', 'concept_pc_shattered_ring', 'Base Habitability: 100%
+Can be restored by a Colony Decision, unlocking special Segment Districts
+Part of a Ring World, an immense band encircling the system''s sun.
+This section of the megastructure has sustained damage - especially to some of its more advanced districts - but it does not appear irreparable.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shattered_ring', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shattered_ring', 'Ring World Preference', 'concept_ring_preference', 'Ring World Habitability: +100%
+Climate preference is determined by eons of evolution, design, or skillful genetic manipulation.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35023,13 +36096,27 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_shattered_ring', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Orbital Habitat', 'concept_pc_habitat', 'Colony Development Speed: +200%
+Base Habitability: 40%
+An artificial deep-space arcology offering planet-like - if decidedly urban - living conditions. Hydroponics and advanced filtering technologies make it near-self-sustaining, and station-borne facilities can mine the station''s host planet for raw materials.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Void Dweller', 'concept_void_dweller', 'Pop Happiness on Non-Artificial Worlds: -30%
+Job Efficiency on Habitats: +15%
+Job Efficiency on Non-Artificial Worlds: -15%
+This species thrives in orbital habitats, with an inherent ability to efficiently navigate their maze-like corridors and complicated architecture. They are at ease in zero gravity but do not respond well to a planetary environment.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Habitat Preference', 'concept_habitat_preference', 'Habitat Habitability: +80%
+Climate preference is determined by eons of evolution, design, or skillful genetic manipulation.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Orbital Habitats', 'concept_habitat_1', 'Unlocks Megastructure: Habitat Central Complex
+Allows the construction of largely self-sustaining Orbital Habitats.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Habitat Expansion', 'concept_habitat_2', 'Unlocks Building: Habitat Central Control
+Our early habitats were primitive things compared to the efficient designs we can now develop.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_dwellers', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_void_dwellers', 'Void Dwellers', 'Homeworld: Orbital Habitat
 Species Traits: Void Dweller, Habitat Preference
-Additional Starting Technologies: Engineering Research Orbital Habitats
-Guaranteed Research Options: Engineering Research Habitat Expansion
+Additional Starting Technologies: Orbital Habitats
+Guaranteed Research Options: Habitat Expansion
 Guaranteed Habitable Worlds: Resource-rich systems instead of Colonizable Planets
 Can construct advanced housing buildings on Habitats
 Waives Technology requirements for Zone Basic District Specialization on Habitats', 'Federations', 1, NULL, NULL, 'pc_habitat', 1, 'gfx/interface/icons/origins/origin_void_dwellers.dds', 44);
@@ -35086,13 +36173,27 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_void_dwellers', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_void_dwellers', 'trait_void_dweller_1');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Orbital Habitat', 'concept_pc_habitat', 'Colony Development Speed: +200%
+Base Habitability: 40%
+An artificial deep-space arcology offering planet-like - if decidedly urban - living conditions. Hydroponics and advanced filtering technologies make it near-self-sustaining, and station-borne facilities can mine the station''s host planet for raw materials.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Zero-G Optimized', 'concept_void_dweller_2', 'Robot Upkeep on Non-Artificial Worlds: +15%
+Job Efficiency on Habitats: +15%
+Job Efficiency on Non-Artificial Worlds: -15%
+These machines thrive in orbital habitats, programmed with algorithms to efficiently navigate their maze-like corridors and complicated architecture. However, their optimized construction is poorly suited to a planetary environment.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Habitat Preference', 'concept_habitat_preference', 'Habitat Habitability: +80%
+Climate preference is determined by eons of evolution, design, or skillful genetic manipulation.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Orbital Habitats', 'concept_habitat_1', 'Unlocks Megastructure: Habitat Central Complex
+Allows the construction of largely self-sustaining Orbital Habitats.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Habitat Expansion', 'concept_habitat_2', 'Unlocks Building: Habitat Central Control
+Our early habitats were primitive things compared to the efficient designs we can now develop.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_void_machines', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_void_machines', 'Voidforged', 'Homeworld: Orbital Habitat
 Species Traits: Zero-G Optimized, Habitat Preference
-Additional Starting Technologies: Engineering Research Orbital Habitats
-Guaranteed Research Options: Engineering Research Habitat Expansion
+Additional Starting Technologies: Orbital Habitats
+Guaranteed Research Options: Habitat Expansion
 Guaranteed Habitable Worlds: Resource-rich systems instead of Colonizable Planets
 Can construct advanced housing buildings on Habitats
 Waives Technology requirements for Zone Basic District Specialization on Habitats', 'Federations', 1, NULL, NULL, 'pc_habitat', 1, 'gfx/interface/icons/origins/origin_void_dwellers.dds', 45);
@@ -35143,6 +36244,9 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_void_machines', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_void_machines', 'trait_void_dweller_2');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_scion', 'Scion', 'concept_scion', 'A Scion is a Subject type that was guided through their development by a Fallen Empire Overlord.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_scion', 'Fallen Empire', 'concept_fallen_empire', NULL, 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_scion', 'Wormhole', 'concept_wormhole', NULL, 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35168,6 +36272,8 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_scion', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shoulders_of_giants', 'Ex Gravitas', 'concept_ex_gravitas', 'A string of anomalous readings has been detected in our home system. We need to launch a surface excursion to find out more.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_shoulders_of_giants', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35181,6 +36287,16 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_shoulders_of_giants', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_common_ground', 'Federation', 'concept_common_ground_federation', 'A Federation is a supranational alliance of space-faring civilizations.
+By assigning an Official to coordinate diplomatic affairs, the stability and Cohesion of the Federation is increased, which can unlock Federation Perks.
+There are different types of Federations:
+Galactic Union
+Martial Alliance
+Research Cooperative
+Holy Covenant
+Trade League', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_common_ground', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_common_ground', 'Federation Code', 'technology:tech_federation_code', 'A Federation must be more than goodwill and shared ambition. This code provides the groundwork for a unified interstellar order, ensuring cooperation and stability among its members.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35217,6 +36333,11 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_common_ground', 'civic', 'forbid', 'civic_hive_scorched_earth', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_hegemon', 'Hegemony', 'concept_hegemony_federation', 'Federations of this type are most often built around one powerful empire surrounded by lesser satellite states.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_hegemon', 'Federation', 'concept_federation', 'A Federation is a supranational alliance of space-faring civilizations.
+By assigning an Official to coordinate diplomatic affairs, the stability and Cohesion of the Federation is increased, which can unlock Federation Perks.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_hegemon', 'Guaranteed Habitable Worlds', 'concept_guaranteed_colonies', 'This controls how many habitable planets of the same planet class as your homeworld are guaranteed to spawn close to your starting system. Turning this off may mean you will find no habitable worlds near your homeworld at all.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_hegemon', 'Federation Code', 'technology:tech_federation_code', 'A Federation must be more than goodwill and shared ambition. This code provides the groundwork for a unified interstellar order, ensuring cooperation and stability among its members.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35266,6 +36387,23 @@ INSERT OR REPLACE INTO origin
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_doomsday', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lithoid', 'Massive Crater', 'concept_massive_crater', 'Effects of Lithoid Traits: +50%
+Max Districts: +6
+Max Mining Districts: +6
+Max Agriculture Districts: -6
+Pop Growth Speed: +25%
+The impact site of the meteorite which brought Lithoids to this planet.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lithoid', 'Blocker Buried Lithoids', 'concept_buried_lithoids', 'Time to Clear: Time 360 Days
+Cost to Clear: 1000 Minerals
+On Clearing: +100 Lithoid Pops
+These Lithoids were driven deep into the ground when they fell from orbit.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lithoid', 'Lithoid Crater', 'concept_lithoid_crater', 'Habitability for non-Lithoid Pops: -50%
+This large crater is the result of a Lithoid-bearing meteorite slamming into the planet.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lithoid', 'Experimental Crater', 'concept_experimental_crater', 'Produces: Physics 4 Engineering 8
+Monthly Loyalty Change: -1
+Miner Jobs: +300
+Caution: Incoming colony "ships" may explode
+A designated area for testing new asteroidal colony ships. It might not be the most convenient way to test the ships, but outsourcing the process definitely saves on the clean-up costs for the Overlord.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35306,6 +36444,14 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_lithoid', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_life_seeded', 'Gaia World', 'concept_pc_gaia', 'Base Habitability: 100%
+Resources from Jobs: +10%
+Biological Pop Happiness: +10%
+Lithoid Pop Happiness: +10%
+Automatic Resettlement Destination Chance: +50%
+An ideal, temperate world with a nitrogen-oxygen atmosphere and a resilient ecosystem. Optimal conditions for all known higher forms of life at different latitudes.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_life_seeded', 'Gaia World Preference', 'concept_gaia_preference', 'Gaia World Habitability: +100%
+Climate preference is determined by eons of evolution, design, or skillful genetic manipulation.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35365,6 +36511,13 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_life_seeded', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_post_apocalyptic', 'Tomb World', 'concept_pc_nuked', 'Base Habitability: 0%
+A rocky world with a nitrogen-oxygen atmosphere. It is currently experiencing a nuclear winter, with dense layers of sooty aerosols in the atmosphere. High levels of surface radiation. Minimal signs of life.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_post_apocalyptic', 'Survivor', 'concept_survivor', 'Tomb World Habitability: +70%
+Leader Lifespan: +10 Years
+Pop Housing Usage: -10%
+Pop Amenities Usage: -15%
+This species has survived the horrors of a nuclear apocalypse. Their capacity for thriving in the most inhospitable of circumstances should not be underestimated.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35392,6 +36545,11 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_post_apocalyptic', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_post_apocalyptic', 'trait_survivor');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_post_apocalyptic_machines', 'Tomb World', 'concept_pc_nuked', 'Base Habitability: 0%
+A rocky world with a nitrogen-oxygen atmosphere. It is currently experiencing a nuclear winter, with dense layers of sooty aerosols in the atmosphere. High levels of surface radiation. Minimal signs of life.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_post_apocalyptic_machines', 'Radiation Shields', 'concept_robot_survivor', 'Tomb World Habitability: +70%
+Leader Lifespan: +10 Years
+These machines, the solitary survivors of an annihilating nuclear disaster, exhibit unparalleled resilience in the harshest environments.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35419,12 +36577,27 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_post_apocalyptic_machines', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_post_apocalyptic_machines', 'trait_robot_survivor');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_clone_army', 'Ancient Clone Vat', 'concept_clone_army_clone_vat', 'Empire Limit: 5
+Monthly Organic Pop Growth: +0-25
+The effectiveness of Monthly Organic Pop Growth is reduced as the Ancient Clone Vat reaches capacity.
+Lost technology left behind by the Creators. Can be taken apart and reassembled, but its inner components and workings are much too advanced to replicate.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_clone_army', 'Clone Soldier', 'concept_clone_soldier_infertile', 'Governing Ethics Attraction: +50%
+Leader Lifespan: -40
+Army Damage: +50%
+Cannot be genetically modified
+Cannot reproduce naturally
+Leaders from this species have additional traits
+Engineered for compliance and war: short-lived, unable to reproduce naturally, and very efficient.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_clone_army', 'Cloning', 'concept_cloning', 'Pop Growth Speed +10%
+Breakthroughs in enucleation and artificial womb technology allows for the mass-production of individuals based on a common genetic template.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_clone_army', 'Gene Banks', 'concept_gene_banks', 'Unlocks Army: Clone Army
+Gene Banks filter and curate available genomes for deployment in clones.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
                VALUES ('origin_clone_army', 'Clone Army', 'Homeworld: Ancient Clone Vat: +2
 Species Traits: Clone Soldier
-Additional Starting Technologies: Society Research Cloning, Society Research Gene Banks', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_clones.dds', 55);
+Additional Starting Technologies: Cloning, Gene Banks', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_clones.dds', 55);
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_clone_army', 'ethic', 'forbid', 'ethic_gestalt_consciousness', 0);
@@ -35444,6 +36617,16 @@ INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_clone_army', 'archetype', 'forbid', 'MACHINE', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_clone_army', 'trait_clone_soldier_infertile');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_machine', 'Prototype Machine World', 'concept_prototype_pc_machine', 'Base Habitability: 0%
+Resources from Jobs: +10%
+Pop Housing Usage: -10%
+Automatic Resettlement Destination Chance: +50%
+Initial Blockers reduce Jobs from Districts, Housing, and District Capacity.
+Rocky world covered with artificial structures. The thin atmosphere consists mostly of industrial pollutants and is not capable of supporting biological life.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_machine', 'Consolidated Resources', 'concept_consolidated_resources', 'Produces: 25 Minerals
+The replicator bay built into the Machine World is malfunctioning, producing endless piles of grappling clamps.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_machine', 'Organic Slurry', 'concept_organic_slurry', 'Produces: 15 Food
+An ocean of organic slurry, the processed remains of the former biomass of a planet.', 3);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35467,6 +36650,16 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_machine', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Battlefield Recoveries', 'concept_unplugged_battlefield', 'Pop Amenities Usage: -50%
+Will expire in 10 Years.
+Countless cyborgs and machines lie dead across this world following a brutal attempt at extermination. Healthy individuals and walking wounded alike may scavenge their bodies for upgrades.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Tomb World', 'concept_pc_nuked', 'Base Habitability: 0%
+A rocky world with a nitrogen-oxygen atmosphere. It is currently experiencing a nuclear winter, with dense layers of sooty aerosols in the atmosphere. High levels of surface radiation. Minimal signs of life.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Archaeology Site', 'concept_archaeology_site', 'Archaeology Site are remnants of ancient civilizations, battle wreckage, or other points of interest. Crewed Science Ships can excavate them to uncover their secrets.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Pre-FTL Civilization', 'concept_preftl_civilizations', 'Pre-FTL Civilizations are societies that have not yet achieved faster than light space travel. They range in technology from the Stone Age to the Early Space Age, and are generally unaware of the presence of alien life.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Cybernetic', 'concept_cybernetic_traits', 'Cybernetic Traits provide specialized benefits that can be used alongside Organic Traits.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Cyber Commandos', 'concept_unplugged_cybernetic_positives_3', 'Total limb replacements and bonded nanomesh body armor ensure these cyborgs can wage war with brutal efficiency. As a consequence, several non-military bodily functions have been sacrificed.', 6);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_unplugged', 'Unplugged', 'concept_unplugged_cybernetic_negatives_3', 'Several of these cyborgs'' augments were designed to utilize a battlefield network which no longer exists, causing intense stress and discomfort.', 7);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35595,13 +36788,28 @@ INSERT OR IGNORE INTO origin_requirement
                    VALUES ('origin_unplugged', 'gameplay', 'forbid', 'nomadic', 0);
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_unplugged', 'trait_unplugged_cybernetic_positives_3');
 INSERT OR IGNORE INTO granted_trait (owner_key, trait_key) VALUES ('origin_unplugged', 'trait_unplugged_cybernetic_negatives_3');
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Robot', 'concept_robots', 'Robots are relatively simple machines, capable of accepting verbal commands but possessing no true intelligence of their own.
+With the Artificial Workforce technology, Mechanical Pops are only capable of Worker Jobs.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Adaptive Frames', 'concept_adaptive_frames', 'This system dynamically reconfigures hardware to meet operational demands, optimizing performance for every designated task.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Robot Assembly Plant', 'concept_robot_assembly_plant', 'Roboticist Jobs: +100
+High-tech factories where skilled Roboticists assemble the latest robot models.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Powered Exoskeletons', 'concept_powered_exoskeletons', 'Army Damage: +5%
+Worker Job Efficiency: +5%
+Wearing a powered exoskeleton suit augments the user''s strength and speed. The military applications are obvious, but it will also increase labor efficiency.', 4);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Artificial Workforce', 'concept_robotic_workers', 'Unlocks Building: Robot Assembly Plants
+Unlocks Feature: Robot Workers
+These artificial work units are perfect for menial labor tasks. They are hard-working and capable of following simple vocal instructions, but should not be expected to climb stairs.', 5);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_mechanists', 'Machine Template System', 'concept_robomodding', 'Habitability: +5%
+Unlocks Feature: Robomodding
+Rewritable assembly templates allow for the creation of bespoke robot designs.', 6);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
-               VALUES ('origin_mechanists', 'Mechanist', 'Jobs Robotic Produces Robot Pops: 800, Mechanical Trait: Adaptive Frames
+               VALUES ('origin_mechanists', 'Mechanist', 'Robot Pops: 800
+Mechanical Trait: Adaptive Frames
 Homeworld: Robot Assembly Plant
-Additional Starting Technologies: Engineering Research Powered Exoskeletons, Engineering Research Artificial Workforce
-Guaranteed Research Options: Engineering Research Machine Template System', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_mechanist.dds', 58);
+Additional Starting Technologies: Powered Exoskeletons, Artificial Workforce
+Guaranteed Research Options: Machine Template System', NULL, 1, NULL, NULL, NULL, 0, 'gfx/interface/icons/origins/origins_mechanist.dds', 58);
 INSERT OR IGNORE INTO origin_modifier
                            (origin_key, modifier_key, modifier_value, sort_order)
                        VALUES ('origin_mechanists', 'planet_pop_assembly_mult', '0.15', 0);
@@ -35635,6 +36843,11 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_mechanists', 'archetype', 'forbid', 'MACHINE', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_syncretic_evolution', 'Serviles', 'concept_syncretic_proles', 'Happiness: +10%
+Job Efficiency for Workers & Menial Drones: +10%
+Cannot generate Leaders
+Cannot be employed in Elite or Specialist Jobs
+This species evolved alongside a second, more advanced civilization. Never particularly intelligent to begin with, selective breeding for physical prowess and docility has reduced them to servile proles.', 1);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35666,6 +36879,25 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_syncretic_evolution', 'civic', 'forbid', 'civic_tankbound_corporate', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_tree_of_life', 'Tree of Life', 'concept_tree_of_life', 'Pop Growth Speed: +15%
+Society Research from Jobs: +10%
+Housing: +1000
+Max Agriculture Districts: +4
+Upkeep: 4 Food
+The Great Tree has sheltered and supported the Hive for untold generations.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_tree_of_life', 'Tree of Life Sapling', 'concept_tree_of_life_sapling', 'Pop Growth Speed: +10%
+Society Research from Jobs: +10%
+Housing: +500
+Max Agriculture Districts: +2
+Upkeep: 2 Food
+An offshoot of the Great Tree, transplanted here by the Hive. It will take millennia for it to fully mature.', 2);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_tree_of_life', 'Transplant Tree of Life', 'concept_transplant_tree_of_life', 'Adds a Tree of Life Sapling Planetary Feature to this colony.
+A network of Trees must be established here for our Hive to flourish.', 3);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_tree_of_life', 'Tree of Life Sprout', 'concept_tree_of_life_holding', 'Monthly Loyalty Change: +1
+Habitability: +10%
+Food from Farmer: +1
+Overlord Arborist Jobs: +1
+The Overlord has existed with their Tree of Life for so long that they can no longer imagine life without it. Now, they want to share the same opportunity with their vassals.', 4);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35695,6 +36927,12 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_tree_of_life', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_fruitful', 'Seed Pods', 'concept_seed_pod', 'Spread to colonizable planets by Space Fauna that grazed at Starseed Gardens
+On Uninhabited Planets:
+On Inhabited Planets:', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_fruitful', 'Starseed Gardens', 'concept_sm_feeder', 'Produces: Food 5
+Lures Space Fauna to graze at the Starbase, collecting Seed Pods for dispersal
+A vacuum garden for our Starbase, full of plants genetically enhanced to attract spaceborne fauna.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35738,6 +36976,7 @@ INSERT OR IGNORE INTO origin_requirement
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_fruitful', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_galactic_doorstep', 'Gateway', 'concept_gateway', NULL, 1);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35755,6 +36994,13 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR IGNORE INTO origin_requirement
                        (origin_key, kind, operator, value, group_id)
                    VALUES ('origin_galactic_doorstep', 'gameplay', 'forbid', 'nomadic', 0);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lost_colony', 'Colonial Spirit', 'concept_colonial_spirit', 'Happiness: +10%
+Pop Growth (or Assembly) Speed: +10%
+Amenities: +15%
+Resources from Jobs: +15%
+Habitability: +10%
+Determined to forge a new life on the frontier, the forefathers of this colony had an astounding work ethic which become a time-honored tradition.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_lost_colony', 'Advanced AI Empire', 'concept_advanced_empire', NULL, 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -35853,6 +37099,14 @@ INSERT OR IGNORE INTO origin_modifier
                        VALUES ('origin_khan_successor', 'commander_initial_skill', '2.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
            VALUES ('commander_initial_skill', 'Commander Starting Skill Level', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_life_seeded_ai_only', 'Gaia World', 'concept_pc_gaia', 'Base Habitability: 100%
+Resources from Jobs: +10%
+Biological Pop Happiness: +10%
+Lithoid Pop Happiness: +10%
+Automatic Resettlement Destination Chance: +50%
+An ideal, temperate world with a nitrogen-oxygen atmosphere and a resilient ecosystem. Optimal conditions for all known higher forms of life at different latitudes.', 1);
+INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES ('origin', 'origin_life_seeded_ai_only', 'Gaia World Preference', 'concept_gaia_preference', 'Gaia World Habitability: +100%
+Climate preference is determined by eons of evolution, design, or skillful genetic manipulation.', 2);
 INSERT OR REPLACE INTO origin
                    (key, name, description, required_dlc, selectable, ascension_lock,
                     ascension_blocks, starting_colony, forces_home_system, icon, sort_order)
@@ -105070,23 +106324,28 @@ INSERT INTO tradition_swap
                     weight, tooltip, sort_order) VALUES ('ap_engineered_evolution#0', 'ap_engineered_evolution', 'ap_engineered_evolution_wilderness', 'Biomorphosis', 'Our consciousness evolved to overcome the trials of its environment. The environment has changed, and so shall we.', '{"leaf":"is_wilderness_empire","value":"yes"}', 1, '1.0', NULL, 0);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
-                required_dlc, tooltip, sort_order) VALUES ('ap_the_flesh_is_weak', 'The Flesh is Weak', 'The limits and constraints imposed on us by our feeble organic bodies are simply unacceptable. To reach our full potential, we must turn to cybernetic implants.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_endbringers"},{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"op":"or","args":[{"leaf":"has_country_flag","value":"is_decyberized"},{"leaf":"has_country_flag","value":"is_cyberized"}]}]}]}]},{"leaf":"is_gestalt","value":"no"},{"leaf":"is_individual_machine","value":"no"},{"leaf":"is_natural_design_empire","value":"no"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"owner_species","value":"scope"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"}]}', NULL, 'Gain Access to Tradition Tree: Cybernetics, Requires an available Tradition slot
+                required_dlc, tooltip, sort_order) VALUES ('ap_the_flesh_is_weak', 'The Flesh is Weak', 'The limits and constraints imposed on us by our feeble organic bodies are simply unacceptable. To reach our full potential, we must turn to cybernetic implants.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_endbringers"},{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"op":"or","args":[{"leaf":"has_country_flag","value":"is_decyberized"},{"leaf":"has_country_flag","value":"is_cyberized"}]}]}]}]},{"leaf":"is_gestalt","value":"no"},{"leaf":"is_individual_machine","value":"no"},{"leaf":"is_natural_design_empire","value":"no"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"owner_species","value":"scope"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"}]}', NULL, 'Gain Access to Tradition Tree: Cybernetics
+Requires an available Tradition slot
 Unlocks Agenda: The Flesh is Weak, which grants Cybernetic technologies as Research Options.', 1);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
-                required_dlc, tooltip, sort_order) VALUES ('ap_organo_machine_interfacing', 'Organo-Machine Interfacing', 'The limits and constraints imposed on us by our feeble organic bodies are simply unacceptable. To reach our full potential, we must turn to cybernetic implants.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_wilderness"},{"leaf":"has_origin","value":"origin_endbringers"}]}]},{"leaf":"is_hive_empire","value":"yes"},{"leaf":"is_natural_design_empire","value":"no"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"or","args":[{"op":"and","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"country_has_situation","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"}]}]}]}', NULL, 'Gain access to the Cybernetics tradition tree., Requires an available Tradition slot
+                required_dlc, tooltip, sort_order) VALUES ('ap_organo_machine_interfacing', 'Organo-Machine Interfacing', 'The limits and constraints imposed on us by our feeble organic bodies are simply unacceptable. To reach our full potential, we must turn to cybernetic implants.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_wilderness"},{"leaf":"has_origin","value":"origin_endbringers"}]}]},{"leaf":"is_hive_empire","value":"yes"},{"leaf":"is_natural_design_empire","value":"no"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"or","args":[{"op":"and","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"country_has_situation","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"}]}]}]}', NULL, 'Gain access to the Cybernetics tradition tree.
+Requires an available Tradition slot
 Unlocks Agenda: Organo-Machine Interfacing, which grants Cybernetic technologies as Research Options.', 2);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
-                required_dlc, tooltip, sort_order) VALUES ('ap_organo_machine_interfacing_assimilator', 'Organo-Machine Interfacing', 'The limits and constraints imposed on us by our creators are simply unacceptable. To reach our full potential, we must fuse organic and machine.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_endbringers"}]}]},{"leaf":"has_civic","value":"civic_machine_assimilator"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_age"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"or","args":[{"op":"and","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"country_has_situation","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"}]}]}]}', NULL, 'Gain access to the Cybernetics tradition tree., Requires an available Tradition slot
+                required_dlc, tooltip, sort_order) VALUES ('ap_organo_machine_interfacing_assimilator', 'Organo-Machine Interfacing', 'The limits and constraints imposed on us by our creators are simply unacceptable. To reach our full potential, we must fuse organic and machine.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_endbringers"}]}]},{"leaf":"has_civic","value":"civic_machine_assimilator"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_age"}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"or","args":[{"op":"and","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"has_psionic_ascension","value":"no"},{"op":"not","args":[{"leaf":"country_has_situation","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"}]}]}]}', NULL, 'Gain access to the Cybernetics tradition tree.
+Requires an available Tradition slot
 Unlocks Agenda: Organo-Machine Interfacing, which grants Cybernetic technologies as Research Options.', 3);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
-                required_dlc, tooltip, sort_order) VALUES ('ap_synthetic_evolution', 'Synthetic Evolution', 'It is time to abandon the flawed organic vessels that imprison our minds. By transferring our neural patterns into synthetic bodies, we will achieve a higher state of being.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"is_machine_empire","value":"yes"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_endbringers"},{"leaf":"has_tradition","value":"tr_cybernetics_adopt"}]}]},{"leaf":"is_gestalt","value":"no"},{"leaf":"is_mechanical_empire","value":"no"},{"leaf":"is_natural_design_empire","value":"no"},{"op":"not","args":[{"leaf":"has_valid_civic","value":"civic_augmentation_bazaars"}]},{"leaf":"is_individual_machine","value":"no"},{"leaf":"owner_species","value":"scope"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_galvanic_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"}]},{"leaf":"has_psionic_ascension","value":"no"},{"leaf":"num_tradition_categories","cmp":"<","value":"7"}]}', NULL, 'Gain Access to Tradition Tree: Synthetics, Requires an available Tradition slot
+                required_dlc, tooltip, sort_order) VALUES ('ap_synthetic_evolution', 'Synthetic Evolution', 'It is time to abandon the flawed organic vessels that imprison our minds. By transferring our neural patterns into synthetic bodies, we will achieve a higher state of being.', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"is_machine_empire","value":"yes"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_endbringers"},{"leaf":"has_tradition","value":"tr_cybernetics_adopt"}]}]},{"leaf":"is_gestalt","value":"no"},{"leaf":"is_mechanical_empire","value":"no"},{"leaf":"is_natural_design_empire","value":"no"},{"op":"not","args":[{"leaf":"has_valid_civic","value":"civic_augmentation_bazaars"}]},{"leaf":"is_individual_machine","value":"no"},{"leaf":"owner_species","value":"scope"},{"leaf":"is_chosen_empire","value":"no"},{"leaf":"is_galvanic_empire","value":"no"},{"leaf":"is_entropy_drinkers_empire","value":"no"}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"}]},{"leaf":"has_psionic_ascension","value":"no"},{"leaf":"num_tradition_categories","cmp":"<","value":"7"}]}', NULL, 'Gain Access to Tradition Tree: Synthetics
+Requires an available Tradition slot
 Unlocks Agenda: Synthetic Evolution, which grants Robotic technologies as Research Options.', 4);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
-                required_dlc, tooltip, sort_order) VALUES ('ap_mind_over_matter', 'Mind Over Matter', '', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_country_flag","value":"ratling_country"},{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_wilderness"},{"leaf":"has_origin","value":"origin_mindwardens"},{"leaf":"has_origin","value":"origin_endbringers"},{"leaf":"has_valid_civic","value":"civic_augmentation_bazaars"}]}]},{"op":"or","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"leaf":"is_mechanical_empire","value":"no"},{"op":"or","args":[{"leaf":"is_cyborg_empire","value":"no"},{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"op":"not","args":[{"leaf":"has_country_flag","value":"is_cyberized"}]}]}]},{"leaf":"is_individual_machine","value":"no"}]}]},{"leaf":"is_natural_design_empire","value":"no"},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_shroud_forged"},{"op":"not","args":[{"leaf":"has_country_flag","value":"finish_shroud_forged_control_flag"}]}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_shroud_forged"}]}]}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_age"}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"}]}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"and","args":[{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"is_synthetic_empire","value":"no"},{"leaf":"has_origin","value":"origin_shroud_forged"},{"leaf":"is_chosen_empire","value":"yes"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]}]},{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"is_synthetic_empire","value":"no"},{"leaf":"has_origin","value":"origin_shroud_forged"},{"leaf":"is_chosen_empire","value":"yes"}]}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"2"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"has_country_flag","value":"is_decyberized"}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_unplugged"}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_shroud_forged"},{"op":"or","args":[{"op":"and","args":[{"leaf":"any_situation","value":"scope"},{"leaf":"always","value":"no"}]},{"op":"and","args":[{"op":"not","args":[{"leaf":"any_situation","value":"scope"}]},{"op":"not","args":[{"leaf":"has_country_flag","value":"finish_shroud_forged_liberation_flag"}]}]}]}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_shroud_forged"}]}]}]}]}', NULL, 'Gain Access to Tradition Tree: Psionics, Requires an available Tradition slot
+                required_dlc, tooltip, sort_order) VALUES ('ap_mind_over_matter', 'Mind Over Matter', '', 1, '{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"has_country_flag","value":"ratling_country"},{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"},{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"},{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"},{"leaf":"has_ascension_perk","value":"ap_mind_over_matter"},{"leaf":"has_ascension_perk","value":"ap_synthetic_age"},{"leaf":"has_origin","value":"origin_shroudwalker_apprentice"},{"leaf":"has_origin","value":"origin_cybernetic_creed"},{"leaf":"has_origin","value":"origin_synthetic_fertility"},{"leaf":"has_origin","value":"origin_evolutionary_predators"},{"leaf":"has_origin","value":"origin_wilderness"},{"leaf":"has_origin","value":"origin_mindwardens"},{"leaf":"has_origin","value":"origin_endbringers"},{"leaf":"has_valid_civic","value":"civic_augmentation_bazaars"}]}]},{"op":"or","args":[{"leaf":"host_has_dlc","value":"Shadows of the Shroud"},{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"leaf":"is_mechanical_empire","value":"no"},{"op":"or","args":[{"leaf":"is_cyborg_empire","value":"no"},{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"op":"not","args":[{"leaf":"has_country_flag","value":"is_cyberized"}]}]}]},{"leaf":"is_individual_machine","value":"no"}]}]},{"leaf":"is_natural_design_empire","value":"no"},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_shroud_forged"},{"op":"not","args":[{"leaf":"has_country_flag","value":"finish_shroud_forged_control_flag"}]}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_shroud_forged"}]}]}]}', '{"op":"and","args":[{"op":"not","args":[{"leaf":"has_trait","value":"trait_mechanical"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_engineered_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_the_flesh_is_weak"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_evolution"}]},{"op":"not","args":[{"leaf":"has_ascension_perk","value":"ap_synthetic_age"}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing"},{"leaf":"has_ascension_perk","value":"ap_organo_machine_interfacing_assimilator"}]}]},{"leaf":"num_tradition_categories","cmp":"<","value":"7"},{"op":"and","args":[{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"is_synthetic_empire","value":"no"},{"leaf":"has_origin","value":"origin_shroud_forged"},{"leaf":"is_chosen_empire","value":"yes"}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"1"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]}]},{"op":"and","args":[{"op":"not","args":[{"op":"or","args":[{"leaf":"is_synthetic_empire","value":"no"},{"leaf":"has_origin","value":"origin_shroud_forged"},{"leaf":"is_chosen_empire","value":"yes"}]}]},{"op":"or","args":[{"leaf":"num_ascension_perks","cmp":">","value":"2"},{"leaf":"is_country_type","value":"awakened_fallen_empire"}]}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_unplugged"},{"leaf":"has_country_flag","value":"is_decyberized"}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_unplugged"}]}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"has_origin","value":"origin_shroud_forged"},{"op":"or","args":[{"op":"and","args":[{"leaf":"any_situation","value":"scope"},{"leaf":"always","value":"no"}]},{"op":"and","args":[{"op":"not","args":[{"leaf":"any_situation","value":"scope"}]},{"op":"not","args":[{"leaf":"has_country_flag","value":"finish_shroud_forged_liberation_flag"}]}]}]}]},{"op":"not","args":[{"leaf":"has_origin","value":"origin_shroud_forged"}]}]}]}]}', NULL, 'Gain Access to Tradition Tree: Psionics
+Requires an available Tradition slot
 Unlocks Agenda: Mind Over Matter, which grants Psionic technologies as Research Options.', 5);
 INSERT INTO tradition_swap
                    (id, owner_key, loc_key, name, description, trigger_json, inherit_effects,
@@ -105097,7 +106356,8 @@ INSERT INTO ascension_perk
 Unlocks Agenda: Synthetic Age, which grants Machine Modification technologies as Research Options.', 6);
 INSERT INTO tradition_swap
                    (id, owner_key, loc_key, name, description, trigger_json, inherit_effects,
-                    weight, tooltip, sort_order) VALUES ('ap_synthetic_age#0', 'ap_synthetic_age', NULL, 'Synthetic Age', NULL, '{"leaf":"host_has_dlc","value":"The Machine Age"}', 0, '1.0', 'Starts the Transformation situation which unlocks the Modularity, Virtuality, or Nanotech tradition trees., Requires an available Tradition slot
+                    weight, tooltip, sort_order) VALUES ('ap_synthetic_age#0', 'ap_synthetic_age', NULL, 'Synthetic Age', NULL, '{"leaf":"host_has_dlc","value":"The Machine Age"}', 0, '1.0', 'Starts the Transformation situation which unlocks the Modularity, Virtuality, or Nanotech tradition trees.
+Requires an available Tradition slot
 Unlocks Agenda: Synthetic Age, which grants Machine Modification technologies as Research Options.', 0);
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
@@ -105716,7 +106976,9 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT INTO ascension_perk
                (key, name, description, is_path, potential_json, possible_json,
                 required_dlc, tooltip, sort_order) VALUES ('ap_mastery_of_nature', 'Mastery of Nature', 'Although we mastered the nature of our homeworld long ago, the alien biomes we have since encountered present new challenges. They too shall be overcome.', 0, '{"op":"not","args":[{"op":"or","args":[{"leaf":"has_ascension_perk","value":"ap_mastery_of_nature"},{"leaf":"is_environmental_architects_empire","value":"yes"}]}]}', NULL, NULL, 'Chance for Blocker Clearing Research Options: ×4
-Unlocks Decision: Mastery of Nature, Max Districts: +2, Max Resource Districts from Planetary Features: +50%', 31);
+Unlocks Decision: Mastery of Nature
+Max Districts: +2
+Max Resource Districts from Planetary Features: +50%', 31);
 INSERT INTO tradition_modifier
                    (owner_key, modifier_key, modifier_value, potential_json, sort_order)
                    VALUES ('ap_mastery_of_nature', 'deposit_blockers_cost_mult', '-0.33', NULL, 0);
@@ -129060,7 +130322,8 @@ INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
 INSERT OR REPLACE INTO species_right (key, kind, kind_order, name, description,
                        is_slavery, is_purge, potential_json, allow_json, sort_order)
                        VALUES ('living_standard_academic_privilege', 'living_standard', 2, 'Academic Privilege', 'Academic Privilege prioritizes the educated Population, to the general benefit of the sciences
-Elites and Specialists have +15% Happiness, unless there is a Consumer Goods deficit., Job Efficiency for Researcher jobs: +10%', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 27);
+Elites and Specialists have +15% Happiness, unless there is a Consumer Goods deficit.
+Job Efficiency for Researcher jobs: +10%', 0, 0, '{"op":"and","args":[{"op":"and","args":[{"leaf":"is_gestalt","value":"no"},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_valid_civic","value":"civic_shared_burden"},{"leaf":"has_valid_civic","value":"civic_dystopian_society"},{"leaf":"is_worker_coop_empire","value":"yes"}]}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_trait","value":"trait_hive_mind"},{"op":"and","args":[{"leaf":"is_individual_machine","value":"no"},{"leaf":"has_trait","value":"trait_machine_unit"}]},{"leaf":"is_shackled_robot_species_rights","value":"yes"},{"leaf":"is_cruise_passenger","value":"yes"}]}]}]}', '{"op":"and","args":[{"leaf":"exists","value":"from"},{"leaf":"from","value":"scope"},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"leaf":"has_purge_type","value":"scope"},{"leaf":"has_purge_type","value":"scope"}]}]},{"op":"not","args":[{"op":"or","args":[{"leaf":"has_citizenship_type","value":"scope"},{"leaf":"has_citizenship_type","value":"scope"}]}]}]},{"op":"not","args":[{"leaf":"has_citizenship_type","value":"scope"}]},{"op":"or","args":[{"op":"and","args":[{"leaf":"from","value":"scope"},{"leaf":"has_trait","value":"trait_infernal"}]},{"op":"not","args":[{"leaf":"from","value":"scope"}]}]}]}', 27);
 INSERT OR REPLACE INTO species_right_modifier (right_key, modifier, value,
                            sort_order) VALUES ('living_standard_academic_privilege', 'pop_category_rulers_consumer_goods_upkeep_add', '1.0', 0);
 INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)

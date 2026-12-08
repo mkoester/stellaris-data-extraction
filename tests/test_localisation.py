@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from extractor.localisation import (_clean_loc, _dedup_adjacent, _fmt_scripted, join_texts,
+from extractor.localisation import (_clean_loc, _dedup_adjacent, _fmt_scripted, concept_overrides,
+                                    join_texts, ref_tooltip, shown_alone,
                                     load_localisation, scripted_loc_jobs, set_scripted_loc)
 
 
@@ -117,6 +118,84 @@ class TestCleanLoc(unittest.TestCase):
         loc = {'t': '    '}
         out = _clean_loc('Starting Technologies:\\n$t$Lasers\\n$t$Shields', loc, keep_newlines=True)
         self.assertEqual(out, 'Starting Technologies: Lasers, Shields')
+
+    def test_an_indented_line_under_no_header_is_its_own_rule(self):
+        # 4.6.1 origin_tooltip_mechanists_effects: "Robot Pops: 800" then an indented trait line
+        loc = {'t': '    '}
+        out = _clean_loc('- Robot Pops: 800\\n$t$- Mechanical Trait: Adaptive Frames', loc,
+                         keep_newlines=True)
+        self.assertEqual(out, 'Robot Pops: 800\nMechanical Trait: Adaptive Frames')
+
+    def test_a_line_without_colon_heads_its_indented_items(self):
+        # 4.6.1 identity_copy: modifiers indented under "Mechanical Pops"; a sentence heads none
+        loc = {'t': '    '}
+        self.assertEqual(_clean_loc('Mechanical Pops\\n$t$Happiness: -5%', loc, keep_newlines=True),
+                         'Mechanical Pops, Happiness: -5%')
+        self.assertEqual(_clean_loc('Gain the tree.\\n$t$Requires a slot', loc, keep_newlines=True),
+                         'Gain the tree.\nRequires a slot')
+
+    def test_an_icon_in_a_concepts_name_is_dropped(self):
+        loc = {'tech_powered_exoskeletons': 'Powered Exoskeletons'}
+        raw = ("Techs: ['concept_powered_exoskeletons', £engineering_research£ "
+               "$tech_powered_exoskeletons$] and ['concept_robots', "
+               "£mod_planet_jobs_robotic_produces_mult£ Robot] Pops")
+        self.assertEqual(_clean_loc(raw, loc), 'Techs: Powered Exoskeletons and Robot Pops')
+
+
+class TestRefs(unittest.TestCase):
+    loc = {'building_robot_assembly_plant': 'Robot Assembly Plant',
+           'trait_auto_mod_robotic': 'Adaptive Frames',
+           'concept_robot_assembly_plant': '$building_robot_assembly_plant$',
+           'concept_robot_assembly_plant_desc': '- Jobs: §G+100§!\\n\\n§LA factory.§!',
+           'trait_auto_mod_robotic_desc': 'Robots adapt.',
+           'job_executive': 'Executive', 'job_executive_plural': 'Executives',
+           'job_executive_effect_desc': 'Executives make §YTrade§!',
+           'job_foundry_plural': 'Metallurgists'}
+
+    def test_concepts_and_jobs_named_in_a_text_are_recorded(self):
+        refs: list[tuple[str, str]] = []
+        _clean_loc("Homeworld: ['concept_robot_assembly_plant', £building£ Robot Assembly Plant]"
+                   "\\nTrait: ['trait:trait_auto_mod_robotic']"
+                   "\\n£job_executive£ §Y$job_executive_plural$§! and [foundry.GetNamePlural]",
+                   self.loc, keep_newlines=True, refs=refs)
+        self.assertEqual(sorted(set(refs)), [('Adaptive Frames', 'trait:trait_auto_mod_robotic'),
+                                             ('Executive', 'job:executive'),
+                                             ('Executives', 'job:executive'),
+                                             ('Metallurgists', 'job:foundry'),
+                                             ('Robot Assembly Plant', 'concept_robot_assembly_plant')])
+
+    def test_a_jobs_name_ref_is_recorded(self):
+        # 4.6.1 civic_tooltip_hive_catalytic_processing_effects: [x.GetIcon] §Y$job_x_plural$§!
+        refs: list[tuple[str, str]] = []
+        _clean_loc('[alloy_drone.GetIcon] §Y$job_alloy_drone_plural$§! are replaced',
+                   {'job_alloy_drone_plural': 'Alloy Drones'}, refs=refs)
+        self.assertEqual(refs, [('Alloy Drones', 'job:alloy_drone')])
+
+    def test_a_name_seen_only_inside_a_longer_one_is_not_shown_alone(self):
+        labels = ['Executive', 'Executives', 'Robot', 'Robot Assembly Plant']
+        text = 'Robot Pops: 800\nHomeworld: Robot Assembly Plant\nExecutives are replaced'
+        self.assertFalse(shown_alone('Executive', labels, text))
+        self.assertTrue(shown_alone('Executives', labels, text))
+        self.assertTrue(shown_alone('Robot', labels, text))
+        self.assertFalse(shown_alone('Robot', labels, 'Homeworld: Robot Assembly Plant'))
+
+    def test_tooltip_of_a_concept_an_override_and_a_job(self):
+        overrides = {'concept_adaptive_frames': 'trait:trait_auto_mod_robotic'}
+        self.assertEqual(ref_tooltip('concept_robot_assembly_plant', self.loc, overrides),
+                         'Jobs: +100\nA factory.')
+        self.assertEqual(ref_tooltip('concept_adaptive_frames', self.loc, overrides),
+                         'Robots adapt.')
+        self.assertEqual(ref_tooltip('trait:trait_auto_mod_robotic', self.loc, overrides),
+                         'Robots adapt.')
+        self.assertEqual(ref_tooltip('job:executive', self.loc, overrides), 'Executives make Trade')
+        self.assertIsNone(ref_tooltip('concept_unknown', self.loc, overrides))
+
+    def test_concept_overrides_reads_tooltip_override(self):
+        self.assertEqual(concept_overrides({
+            'concept_a': {'icon': 'x.dds', 'tooltip_override': 'trait:trait_a'},
+            'concept_b': {'icon': 'y.dds'},
+            'concept_c': {'tooltip_override': '"building:building_c"'}}),
+            {'concept_a': 'trait:trait_a', 'concept_c': 'building:building_c'})
 
 
 class TestLoadLocalisation(unittest.TestCase):
