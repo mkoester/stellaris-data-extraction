@@ -122,6 +122,10 @@ The game's script format has quirks that produce silently wrong trees rather tha
 - **Typed colours lose their values** — `map = rgb { 151 14 18 }` parses as `{'map': 'rgb'}`, the
   block dropped without an error (the keys after it survive). `flags/colors.txt` is read by regex
   for that reason (`flag_colors()` in `empires.py`).
+- **`_to_list` turns a single block into its keys**, not `[block]`: `inline_script = { script = …
+  ENERGY_COST = … }` read with it gives `['script', 'ENERGY_COST']`. Read a block that may repeat
+  with `_as_blocks`; `_to_list` is for values (2026-12-08, `planet_routes.py` found nothing until
+  it switched).
 - **`if` values are `IfBlock`s** whose `.chain` keeps their own `else_if`/`else` — duplicate-key
   promotion loses that pairing once a block has several `if`s. **A pass that rebuilds a parsed tree must rebuild an `IfBlock` as one, `.chain` included**: a plain `{…}` copy drops the `else` silently (`zones.inline_param_triggers`: City slot 2's "upgraded capital" vanished, 2026-11-29).
 - **A trigger keeps a scope block opaque** (`triggers.py` `normalize_trigger`, `owner = { … }`
