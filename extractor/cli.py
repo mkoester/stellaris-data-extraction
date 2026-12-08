@@ -49,6 +49,7 @@ from .tech import (extract_fallen_empire_techs, extract_repeatable_techs, extrac
                    prerequisite_blocks)
 from .traditions import extract_edicts_agendas, extract_traditions
 from .textrefs import set_concepts
+from .planet_routes import extract_planet_routes
 from .traits import TRAIT_CATEGORIES, extract_trait_categories, extract_trait_modifiers, extract_traits, is_species_trait_file
 from .triggers import _scripted_trigger_index, _signals, dlc_trigger_map, extract_scripted_triggers
 from .zones import extract_zones
@@ -462,6 +463,8 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     planet_classes = _merge_dir(planet_class_dir, progress)
     if planet_classes:
         extract_planet_classes(planet_classes, loc, w, args.verbose)
+    # how the special worlds are reached: terraforming, decisions, megastructures
+    extract_planet_routes(install_dir, loc, scripted_vars, dlc_triggers, w)
 
     # --- shipsets and the ship kinds they build ---
     print(f"\n[shipsets] {install_dir / 'common' / 'graphical_culture'}", file=progress)

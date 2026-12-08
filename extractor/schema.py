@@ -476,6 +476,9 @@ CREATE TABLE origin_requirement (
 -- (wet/dry/cold; NULL for special/uninhabitable); `is_standard` = a default startable
 -- climate (initial = yes). Habitability itself is species-preference-based, not a
 -- per-class number, so it's not stored.
+DROP TABLE IF EXISTS planet_class_source;
+DROP TABLE IF EXISTS terraform_link;
+DROP TABLE IF EXISTS planet_class_modifier;
 DROP TABLE IF EXISTS planet_class;
 CREATE TABLE planet_class (
     key         TEXT PRIMARY KEY,   -- e.g. "pc_continental", "pc_gaia", "pc_barren"
@@ -485,7 +488,41 @@ CREATE TABLE planet_class (
     is_standard INTEGER NOT NULL DEFAULT 0,  -- initial = yes (default startable climate)
     ideal       INTEGER NOT NULL DEFAULT 0,  -- ideal = yes: full habitability (Gaia); empire dashboard
     artificial  INTEGER NOT NULL DEFAULT 0,  -- is_artificial_planet = yes (trigger `is_artificial`): arkship, habitats, rings
+    description TEXT,               -- `<key>_desc`, cleaned
     sort_order  INTEGER NOT NULL DEFAULT 0
+);
+-- A planet class's own `modifier` block: what a colony on it gets (Gaia: +10% job output).
+CREATE TABLE planet_class_modifier (
+    planet_class   TEXT NOT NULL,
+    modifier_key   TEXT NOT NULL,
+    modifier_value REAL NOT NULL,
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (planet_class, modifier_key),
+    FOREIGN KEY (planet_class) REFERENCES planet_class(key)
+);
+-- common/terraform: which class a planet can be terraformed into, and what it needs. `condition`
+-- is what the game shows as missing (a technology); `potential` hides the link unless met (an
+-- ascension perk: World Shaper for Gaia, Hive/Machine Worlds), normalised triggers both.
+CREATE TABLE terraform_link (
+    from_class     TEXT NOT NULL,
+    to_class       TEXT NOT NULL,
+    condition_json TEXT,
+    potential_json TEXT,
+    duration       INTEGER,           -- days
+    energy_cost    REAL,              -- base, before the terraforming cost modifiers
+    sort_order     INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (from_class, to_class)
+);
+-- The decisions and megastructures whose effects create a planet of a class or turn one into it
+-- (`create_planet`/`spawn_planet = { class = … }`, `change_pc`, also through a scripted effect: a Habitat Central
+-- Complex makes a habitat by `spawn_habitat_effect`). Origins starting on one: origin.starting_colony.
+CREATE TABLE planet_class_source (
+    planet_class TEXT NOT NULL,
+    kind         TEXT NOT NULL,       -- 'decision' | 'megastructure'
+    source_key   TEXT NOT NULL,
+    name         TEXT,                -- localised
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (planet_class, kind, source_key)
 );
 
 -- Pop jobs (reference / wiki): every job, its category (worker/specialist/ruler/drone
