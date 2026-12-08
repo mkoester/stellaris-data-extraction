@@ -28,8 +28,8 @@ from .government import _custom_empire_initializers, compute_ascension_restricti
 from .jobs import extract_job_swaps, extract_jobs
 from .leaders import extract_leader_traits
 from .megastructures import extract_megastructures
-from .localisation import (_LOC_ENTRY, _LOC_REF, concept_overrides, load_localisation,
-                           scripted_loc_jobs, set_scripted_loc)
+from .localisation import (_LOC_ENTRY, _LOC_REF, concept_objects, concept_overrides,
+                           load_localisation, scripted_loc_jobs, set_scripted_loc)
 from .mods import descriptor, overlay, unpack
 from .misc import (extract_dlc, extract_prescripted_names, host_checks, param_name_keys, random_name_keys,
                    set_name_keys, set_name_params, species_name_keys,
@@ -410,7 +410,9 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     print(f"\n[civics] {civics_dir}", file=progress)
     ascension = compute_ascension_restrictions(install_dir)
     # concepts the effect texts name, whose tooltip is a game object's (description_ref)
-    concepts = concept_overrides(_merge_dir(install_dir / 'common' / 'game_concepts', progress))
+    concept_defs = _merge_dir(install_dir / 'common' / 'game_concepts', progress)
+    concepts = concept_overrides(concept_defs)
+    concept_objs = concept_objects(concept_defs)
     dlc_triggers = dlc_trigger_map(trait_idx)
     civic_order = 0
     for fn, ctype in civic_files:
@@ -420,7 +422,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             civic_order = extract_civics(parse_file(f), ctype, loc, scripted_vars, w,
                                          civic_order, args.verbose, ascension,
-                                         dlc_triggers, concepts)
+                                         dlc_triggers, concepts, concept_objs)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -451,7 +453,7 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
         try:
             origin_order = extract_origins(parse_file(f), nonsel, loc, scripted_vars, w,
                                            origin_order, args.verbose, ascension, init_custom,
-                                           dlc_triggers, concepts)
+                                           dlc_triggers, concepts, concept_objs)
         except Exception as e:
             print(f"  WARNING: failed to parse {fn}: {e}", file=sys.stderr)
 
@@ -625,6 +627,10 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     extract_starbase_parts(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[ship designs] {install_dir / 'common' / 'ship_sizes'}, section_templates, component_templates", file=progress)
     extract_ship_designs(install_dir, loc, scripted_vars, w, progress)
+
+    # description_ref: a name whose object no table has (a job only named in a text, `priest`)
+    # gets none, so the planner shows its plain tooltip instead of an empty card.
+    w.execute("UPDATE description_ref SET object = NULL WHERE NOT (object LIKE 'jobs:%' OR substr(object, instr(object, ':') + 1) IN (SELECT key FROM job WHERE object LIKE 'job:%' UNION ALL SELECT key FROM building WHERE object LIKE 'building:%' UNION ALL SELECT key FROM technology WHERE object LIKE 'technology:%' UNION ALL SELECT key FROM trait WHERE object LIKE 'trait:%'))")
 
     w.close()
 

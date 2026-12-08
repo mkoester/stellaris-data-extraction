@@ -4,8 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from extractor.localisation import (_clean_loc, _dedup_adjacent, _fmt_scripted, concept_overrides,
-                                    join_texts, ref_tooltip, shown_alone,
+from extractor.localisation import (_clean_loc, _dedup_adjacent, _fmt_scripted, concept_objects,
+                                    concept_overrides, join_texts, ref_object, ref_tooltip,
+                                    shown_alone,
                                     load_localisation, scripted_loc_jobs, set_scripted_loc)
 
 
@@ -189,6 +190,49 @@ class TestRefs(unittest.TestCase):
                          'Robots adapt.')
         self.assertEqual(ref_tooltip('job:executive', self.loc, overrides), 'Executives make Trade')
         self.assertIsNone(ref_tooltip('concept_unknown', self.loc, overrides))
+
+    def test_job_icons_before_a_phrase_name_a_job_group(self):
+        # 4.6.1 civic_tooltip_catalytic_processing_effects
+        loc = {'job_foundry': 'Metallurgist', 'job_artisan': 'Artisan',
+               'job_foundry_plural': 'Metallurgists', 'job_artisan_plural': 'Artisans'}
+        refs: list[tuple[str, str]] = []
+        _clean_loc('[foundry.GetIcon] [artisan.GetIcon] §YIndustrial Jobs§! have upkeep', loc,
+                   refs=refs)
+        self.assertEqual(refs, [('Industrial Jobs', 'jobs:foundry,artisan')])
+        self.assertEqual(ref_tooltip('jobs:foundry,artisan', loc, {}), 'Metallurgists, Artisans')
+
+    def test_a_buildings_name_ref_is_recorded(self):
+        # 4.6.1 civic_tooltip_catalytic_processing_corporate_effects
+        loc = {'building_private_shipyards': 'Private Military Industries',
+               'building_private_shipyards_desc': 'Ships.'}
+        refs: list[tuple[str, str]] = []
+        _clean_loc('The £building£ §Y$building_private_shipyards$§! Corporate Building', loc,
+                   refs=refs)
+        self.assertEqual(refs, [('Private Military Industries',
+                                 'building:building_private_shipyards')])
+
+    def test_the_object_behind_a_ref(self):
+        objects = concept_objects({
+            'concept_robot_assembly_plant': {
+                'icon': '"gfx/interface/icons/buildings/building_robot_assembly_plant.dds"'},
+            'concept_powered_exoskeletons': {
+                'icon': 'gfx/interface/icons/technologies/tech_powered_exoskeletons.dds'},
+            'concept_roboticist': {'icon': 'gfx/interface/icons/jobs/job_roboticist.dds'},
+            'concept_adaptive_frames': {'icon': 'gfx/interface/icons/traits/x.dds',
+                                        'tooltip_override': 'trait:trait_auto_mod_robotic'},
+            'concept_x': {'tooltip_override': 'edict:edict_x'},
+            'concept_robots': {'icon': 'gfx/interface/icons/governments/robots.dds'}})
+        self.assertEqual(ref_object('concept_robot_assembly_plant', objects),
+                         'building:building_robot_assembly_plant')
+        self.assertEqual(ref_object('concept_powered_exoskeletons', objects),
+                         'technology:tech_powered_exoskeletons')
+        self.assertEqual(ref_object('concept_roboticist', objects), 'job:roboticist')
+        self.assertEqual(ref_object('concept_adaptive_frames', objects),
+                         'trait:trait_auto_mod_robotic')
+        self.assertEqual(ref_object('technology:tech_x', objects), 'technology:tech_x')
+        self.assertEqual(ref_object('jobs:foundry,artisan', objects), 'jobs:foundry,artisan')
+        self.assertIsNone(ref_object('concept_robots', objects))
+        self.assertIsNone(ref_object('concept_x', objects))
 
     def test_concept_overrides_reads_tooltip_override(self):
         self.assertEqual(concept_overrides({

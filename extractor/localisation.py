@@ -9,6 +9,14 @@ _LOC_FMT_CODE   = re.compile(r'§.')          # §X / §! colour codes
 _LOC_ICON       = re.compile(r'£(\w+?)(?:\|\w+)?£')  # £icon£ (or £icon|frame£)
 _LOC_JOB_ICON   = re.compile(r'£job_(\w+?)(?:\|\w+)?£')  # a job's icon: the job is named next to it
 _LOC_JOB_REF    = re.compile(r'\$job_(\w+?)(_plural)?(?:_with_icon)?\$')  # a job's name
+# A building's, technology's or trait's name: `£building£ §Y$building_private_shipyards$§!`
+_LOC_NAME_REF   = re.compile(r'\$((building|tech|trait)_\w+?)\$')
+_NAME_KIND      = {'building': 'building', 'tech': 'technology', 'trait': 'trait'}
+_NOT_A_NAME     = ('_desc', '_tooltip', '_effect', '_effects')  # loc keys that are texts, not names
+# Job icons in front of a highlighted phrase name the jobs it means:
+# `[foundry.GetIcon] [artisan.GetIcon] §YIndustrial Jobs§!` (Catalytic Processing)
+_LOC_JOB_GROUP  = re.compile(r'((?:\[\w+\.GetIcon\]\s*)+)§Y([^§]+)§!')
+_LOC_GET_ICON   = re.compile(r'\[(\w+)\.GetIcon\]')
 # Scripted-loc concept tag: ['concept_key'], ['type:key'] (e.g. ['technology:tech_x'],
 # ['building:building_x']), each optionally with ', inline display text'.
 _LOC_CONCEPT    = re.compile(r"\['([\w:]+)'(?:,\s*([^\]]*))?\]")
@@ -220,8 +228,14 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
         s = _LOC_CONCEPT.sub(lambda m: _concept_sub(m, loc, refs), s)  # ['concept'] / ['type:key']
         if refs is not None:   # $job_foundry_plural$, $job_foundry_plural_with_icon$ name a job
             for m in _LOC_JOB_REF.finditer(s):
+                if m.group(1).endswith(_NOT_A_NAME):   # $job_artificer_effect_desc$
+                    continue
                 if name := loc.get(f'job_{m.group(1)}{m.group(2) or ""}'):
                     refs.append((_clean_loc(name, loc), f'job:{m.group(1)}'))
+            for m in _LOC_NAME_REF.finditer(s):
+                name = loc.get(m.group(1))
+                if name and not m.group(1).endswith(_NOT_A_NAME + ('_plural',)):
+                    refs.append((_clean_loc(name, loc), f'{_NAME_KIND[m.group(2)]}:{m.group(1)}'))
         s = _LOC_INLINE_REF.sub(lambda m: loc.get(m.group(1), m.group(0)), s)  # $KEY$
         s = _LOC_SCRIPTED.sub(  # [GetResearcherPluralWithIcon] → $job_researcher_plural…$
             lambda m: f'${_SCRIPTED_LOC[m.group(1)]}$' if m.group(1) in _SCRIPTED_LOC
@@ -236,6 +250,11 @@ def _clean_loc(s: str, loc: dict[str, str], keep_newlines: bool = False,
     # [pop_cat_worker.GetNamePlural] → "Workers" (4.6's WORKERS_NO_ICON), before the generic
     # [command] strip would drop them. Other scopes fall through and are stripped.
     if refs is not None:
+        for m in _LOC_JOB_GROUP.finditer(s):
+            jobs = [j for j in _LOC_GET_ICON.findall(m.group(1)) if f'job_{j}' in loc]
+            if jobs:
+                refs.append((_clean_loc(m.group(2), loc),
+                             f'job:{jobs[0]}' if len(jobs) == 1 else f'jobs:{",".join(jobs)}'))
         for m in _LOC_SCOPE_NAME.finditer(s):   # [foundry.GetNamePlural] names a job
             name = loc.get(f'job_{m.group(1)}{"_plural" if m.group(2) else ""}')
             if name:
@@ -295,6 +314,38 @@ def concept_overrides(concepts: dict) -> dict[str, str]:
             if isinstance(d, dict) and isinstance(d.get('tooltip_override'), str)}
 
 
+_ICON_KIND = {'buildings': 'building', 'technologies': 'technology', 'traits': 'trait',
+              'jobs': 'job'}
+
+
+def concept_objects(concepts: dict) -> dict[str, str]:
+    """common/game_concepts (parsed, merged) → {concept: the game object it stands for}: its
+    `tooltip_override` (`trait:trait_auto_mod_robotic`), else the object its icon pictures
+    (`gfx/interface/icons/buildings/building_robot_assembly_plant.dds` → building, `…/jobs/
+    job_roboticist.dds` → job:roboticist). Concepts picturing anything else are left out. Pure."""
+    out: dict[str, str] = {}
+    for key, d in sorted(concepts.items()):
+        if not isinstance(d, dict):
+            continue
+        override = d.get('tooltip_override')
+        icon = re.match(r'gfx/interface/icons/(\w+)/(\w+)\.dds$', str(d.get('icon', '')).strip('"'))
+        if isinstance(override, str):
+            out[key] = override.strip('"')
+        elif icon and icon.group(1) in _ICON_KIND:
+            kind, name = _ICON_KIND[icon.group(1)], icon.group(2)
+            out[key] = f'job:{name.removeprefix("job_")}' if kind == 'job' else f'{kind}:{name}'
+    return out
+
+
+def ref_object(token: str, objects: dict[str, str]) -> str | None:
+    """The game object a `refs` token stands for, as "<kind>:<key>" (job, jobs, building,
+    technology, trait): the token itself, or the concept's from `concept_objects`. None for
+    anything else (an edict, an authority, a concept that pictures no object). Pure."""
+    token = objects.get(token, token)
+    kind = token.partition(':')[0]
+    return token if kind in ('job', 'jobs', 'building', 'technology', 'trait') else None
+
+
 def shown_alone(label: str, labels: list[str], text: str | None) -> bool:
     """Whether `text` shows `label` other than as part of a longer one of `labels`
     ("Executive" only inside "Executives": no). Pure."""
@@ -311,6 +362,9 @@ def ref_tooltip(token: str, loc: dict[str, str], overrides: dict[str, str],
     common/game_concepts gives it a `tooltip_override` (`trait:trait_auto_mod_robotic`), whose
     object's `<key>_desc` the game shows instead — as for a typed tag (`technology:tech_x`).
     None when there is no such text. Pure."""
+    if token.startswith('jobs:'):   # a group: its jobs' names
+        names = [loc.get(f'job_{j}_plural') or loc.get(f'job_{j}') for j in token[5:].split(',')]
+        return ', '.join(_clean_loc(n, loc) for n in names if n) or None
     if token.startswith('job:'):
         job = token[4:]
         raw = loc.get(f'job_{job}_effect_desc') or loc.get(f'job_{job}_desc')

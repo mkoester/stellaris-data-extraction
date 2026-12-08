@@ -91,6 +91,8 @@ CREATE TABLE trait (
     description  TEXT,                  -- cleaned flavour text from trait_<key>_desc loc
     effect       TEXT,                  -- non-numeric behavioural lines from custom_tooltip (e.g. Rooted's "Pops will not Automatically Resettle"); numeric lines dropped (those are modifier chips)
     source_file  TEXT,
+    name         TEXT,                  -- localised, e.g. "Adaptive Frames" (trait_auto_mod_robotic)
+    auto_mod     INTEGER NOT NULL DEFAULT 0, -- 1 = `auto_mod = yes`: turns into the trait of its category the pop's job prefers (job_auto_trait)
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 
@@ -315,6 +317,9 @@ CREATE TABLE description_ref (
     source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
     label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
     ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
+    object     TEXT,              -- the game object behind it: "job:<job>", "jobs:<job>,<job>" (a
+                                  -- group, "Industrial Jobs"), "building:<key>", "technology:<key>",
+                                  -- "trait:<key>"; NULL for a concept that is none of these
     tooltip    TEXT,              -- cleaned, one rule per line
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (source, source_key, label)
@@ -485,6 +490,7 @@ CREATE TABLE planet_class (
 
 -- Pop jobs (reference / wiki): every job, its category (worker/specialist/ruler/drone
 -- …), flavour description, and its base produced/upkeep resources in job_resource.
+DROP TABLE IF EXISTS job_auto_trait;
 DROP TABLE IF EXISTS job_modifier;
 DROP TABLE IF EXISTS job_resource;
 DROP TABLE IF EXISTS job;
@@ -515,6 +521,16 @@ CREATE TABLE job_modifier (
     value      REAL NOT NULL,
     sort_order INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (job_key, modifier),
+    FOREIGN KEY (job_key) REFERENCES job(key)
+);
+-- A job's `auto_trait_prio` (mostly from inline_scripts/jobs/automodding_priority_*): the traits,
+-- in order, an auto-modding trait (trait.auto_mod) turns into on a pop working the job — the
+-- first one of the auto-mod trait's own category (common/traits/000_documentation_autmodding_…).
+CREATE TABLE job_auto_trait (
+    job_key    TEXT NOT NULL,
+    trait_key  TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (job_key, trait_key),
     FOREIGN KEY (job_key) REFERENCES job(key)
 );
 

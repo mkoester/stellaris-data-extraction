@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import re
 from .clausewitz import IfBlock, parse_file
-from .localisation import _clean_loc, join_texts, ref_tooltip, shown_alone
+from .localisation import _clean_loc, join_texts, ref_object, ref_tooltip, shown_alone
 from .modifiers import _write_modifier_label
 from .triggers import _scripted_trigger_index, _trigger_values, dlc_trigger_map, normalize_trigger
 from .values import _as_blocks, _resolve_modifier_float, _to_list
@@ -317,7 +317,8 @@ def _write_granted_traits(w: Writer, owner_key: str, cdef: dict) -> None:
 
 def _write_description_refs(w: Writer, source: str, key: str, description: str | None,
                             refs: list[tuple[str, str]], loc: dict[str, str],
-                            concepts: dict[str, str], variables: dict[str, float]) -> None:
+                            concepts: dict[str, str], variables: dict[str, float],
+                            objects: dict[str, str]) -> None:
     """description_ref rows: each name `refs` recorded that the description shows, once, in
     order of appearance, with its tooltip. A name seen only inside a longer one is left out
     ("Executive" in "Executives")."""
@@ -326,8 +327,9 @@ def _write_description_refs(w: Writer, source: str, key: str, description: str |
         if not label or label in seen or not shown_alone(label, [l for l, _ in refs], description):
             continue
         seen.add(label)
-        w.execute("INSERT INTO description_ref (source, source_key, label, ref, tooltip, sort_order) VALUES (?, ?, ?, ?, ?, ?)",
-                  (source, key, label, ref, ref_tooltip(ref, loc, concepts, variables), len(seen)))
+        w.execute("INSERT INTO description_ref (source, source_key, label, ref, object, tooltip, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                  (source, key, label, ref, ref_object(ref, objects),
+                   ref_tooltip(ref, loc, concepts, variables), len(seen)))
 
 
 def _civic_requirements(cdef: dict) -> list[tuple[str, str, str, int]]:
@@ -388,7 +390,8 @@ def extract_civics(data: dict, civic_type: str, loc: dict[str, str],
                    scripted_vars: dict[str, float], w: Writer, order_start: int,
                    verbose: bool, ascension: dict[str, dict],
                    dlc_triggers: dict[str, str] | None = None,
-                   concepts: dict[str, str] | None = None) -> int:
+                   concepts: dict[str, str] | None = None,
+                   objects: dict[str, str] | None = None) -> int:
     """Extract one civics file; all its civics share `civic_type`. Returns the next
     sort_order so successive files keep a stable global order."""
     variables: dict[str, float] = dict(scripted_vars)
@@ -423,7 +426,8 @@ def extract_civics(data: dict, civic_type: str, loc: dict[str, str],
         refs: list[tuple[str, str]] = []
         description = (_clean_loc(raw_desc, loc, keep_newlines=True, variables=variables,
                                   refs=refs) if raw_desc else None)
-        _write_description_refs(w, 'civic', key, description, refs, loc, concepts or {}, variables)
+        _write_description_refs(w, 'civic', key, description, refs, loc, concepts or {}, variables,
+                                objects or {})
         icon = cdef.get('icon')
         icon = icon.strip('"') if isinstance(icon, str) else None
         # `modification = no` → the civic can't be added/removed via a government
@@ -861,7 +865,8 @@ def extract_origins(data: dict, force_nonselectable: bool, loc: dict[str, str],
                     verbose: bool, ascension: dict[str, dict],
                     init_custom: set[str],
                     dlc_triggers: dict[str, str] | None = None,
-                    concepts: dict[str, str] | None = None) -> int:
+                    concepts: dict[str, str] | None = None,
+                   objects: dict[str, str] | None = None) -> int:
     """Extract one origins file. `force_nonselectable` marks every origin in it
     non-selectable (the non-playable file). Returns the next sort_order."""
     variables: dict[str, float] = dict(scripted_vars)
@@ -898,7 +903,8 @@ def extract_origins(data: dict, force_nonselectable: bool, loc: dict[str, str],
         refs: list[tuple[str, str]] = []
         description = (_clean_loc(raw_desc, loc, keep_newlines=True, variables=variables,
                                   refs=refs) if raw_desc else None)
-        _write_description_refs(w, 'origin', key, description, refs, loc, concepts or {}, variables)
+        _write_description_refs(w, 'origin', key, description, refs, loc, concepts or {}, variables,
+                                objects or {})
         icon = odef.get('icon')
         icon = icon.strip('"') if isinstance(icon, str) else None
 

@@ -108,6 +108,28 @@ def _job_resource_blocks(jdef: dict, load_script) -> dict[str, list]:
     return out
 
 
+def auto_trait_prio(jdef: dict, load_script) -> list[str]:
+    """A job's `auto_trait_prio` traits in order: its own, then those of the inline scripts it
+    calls (jobs/automodding_priority_trade), followed like the resource scripts. Pure given
+    `load_script`."""
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def follow(node: dict) -> None:
+        for t in _names(node.get('auto_trait_prio')):
+            for tk in (t if isinstance(t, list) else [t]):
+                if isinstance(tk, str) and tk not in out:
+                    out.append(tk)
+        for sn in _names(node.get('inline_script')):
+            sn = sn.get('script') if isinstance(sn, dict) else sn
+            if isinstance(sn, str) and sn not in seen:
+                seen.add(sn)
+                follow(load_script(sn))
+
+    follow(jdef)
+    return out
+
+
 def _names(v) -> list:
     """A key that may hold one value or, repeated, a list of them."""
     return v if isinstance(v, list) else [v]
@@ -209,6 +231,9 @@ def extract_jobs(install_dir: Path, loc: dict[str, str],
                                (job_key, kind, resource, amount, sort_order)
                            VALUES (?, ?, ?, ?, ?)""",
                         (key, kind, rk, rv, r_order))
+            for t_order, tk in enumerate(auto_trait_prio(jdef, load_script)):
+                w.execute("INSERT OR IGNORE INTO job_auto_trait (job_key, trait_key, sort_order) VALUES (?, ?, ?)",
+                          (key, tk, t_order))
             # Non-resource effects (Amenities, Crime, Stability, …): base-empire state.
             mod_blocks = _collect_modifier_blocks(jdef, load_script)
             for m_order, (mk, mv) in enumerate(_eval_job_modifiers(mod_blocks, set(), idx, variables)):
