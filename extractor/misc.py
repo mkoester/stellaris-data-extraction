@@ -4,6 +4,7 @@ import json
 import re
 from .dlc_dates import DLC_RELEASE_DATES
 from .localisation import _clean_loc
+from .modifiers import _block_modifier_values, _write_modifier_label
 from .values import _to_list
 from .writer import Writer
 
@@ -132,12 +133,22 @@ def extract_planet_classes(data: dict, loc: dict[str, str], w: Writer, verbose: 
         artificial = 1 if str(pdef.get('is_artificial_planet')).strip() == 'yes' else 0
         raw_name = loc.get(key)
         name = _clean_loc(raw_name, loc) if raw_name else None
+        raw_desc = loc.get(f'{key}_desc')
+        desc = _clean_loc(raw_desc, loc, keep_newlines=True) if raw_desc else None
         w.execute(
             """INSERT OR REPLACE INTO planet_class
-                   (key, name, climate, colonizable, is_standard, ideal, artificial, sort_order)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (key, name, climate, colonizable, is_standard, ideal, artificial, order),
+                   (key, name, climate, colonizable, is_standard, ideal, artificial, description,
+                    sort_order)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (key, name, climate, colonizable, is_standard, ideal, artificial, desc, order),
         )
+        # what a colony on it gets: Gaia's +10% job output, an Ecumenopolis' …
+        modifier = pdef.get('modifier')
+        for m_order, (mk, mv) in enumerate(
+                _block_modifier_values(modifier, {}) if isinstance(modifier, dict) else []):
+            w.execute("INSERT OR IGNORE INTO planet_class_modifier (planet_class, modifier_key, modifier_value, sort_order) VALUES (?, ?, ?, ?)",
+                      (key, mk, mv, m_order))
+            _write_modifier_label(w, loc, mk)
         if verbose:
             print(f"  planet_class {key} | {name} | climate={climate} colonizable={colonizable}")
         order += 1
