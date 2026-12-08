@@ -10,6 +10,7 @@ from .modifiers import _block_modifier_values, _write_modifier_label
 from .triggers import _scripted_trigger_index, dlc_trigger_map, normalize_trigger
 from .values import _as_blocks, _to_list
 from .writer import Writer
+from .textrefs import write_description_refs
 
 
 # common/defines keys the planner's cost calculator and slot limits need.
@@ -206,9 +207,11 @@ class _Ctx:
     def __init__(self, loc, dlc_triggers, w: Writer):
         self.loc, self.dlc, self.w = loc, dlc_triggers, w
 
-    def text(self, key: str | None, newlines: bool = False, variables=None) -> str | None:
+    def text(self, key: str | None, newlines: bool = False, variables=None,
+             refs: list[tuple[str, str]] | None = None) -> str | None:
         raw = self.loc.get(key) if key else None
-        return _clean_loc(raw, self.loc, keep_newlines=newlines, variables=variables) if raw else None
+        return (_clean_loc(raw, self.loc, keep_newlines=newlines, variables=variables, refs=refs)
+                if raw else None)
 
     def trig(self, block, variables, structured=None) -> dict | None:
         return normalize_trigger(block, self.dlc, variables, structured)
@@ -499,13 +502,16 @@ def extract_edicts_agendas(install_dir: Path, loc: dict[str, str], scripted_vars
             length = int(float(evars.get(length, length))) if length is not None else None
         except ValueError:
             length = None
+        refs: list[tuple[str, str]] = []
+        desc = (ctx.text(f'edict_{key}_desc', True, evars, refs)
+                or ctx.text(key + '_desc', True, evars, refs))
+        write_description_refs(w, 'edict', key, [desc], refs, loc, evars)
         w.execute(
             """INSERT INTO edict (key, name, description, category, length, cost_json,
                potential_json, allow_json, unlocked_by_json, prerequisites_json, tooltip, sort_order)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (key, ctx.text(f'edict_{key}') or ctx.text(key),
-             ctx.text(f'edict_{key}_desc', True, evars) or ctx.text(key + '_desc', True, evars),
-             res.get('category'), length,
+             desc, res.get('category'), length,
              json.dumps(costs, sort_keys=True) if costs else None,
              dumps(ctx.trig(data.get('potential'), evars)), dumps(ctx.trig(data.get('allow'), evars)),
              unlocked_by(data),
@@ -557,12 +563,15 @@ def extract_edicts_agendas(install_dir: Path, loc: dict[str, str], scripted_vars
         effect_keys = [x for b in _as_blocks(data.get('effect'))
                        for x in _to_list(b.get('custom_tooltip')) if isinstance(x, str)]
         effect = '\n'.join(t for t in (ctx.text(k, True, avars) for k in effect_keys) if t) or None
+        refs = []
+        desc = ctx.text(f'council_agenda_{key}_desc', True, avars, refs)
+        write_description_refs(w, 'agenda', key, [desc], refs, loc, avars)
         w.execute(
             """INSERT INTO council_agenda (key, name, description, cost, finish_days, cooldown_days,
                potential_json, allow_json, unlocked_by_json, effect_tooltip, sort_order)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (key, ctx.text(f'council_agenda_{key}_name'),
-             ctx.text(f'council_agenda_{key}_desc', True, avars), cost, days, cooldown,
+             desc, cost, days, cooldown,
              dumps(ctx.trig(data.get('potential'), avars)), dumps(ctx.trig(data.get('allow'), avars)),
              unlocked_by(data), effect, order))
         ctx.modifiers(key, {'modifier': data.get('modifier')}, avars)

@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows
 - `description_ref`: the names a civic's or origin's effect text shows (concepts, traits,
   buildings, technologies, jobs), each with the game's tooltip for it and the game object it
   stands for (`object`; "Industrial Jobs" names Metallurgists and Artisans).
+  Council seats' effects and descriptions, edicts', agendas' and buildings' descriptions too.
 - `job_auto_trait`: each job's preferred traits for auto-modding, and `trait.auto_mod`: which
   traits auto-mod (Adaptive Frames turns into Power Drills on a miner, …).
 - `trait.name`: the trait's name in the game ("Adaptive Frames", not `trait_auto_mod_robotic`).

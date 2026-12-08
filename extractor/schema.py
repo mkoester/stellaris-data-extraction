@@ -307,13 +307,13 @@ CREATE TABLE civic (
     FOREIGN KEY (required_dlc) REFERENCES dlc(name)
 );
 
--- What a civic's or origin's effect text names, with the game's tooltip for it: each
--- concept tag (`['concept_robot_assembly_plant', …]`, `['trait:…']`) and job (£job_x£ icon,
--- [x.GetName]) whose name the cleaned `description` contains. The tooltip is the concept's
--- `_desc`, or the object's its `tooltip_override` names (common/game_concepts), or the job's
--- effect text.
+-- What an effect text names (a civic's, origin's, council seat's, edict's, agenda's or
+-- building's), with the game's tooltip for it: each concept tag (`['concept_robot_assembly_plant',
+-- …]`, `['trait:…']`) and job (£job_x£ icon, [x.GetName]) whose name the cleaned text contains (a
+-- council seat: `effect` and `description`). The tooltip is the concept's `_desc`, or the
+-- object's its `tooltip_override` names (common/game_concepts), or the job's effect text.
 CREATE TABLE description_ref (
-    source     TEXT NOT NULL,     -- 'civic' | 'origin'
+    source     TEXT NOT NULL,     -- 'civic' | 'origin' | 'council_position' | 'edict' | 'agenda' | 'building'
     source_key TEXT NOT NULL,     -- e.g. "origin_mechanists"
     label      TEXT NOT NULL,     -- the name as the description shows it, e.g. "Robot Assembly Plant"
     ref        TEXT NOT NULL,     -- what it names: a concept key, "trait:trait_x", "job:roboticist"
