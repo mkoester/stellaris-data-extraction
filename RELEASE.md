@@ -18,7 +18,8 @@ Two things depend on a release here: the planner's deployment builds its DB from
    but no table — v0.1.10's localisation fix — passes with a stale dump. So also regenerate into
    `$TMPDIR` and `cmp` it with `sql/stellaris.sql` (identical for v0.1.10, 2026-11-01; with the public build installed through a beta branch, only `meta`'s `steam_branch` line may differ, v0.1.30 on `stellaris_test`, 2026-12-01). In `CHANGELOG.md`, turn `Unreleased` into `## [X.Y.Z] - <date>` (own commit),
    first writing what is missing from `git log vX.Y.Z-1..develop` (0.1.20 had no `Unreleased`).
-2. `git checkout main && git merge --no-ff develop -m "Release vX.Y.Z (merge develop)"`, then
+2. `git checkout main && git merge --ff-only origin/main` (a release made on another machine
+   leaves the local `main` behind: v0.1.32, found 2026-12-09), then `git merge --no-ff develop -m "Release vX.Y.Z (merge develop)"`, then
    `git tag vX.Y.Z`.
 3. `git checkout develop`, bump the patch of `__version__`, commit `chore: version bump (vX.Y.Z+1)`.
 4. Publish (by hand): `git push origin main develop --tags`.
