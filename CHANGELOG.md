@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+### Changed
+
+- `sql/stellaris.sql` is extracted from the public Stellaris 4.6.2 (Corona Borealis v4.6.2,
+  9281): the Magma Conduit district and the volcanic exotic-gas zone, the tenet Expanding the
+  Dialectic and its unlocks, the surplus policy, the Sovereign and Khan civics without a civic
+  point, the authorities' egalitarian bans that the tenet opens. One loss:
+  `diplomatic_action.description` of `action_form_research_agreement` is NULL, because 4.6.2's
+  text names a scope (the nomad dig-site sentence) and scoped texts are not extracted.
+
 ## [0.1.33] - 2026-12-09
 
 ### Added
