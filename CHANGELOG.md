@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.33] - 2026-12-09
+
 ### Added
 
 - Shroud: what an active accord does (the game's tooltip text), its Zro cost and its cooldowns
