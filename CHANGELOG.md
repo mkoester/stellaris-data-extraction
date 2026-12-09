@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
+### Fixed
+
+- `diplomatic_action.description` of `action_form_research_agreement` is back (NULL in 0.2.0). A
+  scripted text that shows nothing unless one of its cases matches (`default = EMPTY_STRING`,
+  4.6.2's `[Actor.GetNomadResearchAgreementExcavationText]`) now reads as it does for every
+  empire it does not match, instead of making the whole text unreadable as scoped.
+
 ## [0.2.0] - 2026-12-09
 
 ### Changed

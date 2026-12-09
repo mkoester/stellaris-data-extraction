@@ -63,6 +63,36 @@ def scripted_loc_jobs(defined_texts: list[dict]) -> dict[str, str]:
     return out
 
 
+def empty_default_texts(defined_texts: list[dict]) -> set[str]:
+    """Scripted-loc commands that show nothing unless one of their cases matches
+    (`default = EMPTY_STRING`, every `text` with a `trigger`): 4.6.2's
+    GetNomadResearchAgreementExcavationText, empty for every empire but a nomad. Pure."""
+    out: set[str] = set()
+    for d in defined_texts:
+        name = d.get('name')
+        raw = d.get('text')
+        texts = [t for t in (raw if isinstance(raw, list) else [raw]) if isinstance(t, dict)]
+        if (isinstance(name, str) and texts and d.get('default') == 'EMPTY_STRING'
+                and all('trigger' in t for t in texts)):
+            out.add(name)
+    return out
+
+
+def drop_empty_calls(loc: dict[str, str], names: set[str]) -> int:
+    """Removes every call of those commands (`[Actor.GetX]`, `[GetX]`) from the texts, in place:
+    the text an empire none of their cases match reads. Returns how many texts changed."""
+    if not names:
+        return 0
+    call = re.compile(r'\[(?:\w+\.)?(?:' + '|'.join(map(re.escape, sorted(names))) + r')\]')
+    n = 0
+    for k, v in loc.items():
+        nv = call.sub('', v)
+        if nv != v:
+            loc[k] = nv
+            n += 1
+    return n
+
+
 def set_scripted_loc(mapping: dict[str, str]) -> None:
     _SCRIPTED_LOC.clear()
     _SCRIPTED_LOC.update(mapping)
