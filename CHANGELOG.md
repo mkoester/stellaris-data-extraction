@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Shroud: what an active accord does (the game's tooltip text), its Zro cost and its cooldowns
+  (`patron_accord.description`, `cost_json`, `cooldown`, `first_cooldown`); per calling tier the
+  patron objective it counts, how many, and the game's text for it (`calling_tier.counter`,
+  `counter_max`, `requirement`: "Establish a Research Agreement.").
+  Deeds too: the objective each counts and its text (`deed.counter`, `requirement`, "Claim a
+  System.").
+
 ## [0.1.32] - 2026-12-08
 
 ### Added
