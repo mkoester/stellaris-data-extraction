@@ -780,6 +780,12 @@ description; `patron_accord` (+ `patron_accord_modifier` from each passive accor
 `triggered_modifier`); which callings and deeds each draws from (`patron_calling_of`,
 `patron_deed_of`). `calling_tier`: one row per `tier` block, numbered from `first_tier`, with the
 attunement reward (`@calling_attunement_tierN` = 100/200/300) and `<calling>_tier<N>_trigger_desc`
-where the calling has a trigger. `deed.attunement` is towards its patron; the game shows the
+where the calling has a trigger; since 2026-12-09 the tier's `counter` (`po_establish_colony`), its
+`max` (`counter_max`) and the counter's own text as the game's tooltip shows it (`requirement`:
+`po_x` for one, `po_x_plural` with the target for more, "Build Armies: (10)"). An active accord
+has its effect's `custom_tooltip` texts (`description`; the `_gestalt` variant only alone, nothing
+under `hidden_effect`), its `activation_cost` (`cost_json`, `{"sr_zro": 150}`), `cooldown` and
+`first_cooldown` in days. A deed has its `counter` and the counter's text (`requirement`, "Claim a
+System.") the same way. `deed.attunement` is towards its patron; the game shows the
 opposite patron's deeds as negative ("Exploiting −20" for the Composer of Strands).
 
