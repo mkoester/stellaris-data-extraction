@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
   `counter_max`, `requirement`: "Establish a Research Agreement.").
   Deeds too: the objective each counts and its text (`deed.counter`, `requirement`, "Claim a
   System.").
+- `modifier_label.percent`: whether the game shows a modifier as a % (common/scripted_modifiers'
+  `percentage`, 1 or 0; NULL for the engine's own modifiers, which declare nothing).
 
 ## [0.1.32] - 2026-12-08
 
