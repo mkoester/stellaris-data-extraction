@@ -7,7 +7,8 @@ from pathlib import Path
 from extractor.localisation import (_clean_loc, _dedup_adjacent, _fmt_scripted, concept_objects,
                                     concept_overrides, join_texts, ref_object, ref_tooltip,
                                     shown_alone,
-                                    load_localisation, scripted_loc_jobs, set_scripted_loc)
+                                    load_localisation, scripted_loc_jobs, set_scripted_loc,
+                                    drop_empty_calls, empty_default_texts)
 
 
 class TestFmtScripted(unittest.TestCase):
@@ -361,3 +362,29 @@ class TestConceptTags(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestEmptyDefaultTexts(unittest.TestCase):
+    # 4.6.2, common/scripted_loc/15_scripted_loc_nomads.txt and main_2_l_english.yml
+    NOMAD = {'name': 'GetNomadResearchAgreementExcavationText',
+             'text': {'trigger': {'is_nomadic': 'yes'},
+                      'localization_key': 'nomad_research_agreement_excavation_desc'},
+             'default': 'EMPTY_STRING'}
+
+    def test_only_empty_defaults_with_conditional_cases(self):
+        texts = [self.NOMAD,
+                 {'name': 'GetRulerTitle', 'text': [{'trigger': {}, 'localization_key': 'a'}],
+                  'default': 'ruler_title'},
+                 {'name': 'GetAlways', 'text': [{'localization_key': 'b'}], 'default': 'EMPTY_STRING'}]
+        self.assertEqual(empty_default_texts(texts), {'GetNomadResearchAgreementExcavationText'})
+
+    def test_drop_calls_scoped_and_bare(self):
+        loc = {'ACTION_FORM_RESEARCH_AGREEMENT_TYPE_DESC':
+               'Form a Research Agreement with this Empire.[Actor.GetNomadResearchAgreementExcavationText]'
+               '[Recipient.GetNomadResearchAgreementExcavationText]',
+               'other': '[Actor.GetName] keeps [GetNomadResearchAgreementExcavationText]its name'}
+        n = drop_empty_calls(loc, empty_default_texts([self.NOMAD]))
+        self.assertEqual(n, 2)
+        self.assertEqual(loc['ACTION_FORM_RESEARCH_AGREEMENT_TYPE_DESC'],
+                         'Form a Research Agreement with this Empire.')
+        self.assertEqual(loc['other'], '[Actor.GetName] keeps its name')

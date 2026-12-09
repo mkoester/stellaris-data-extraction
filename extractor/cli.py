@@ -29,7 +29,8 @@ from .jobs import extract_job_swaps, extract_jobs
 from .leaders import extract_leader_traits
 from .megastructures import extract_megastructures
 from .localisation import (_LOC_ENTRY, _LOC_REF, concept_objects, concept_overrides,
-                           load_localisation, scripted_loc_jobs, set_scripted_loc)
+                           load_localisation, scripted_loc_jobs, set_scripted_loc,
+                           drop_empty_calls, empty_default_texts)
 from .mods import descriptor, overlay, unpack
 from .misc import (extract_dlc, extract_prescripted_names, host_checks, param_name_keys, random_name_keys,
                    set_name_keys, set_name_params, species_name_keys,
@@ -259,6 +260,9 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
                                 progress):
         defined_texts += _as_blocks(data.get('defined_text'))
     set_scripted_loc(scripted_loc_jobs(defined_texts))
+    # Commands empty for all but some empires ([Actor.GetNomadResearchAgreementExcavationText]):
+    # the text as every other empire reads it, not refused as scoped.
+    drop_empty_calls(loc, empty_default_texts(defined_texts))
     # Authoritative good/bad modifier flags (before any _write_modifier_label runs).
     _load_scripted_modifier_meta(install_dir)
     archetype_base_traits: dict[str, str] = {'ROBOT': _ROBOT_BASE_TRAIT}
