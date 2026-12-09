@@ -180,6 +180,9 @@ heuristic in `_write_modifier_label` misses. The heuristic, used where `common/s
 sets no `good` flag: a key matching `_(cost|upkeep|fee)(_|$)`, `crime`, `devastation`, `cooldown`,
 `empire_size` (not `fallen_empire_size`, a ship size's damage factor), `amenities_usage`, `friction`
 or `max_price` (checked against every key in 4.6's `modifiers.log`, 2026-11-27).
+`modifier_label.percent` comes from the same blocks' `percentage` (1/0) and stays NULL where they
+set none — every engine modifier: the planner and dashboard then guess from the key
+(`isPercentModifier`). 29 of 4.6.2's 155 declarations disagree with that guess (2026-12-09).
 - Upkeep/cost: `leaders_upkeep_mult`, `planet_pops_*_upkeep_mult`, `pop_resettlement_cost_mult`
 - Resource consumption: `pop_housing_usage_mult`
 - Factions: `faction_demands_unmet_mult`
@@ -780,6 +783,12 @@ description; `patron_accord` (+ `patron_accord_modifier` from each passive accor
 `triggered_modifier`); which callings and deeds each draws from (`patron_calling_of`,
 `patron_deed_of`). `calling_tier`: one row per `tier` block, numbered from `first_tier`, with the
 attunement reward (`@calling_attunement_tierN` = 100/200/300) and `<calling>_tier<N>_trigger_desc`
-where the calling has a trigger. `deed.attunement` is towards its patron; the game shows the
+where the calling has a trigger; since 2026-12-09 the tier's `counter` (`po_establish_colony`), its
+`max` (`counter_max`) and the counter's own text as the game's tooltip shows it (`requirement`:
+`po_x` for one, `po_x_plural` with the target for more, "Build Armies: (10)"). An active accord
+has its effect's `custom_tooltip` texts (`description`; the `_gestalt` variant only alone, nothing
+under `hidden_effect`), its `activation_cost` (`cost_json`, `{"sr_zro": 150}`), `cooldown` and
+`first_cooldown` in days. A deed has its `counter` and the counter's text (`requirement`, "Claim a
+System.") the same way. `deed.attunement` is towards its patron; the game shows the
 opposite patron's deeds as negative ("Exploiting −20" for the Composer of Strands).
 

@@ -177,7 +177,9 @@ DROP TABLE IF EXISTS modifier_label;
 CREATE TABLE modifier_label (
     modifier_key     TEXT PRIMARY KEY,
     label            TEXT NOT NULL,
-    positive_is_good INTEGER NOT NULL DEFAULT 1  -- 0 when a higher value is worse for the empire
+    positive_is_good INTEGER NOT NULL DEFAULT 1, -- 0 when a higher value is worse for the empire
+    percent          INTEGER                     -- shown as a %: common/scripted_modifiers' `percentage`
+                                                 -- (1 yes, 0 no); NULL for the engine's own modifiers
 );
 
 DROP TABLE IF EXISTS species_archetype;
@@ -2234,11 +2236,15 @@ CREATE TABLE patron (
     sort_order    INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE patron_accord (
-    patron_key TEXT NOT NULL,
-    kind       TEXT NOT NULL,              -- passive, active
-    key        TEXT NOT NULL,              -- e.g. "ACCORD_LIFE"
-    name       TEXT,                       -- "Growth"
-    sort_order INTEGER NOT NULL DEFAULT 0
+    patron_key     TEXT NOT NULL,
+    kind           TEXT NOT NULL,          -- passive, active
+    key            TEXT NOT NULL,          -- e.g. "ACCORD_LIFE"
+    name           TEXT,                   -- "Growth"
+    description    TEXT,                   -- an active one's effect, its custom_tooltip texts
+    cost_json      TEXT,                   -- an active one's activation cost: {"sr_zro": 150}
+    cooldown       INTEGER,                -- days between activations
+    first_cooldown INTEGER,                -- days before the first, after the covenant
+    sort_order     INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE patron_accord_modifier (
     accord_key     TEXT NOT NULL,
@@ -2266,13 +2272,18 @@ CREATE TABLE calling_tier (
     calling_key  TEXT NOT NULL,
     tier         INTEGER NOT NULL,
     attunement   REAL,                     -- the reward towards the patron
-    trigger_desc TEXT                      -- what completes it
+    trigger_desc TEXT,                     -- what completes it, where the calling has a text
+    counter      TEXT,                     -- the patron objective it counts: po_establish_colony
+    counter_max  INTEGER,                  -- how many it needs
+    requirement  TEXT                      -- the counter's text: "Establish a Research Agreement."
 );
 CREATE TABLE deed (
     key         TEXT PRIMARY KEY,          -- e.g. "deed_host_new_species"
     name        TEXT,                      -- "Hosting"
     description TEXT,
     attunement  REAL,                      -- towards its patron (+), away for the opposite (−)
+    counter     TEXT,                      -- the patron objective it counts: po_claim_system
+    requirement TEXT,                      -- the counter's text: "Claim a System."
     sort_order  INTEGER NOT NULL DEFAULT 0
 );
 -- Ambitions (the game's keys say "crisis"): the paths an ascension perk starts

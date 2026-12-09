@@ -63,10 +63,16 @@ INVERTED_MODIFIERS: frozenset[str] = frozenset({
 # Engine built-in modifiers (e.g. tradition_cost_empire_size_mult) aren't here — those fall
 # back to the INVERTED_MODIFIERS set + the cost/upkeep/crime heuristic. Populated in main().
 _SCRIPTED_MOD_GOOD: dict[str, bool] = {}
+# The same blocks' `percentage = yes|no`: whether the game shows the value as a % (default no).
+# 29 of the 155 that set it (4.6.2) disagree with the apps' key-pattern guess (`_from_soldiers`,
+# `shroud_delve_cost` are %; `on_fauna_capture_scientist_exp_gain` is not), so the apps take it
+# where it exists. Engine built-in modifiers are not here: NULL, the apps guess.
+_SCRIPTED_MOD_PERCENT: dict[str, bool] = {}
 
 
 def _load_scripted_modifier_meta(install_dir: Path) -> None:
-    """Populate _SCRIPTED_MOD_GOOD from common/scripted_modifiers/*.txt (explicit `good` only)."""
+    """Populate _SCRIPTED_MOD_GOOD and _SCRIPTED_MOD_PERCENT from common/scripted_modifiers/*.txt
+    (explicit `good` and `percentage` only)."""
     sdir = install_dir / 'common' / 'scripted_modifiers'
     if not sdir.is_dir():
         return
@@ -78,6 +84,8 @@ def _load_scripted_modifier_meta(install_dir: Path) -> None:
         for key, block in data.items():
             if isinstance(block, dict) and 'good' in block:
                 _SCRIPTED_MOD_GOOD[key] = str(block['good']).strip() == 'yes'
+            if isinstance(block, dict) and 'percentage' in block:
+                _SCRIPTED_MOD_PERCENT[key] = str(block['percentage']).strip() == 'yes'
 
 
 def _load_scripted_variables(install_dir: Path) -> dict[str, float]:
@@ -256,8 +264,9 @@ def _write_modifier_label(w: Writer, loc: dict[str, str], mod_key: str):
                     or re.search(r'_(cost|upkeep|fee)(_|$)|crime|devastation|cooldown|(?<!fallen_)empire_size'
                                  r'|amenities_usage|friction|max_price', mod_key))
         pig = 0 if inverted else 1
+    pct = _SCRIPTED_MOD_PERCENT.get(mod_key)
     w.execute(
-        """INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good)
-           VALUES (?, ?, ?)""",
-        (mod_key, label, pig),
+        """INSERT OR REPLACE INTO modifier_label (modifier_key, label, positive_is_good, percent)
+           VALUES (?, ?, ?, ?)""",
+        (mod_key, label, pig, None if pct is None else int(pct)),
     )
