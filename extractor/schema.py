@@ -177,7 +177,9 @@ DROP TABLE IF EXISTS modifier_label;
 CREATE TABLE modifier_label (
     modifier_key     TEXT PRIMARY KEY,
     label            TEXT NOT NULL,
-    positive_is_good INTEGER NOT NULL DEFAULT 1  -- 0 when a higher value is worse for the empire
+    positive_is_good INTEGER NOT NULL DEFAULT 1, -- 0 when a higher value is worse for the empire
+    percent          INTEGER                     -- shown as a %: common/scripted_modifiers' `percentage`
+                                                 -- (1 yes, 0 no); NULL for the engine's own modifiers
 );
 
 DROP TABLE IF EXISTS species_archetype;

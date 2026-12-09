@@ -180,6 +180,9 @@ heuristic in `_write_modifier_label` misses. The heuristic, used where `common/s
 sets no `good` flag: a key matching `_(cost|upkeep|fee)(_|$)`, `crime`, `devastation`, `cooldown`,
 `empire_size` (not `fallen_empire_size`, a ship size's damage factor), `amenities_usage`, `friction`
 or `max_price` (checked against every key in 4.6's `modifiers.log`, 2026-11-27).
+`modifier_label.percent` comes from the same blocks' `percentage` (1/0) and stays NULL where they
+set none — every engine modifier: the planner and dashboard then guess from the key
+(`isPercentModifier`). 29 of 4.6.2's 155 declarations disagree with that guess (2026-12-09).
 - Upkeep/cost: `leaders_upkeep_mult`, `planet_pops_*_upkeep_mult`, `pop_resettlement_cost_mult`
 - Resource consumption: `pop_housing_usage_mult`
 - Factions: `faction_demands_unmet_mult`
