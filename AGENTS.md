@@ -165,6 +165,10 @@ drops and recreates only the tables `schema.py` names, so the local file keeps t
 every row of that table multi-line in `sql/stellaris.sql` — keep a new statement on one line
 unless its table already uses the multi-line form.
 
+**Read a `common/` folder whole (`_merge_dir`), never one named file.** The relics step read only
+`common/relics/relics.txt`, and `grand_archive_relics.txt` beside it held 21 relics (the Entangled
+Relay) that no table had until 0.2.3 (2026-12-10). A DLC adds its own file to a folder.
+
 **Inline scripts nest, and have a short form.** 4.6 moved each ethic faction's demands into
 `pop_faction_types/demands/<faction>`, which itself calls `demands/global`, `outraged` and `pleased`;
 `inline_script = <path>` (no block) calls one too, and a file's top-level `inline_script` can define
