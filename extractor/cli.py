@@ -11,6 +11,7 @@ from .buildings import (extract_anomaly_levels, script_loader, extract_buildings
                         extract_resources)
 from .clausewitz import parse_file, prune_cache, use_cache
 from .colony_types import extract_colony_types
+from .astral import extract_astral
 from .cooldowns import extract_action_timers
 from .empires import extract_flag_assets, extract_flag_colors, extract_initializers, extract_prescripted_empires, extract_rooms
 from .diplomacy import extract_diplomacy
@@ -328,16 +329,9 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     print(f"\n[8/8] precursors", file=progress)
     # Merge the precursor_civilizations files (base + DLC) into one dict.
     precursor_civ = _merge_dir(precursor_dir, progress)
-    # Relic definitions (relic effects live here).
-    relics: dict = {}
-    relics_file = relics_dir / 'relics.txt'
-    if relics_file.exists():
-        try:
-            relics = parse_file(relics_file)
-        except Exception as e:
-            print(f"  WARNING: failed to parse relics.txt: {e}", file=sys.stderr)
-    else:
-        print(f"  WARNING: {relics_file} not found", file=progress)
+    # Relic definitions (relic effects live here): every file — 4.x has grand_archive_relics.txt
+    # beside relics.txt (21 relics, the Entangled Relay among them, were missing until 0.2.3).
+    relics = _merge_dir(relics_dir, progress)
     # Static modifiers (the permanent empire reward modifiers) across all files.
     static_mods = _merge_dir(static_mod_dir, progress)
     # Building definitions — planet (common/buildings) and orbital starbase
@@ -614,6 +608,8 @@ def _extract(install_dir: Path, args, sql_path, sqlite_path, stdout_mode, branch
     extract_system_entry_events(install_dir, loc, w, progress)
     print(f"\n[action timers] decisions, artifact and astral actions, relics, diplomatic actions, federation laws, enclave deals", file=progress)
     extract_action_timers(install_dir, loc, scripted_vars, script_loader(inline_scripts_dir), w, progress)
+    print(f"\n[astral] {install_dir / 'common' / 'astral_actions'}, astral_rifts", file=progress)
+    extract_astral(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[federations] {install_dir / 'common' / 'federation_types'}", file=progress)
     extract_federations(install_dir, loc, scripted_vars, w, progress)
     print(f"\n[resolutions + agreement terms] {install_dir / 'common' / 'resolutions'}", file=progress)

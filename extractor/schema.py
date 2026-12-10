@@ -1309,6 +1309,39 @@ CREATE TABLE astral_action_cooldown (
     name  TEXT,
     days  INTEGER NOT NULL
 );
+-- Astral actions (common/astral_actions), the empire dashboard's astral tab: what each costs and
+-- how many completed astral rifts unlock it (the game's Astral Actions window).
+DROP TABLE IF EXISTS astral_action;
+CREATE TABLE astral_action (
+    key              TEXT PRIMARY KEY,     -- e.g. "action_astral_boost"
+    name             TEXT,
+    description      TEXT,                 -- `<key>_desc`
+    unlock_threshold INTEGER NOT NULL,     -- completed astral rifts it needs (0: none)
+    cooldown_days    INTEGER,              -- `cooldown`, days
+    usages           INTEGER,              -- `usages`: how often it can be taken at all (NULL: no limit)
+    upgrade          TEXT,                 -- `upgrade`: the action that replaces it once used up
+    costs_json       TEXT NOT NULL,        -- [{"resources":{"astral_threads":1},"scaled":{"value":
+                                           -- "scaled_astral_action_cost","base":500,"increase":50,
+                                           -- "variable":"astral_boost_usage_count","max":1000}|null,
+                                           -- "when":{"variable","op","value"}|<trigger>|null}]: one per
+                                           -- `cost` block, every one whose `when` holds is paid; a scaled
+                                           -- cost is resources × min(max, base + increase × variable),
+                                           -- with "base_days" also × triumph days left / base_days
+    potential_json   TEXT,                 -- normalised `potential`: shown at all
+    allow_json       TEXT,                 -- normalised `allow`
+    sort_order       INTEGER NOT NULL      -- file order: the game window's
+);
+-- Astral rift types (common/astral_rifts).
+DROP TABLE IF EXISTS astral_rift;
+CREATE TABLE astral_rift (
+    key          TEXT PRIMARY KEY,         -- e.g. "tropical_habitat" (the save's rift `type`)
+    name         TEXT,                     -- e.g. "Tropical Habitat"
+    randomized   INTEGER NOT NULL,         -- 0: never rolled at random (an origin's or event's own rift)
+    settled_only INTEGER NOT NULL,         -- 1: its weight is 0 for nomads
+    relic        TEXT,                     -- `can_reward_relic`: the relic it can give
+    first_event  TEXT,                     -- e.g. "astral_rift.3100"
+    sort_order   INTEGER NOT NULL
+);
 -- The events entering a system fires (on_entering_system_first_time, on_entering_system,
 -- on_entering_system_fleet), by the star flags they test on that system (system_events.py).
 DROP TABLE IF EXISTS system_entry_event;

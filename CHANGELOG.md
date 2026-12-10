@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `astral_action`: each astral action's cost (scaled costs as their formula's parameters,
+  conditional costs with their variable check), the completed astral rifts it needs
+  (`unlock_threshold`), cooldown, uses and upgrade, `potential` and `allow`, in the game window's
+  order. `astral_rift`: every astral rift type with its name, whether it is rolled at random or
+  excluded for nomads, and the relic it can give. For the empire dashboard's astral tab.
+
+### Fixed
+
+- `relic` and its modifier tables hold every relic: `common/relics/grand_archive_relics.txt` was
+  never read, so 21 relics (the Entangled Relay, the Modularium, the celestial charts, …) were
+  missing (47 → 68 in 4.6.2).
+
 ## [0.2.1] - 2026-12-09
 
 ### Fixed

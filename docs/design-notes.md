@@ -652,6 +652,18 @@ matches keys the save holds with an end date. `days` is null where the length is
 `astral_action_cooldown`: each astral action's own `cooldown` (days; the engine tracks it, no
 modifier) — 8 in 4.5.2.
 
+`astral_action` (astral.py): every astral action, in file order (the game's Astral Actions window),
+with `unlock_threshold` (completed astral rifts, the save's `country.astral_rifts`), `usages` and
+`upgrade` (the insight actions: used once, then replaced), and `costs_json`, one entry per `cost`
+block; every block whose condition holds is paid (Flash Forge: influence and threads). A scaled cost's `multiplier = value:scaled_astral_action_cost|BASE|…|` is kept as its
+parameters (`min(MAX, BASE + INCREASE × <INCREASE_VARIABLE>)`, the variable a country variable that
+counts uses); `lateral_artifacting_cost` takes the same parameters and multiplies by the relic triumph
+cooldown's days left / `BASE_DAYS` (kept as `base_days`), rounded up. A cost block's `trigger` that is a single
+`check_variable` is kept as `{variable, op, value}` (Astral Siphon: 700/800/900 by
+`astral_siphon_unlocked`). `astral_rift`: every rift type (the save's rift `type`), whether it is
+rolled at random (`randomized = no`: an origin's or event's own), excluded for nomads, and the relic
+it can give. 4.6.2: 16 actions, 32 rift types.
+
 ## Scripted triggers, edict prerequisites, species rights
 
 `scripted_trigger`: every parameter-free `common/scripted_triggers` definition, normalised, so a
